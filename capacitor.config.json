@@ -1,0 +1,8 @@
+{
+  "appId": "com.hamtumlive.app",
+  "appName": "HamTum Live",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}
