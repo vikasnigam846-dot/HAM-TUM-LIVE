@@ -32,7 +32,7 @@ const pv=el('div','epv');load().then(m=>{const k=canvas(m);k.style.cssText='heig
 const redo=()=>{keep();c.remove();card()};
 const onPick=(extend)=>(days,cost)=>{if(coins<cost)return;coins-=cost;S.own=true;if(!extend){S.on=true;otherOff()}const base=extend?Math.max(Date.now(),S.exp||0):Date.now();S.exp=base+days*864e5;profile();window.shopSyncBal?.();redo()};
 const act=S.own
-  ?btn(S.on?'Hatayein':'Lagayein',()=>{S.on=!S.on;if(S.on)otherOff();redo()},'buy'+(S.on?' on':''))
+  ?btn(S.on?'Active':'Lagayein',()=>{S.on=!S.on;if(S.on)otherOff();redo()},'buy'+(S.on?' on':''))
   :btn('Buy',()=>window.shopPick({name:NAME,basePrice:PRICE,preview:pvThumb,onBuy:onPick(false)}),'buy');
 c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+PRICE+' coins'));
 if(S.own&&S.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(S.exp):'')));

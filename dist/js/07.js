@@ -15,12 +15,18 @@ const f=inp('file');f.accept='image/*';const nm=inp('text',me=='Aap'?'':me),rn=i
 f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.createObjectURL(x);img.onload=()=>{const k=Math.min(1,500/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);pic=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);show_()};img.src=u};
 const save=go=>{const name=nm.value.trim(),room=rn.value.trim();if(!name||!room||!gd.value||!dob.value){err.textContent='Naam, room ka naam, male/female aur date of birth bharein.';return}
 if(rooms.some(r=>r!=my&&(r.n==room||(!r.official&&r.host==name)))){err.textContent='Yeh naam pehle se hai, doosra likhein.';return}
-info={name,gender:gd.value,dob:dob.value,rname:room,photo:pic};try{localStorage.setItem('htMe',JSON.stringify(info))}catch(e){}apply();
+info={name,gender:gd.value,dob:dob.value,rname:room,photo:pic||info.photo||''};saveMe();apply();
 let r=my;if(!r){r={n:room,l:'India',t:'Live',v:1,pin:'',mine:1,cat:'Dosti',seats:[me,null,null,null,null,null,null,null,null],chat:[]};rooms.unshift(r)}
 if(r.n!=room&&covers[r.n]){covers[room]=covers[r.n];delete covers[r.n]}r.n=room;r.host=me;if(pic)covers[room]=pic;try{localStorage.setItem('htCovers',JSON.stringify(covers))}catch(e){}
 $('sheet').hidden=true;if(go)enter(r);else home()};
 const L=t=>el('b','',t);
 openCR({nm,rn,gd,dob,err,save,pic,setPic:v=>pic=v})}
+const saveMe=()=>{try{localStorage.setItem('htMe',JSON.stringify(info))}catch(e){}try{const a=JSON.parse(localStorage.getItem('htAuth')||'{}');if(info.name)a.name=info.name;if(info.photo)a.photo=info.photo;a.signedIn=true;localStorage.setItem('htAuth',JSON.stringify(a))}catch(e){}};
+const syncMe=()=>{let ch=false;if(me&&me!='Aap'&&info.name!=me){info.name=me;ch=true}if(photo&&info.photo!=photo){info.photo=photo;ch=true}if(ch)saveMe()};
+const p7=profile;profile=function(){p7();syncMe()};
+addEventListener('pagehide',syncMe);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)syncMe()});
+if(info.name||info.photo)profile();
 const bind=()=>{const b=[...document.querySelectorAll('.top3 button')].find(x=>x.textContent=='My Room');if(b)b.onclick=form};bind();
 const oldNav=navDraw;navDraw=function(){oldNav();const n=$('nav'),b=[...n.children];if(b.length!=4)return;const on=document.querySelector('.s.on')?.id,[home_,disc,msg]=b,m=el('button',on=='moment'?'sel':'');
 m.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M5 19l6-7 8 8"/></svg>Moment';m.onclick=disc.onclick;disc.classList.remove('sel');

@@ -129,7 +129,7 @@ function open_(view,note){
       const owned=have.has(k);
       const pvClone=()=>{const d=el('div');d.style.cssText='width:34px;height:34px;border-radius:50%;background:#e8336d center/cover;position:relative;display:grid;place-items:center;color:#fff;font:800 14px system-ui';if(photo)d.style.backgroundImage=`url(${photo})`;else d.textContent=me[0];d.append(pic(k));return d};
       const act=owned
-        ?btn(on?'Hatayein':'Lagayein',()=>{if(on)frame=0;else{key=k;frame=-1}profile();open_(view)},'buy'+(on?' on':''))
+        ?btn(on?'Active':'Lagayein',()=>{if(on)frame=0;else{key=k;frame=-1}profile();open_(view)},'buy'+(on?' on':''))
         :btn('Buy',()=>window.shopPick({name:n,basePrice:price,preview:pvClone,onBuy:(days,cost)=>{if(coins<cost)return open_('wallet',`${cost-coins} coins kam hain.`);coins-=cost;have.add(k);expMap[k]=Date.now()+days*864e5;key=k;frame=-1;profile();open_(view,`${n} (${days} days) khareed liya aur laga diya ✓`)}}),'buy');
       c.append(pv,el('b','',n),el('small','',owned?(on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+price+' coins'));
       if(owned&&expMap[k])c.append(el('span','exp-tag','⏳ '+fmtLeft(expMap[k])));

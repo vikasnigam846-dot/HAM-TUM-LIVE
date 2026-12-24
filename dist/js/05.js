@@ -1,8 +1,24 @@
-
 (()=>{
 /* Firebase Console se apna web config yahan bharein */
 const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
 const ready=!!FIREBASE_CONFIG.apiKey;let signup=false,auth;
+const readLS=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
+const saveLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const savedAuth=readLS('htAuth'),savedMe=readLS('htMe');
+const restoreUser=()=>{
+  const n=savedMe.name||savedAuth.name||'';
+  const p=savedMe.photo||savedAuth.photo||'';
+  if(n&&n!=me){rooms.forEach(r=>r.seats=r.seats.map(x=>x==me?n:x));me=n}
+  if(p&&!photo)photo=p;
+};
+window.htLogout=()=>{try{localStorage.removeItem('htAuth')}catch(e){}location.reload()};
+/* Agar ID pehle se bani hai ya user login hai, to seedha app kholein */
+if(savedAuth.signedIn||savedMe.name){
+  restoreUser();
+  $('splash').style.visibility='';
+  setTimeout(()=>{restoreUser();enterApp();if(typeof profile=='function')profile()},0);
+  return;
+}
 const box=el('div');box.id='auth';
 box.innerHTML=`<div class="logo2"><b>H</b><div class="eq">${[0,.3,.6,.15,.45,.75].map(d=>`<i style="animation-delay:-${d}s"></i>`).join('')}</div></div><h1>Ham Tum Live</h1><div>Live Voice Chat, Meet New Friends</div>
 <div class="card2"><div class="tabs2"><button id="tl" class="sel">Log In</button><button id="ts">Sign Up</button></div><h2 id="ah">Sign In with Email</h2>
@@ -15,9 +31,22 @@ const msg=t=>$('amsg').textContent=t;
 const mode=v=>{signup=v;$('tl').className=v?'':'sel';$('ts').className=v?'sel':'';$('ah').textContent=v?'Sign Up with Email':'Sign In with Email';$('al').textContent=v?'Sign Up':'Log In';msg('')};
 $('tl').onclick=()=>mode(false);$('ts').onclick=()=>mode(true);
 $('eye').onclick=()=>$('ap').type=$('ap').type=='password'?'text':'password';
-function open_(u){const n=u.displayName||(u.email||'User').split('@')[0];rooms.forEach(r=>r.seats=r.seats.map(x=>x==me?n:x));me=n;if(u.photoURL&&!photo)photo=u.photoURL;box.remove();$('splash').style.visibility='';enterApp()}
+function open_(u){
+  const curMe=readLS('htMe');
+  const fallback=u.displayName||(u.email||'User').split('@')[0];
+  const n=(curMe.name&&curMe.name!='Aap')?curMe.name:(fallback||'Aap');
+  rooms.forEach(r=>r.seats=r.seats.map(x=>x==me?n:x));
+  me=n;
+  const p=curMe.photo||photo||u.photoURL||'';
+  if(p)photo=p;
+  if(n&&n!='Aap')curMe.name=n;
+  if(p)curMe.photo=p;
+  saveLS('htMe',curMe);
+  saveLS('htAuth',{signedIn:true,email:u.email||'',name:me,photo:photo||''});
+  box.remove();$('splash').style.visibility='';enterApp();if(typeof profile=='function')profile();
+}
 const load=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.append(x)});
-if(ready){const b='https://www.gstatic.com/firebasejs/10.12.2/';load(b+'firebase-app-compat.js').then(()=>load(b+'firebase-auth-compat.js')).then(()=>{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();return auth.setPersistence(firebase.auth.Auth.Persistence.NONE)}).catch(()=>{auth=null;msg('Login load nahi hua. Internet check karke dobara kholein.')})}
+if(ready){const b='https://www.gstatic.com/firebasejs/10.12.2/';load(b+'firebase-app-compat.js').then(()=>load(b+'firebase-auth-compat.js')).then(()=>{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();return auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}).catch(()=>{auth=null;msg('Login load nahi hua. Internet check karke dobara kholein.')})}
 else msg('Abhi bina password ke seedha entry hoti hai.');
 const need=()=>{if(auth)return true;msg(ready?'Login load ho raha hai, ek pal baad dabayein.':'Login abhi juda nahi hai: Firebase config bharna baaki hai.');return false};
 const bad=e=>msg('Login nahi hua: '+(e.code||e.message));
