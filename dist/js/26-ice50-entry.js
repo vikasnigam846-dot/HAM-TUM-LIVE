@@ -2,6 +2,8 @@
 const PRICE=350,NAME='Ice Wing Entry';
 let S={};try{S=JSON.parse(localStorage.getItem('htEntryICE50'))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem('htEntryICE50',JSON.stringify(S))}catch(e){}};
+const checkExp=()=>{if(S.exp&&Date.now()>S.exp){S.own=false;S.on=false;S.exp=0;keep()}};
+checkExp();
 function*msg(b){let i=0;const v=()=>{let n=0,m=1,c;do{c=b[i++];n+=(c&127)*m;m*=128}while(c>127);return n};
 while(i<b.length){const k=v(),w=k&7;let x;if(w==2){const n=v();x=b.subarray(i,i+=n)}else if(w==5){x=new DataView(b.buffer,b.byteOffset+i,4).getFloat32(0,true);i+=4}else x=v();yield[k>>>3,x]}}
 const obj=b=>{const o={};for(const[k,v]of msg(b))o[k]=v;return o},str=b=>new TextDecoder().decode(b);
@@ -31,18 +33,24 @@ async function play(){stop();const id=run;try{const[m,ov]=await Promise.all([loa
 c.style.cssText='position:absolute;left:4px;right:4px;top:76px;width:calc(100% - 8px);height:auto;aspect-ratio:'+m.w+'/'+m.h+';pointer-events:none;z-index:40;filter:drop-shadow(0 4px 14px rgba(0,220,255,.35));transform:translateX(12px);opacity:0;transition:transform .28s ease-out,opacity .22s ease-out';
 $('app').append(c);requestAnimationFrame(()=>{if(id==run){c.style.transform='translateX(0)';c.style.opacity='1'}});const t0=performance.now();
 const step=t=>{if(id!=run)return;const n=Math.floor(Math.max(0,t-t0)*m.fps/1000);if(n>=m.n)return stop();paint(g,m,n,ov);requestAnimationFrame(step)};requestAnimationFrame(step)}catch(e){say('System','Entry animation is phone par nahi chal payi')}}
-const e0=enter;enter=function(r){stop();e0(r);if(S.on){window.lv2?.stop();window.vip9?.stop();play()}};
+const e0=enter;enter=function(r){checkExp();stop();e0(r);if(S.on){window.lv2?.stop();window.vip9?.stop();play()}};
 window.ice50={stop,off(){S.on=false;keep();$('shop')?.querySelector('.ice50')?.remove()}};
 $('back').addEventListener('click',stop);
 const otherOff=()=>{window.lv2?.off();window.vip9?.off()};
+const pvThumb=()=>{const d=el('div');d.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#081822,#0d2e3d)';Promise.all([load(),dyn()]).then(([m,ov])=>{const k=canvas(m);k.style.cssText='width:100%;height:auto';paint(k.getContext('2d'),m,18,ov);d.append(k)}).catch(()=>d.textContent='🪽');return d};
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.ice50')||body.querySelector('.bal'))return;
-const bag=![...shop.querySelectorAll('.shead button')].some(b=>b.textContent=='🎒');if(bag&&!S.own)return;
-const c=el('div','item ice50'),pv=el('div');pv.style.cssText='height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#081822,#0d2e3d,#081822);border-radius:12px;margin-bottom:6px;padding:6px;overflow:hidden';
-Promise.all([load(),dyn()]).then(([m,ov])=>{const k=canvas(m);k.style.cssText='width:100%;height:auto;max-height:110px;object-fit:contain';paint(k.getContext('2d'),m,18,ov);pv.append(k)}).catch(()=>pv.textContent='🪽');
-const redo=()=>{keep();c.remove();card()};let sure=false;
-const act=btn(S.own?(S.on?'Hatayein':'Lagayein'):'Kharidein',()=>{if(S.own){S.on=!S.on;if(S.on)otherOff();return redo()}
-if(coins<PRICE){act.textContent=(PRICE-coins)+' coins kam hain';return}
-if(!sure){sure=true;act.textContent='Pakka? '+PRICE+' coins';return}
-coins-=PRICE;S.own=true;S.on=true;otherOff();profile();shop.querySelectorAll('.shead button').forEach(b=>{if(b.textContent.startsWith('🪙'))b.textContent='🪙 '+coins});redo()},'buy'+(S.own?' on':''));
-c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Aapka hai ✓'):'🪙 '+PRICE+' coins'),btn('▶ Dekhein',play,'buy'),act);body.prepend(c)}
+checkExp();const view=shop.dataset.view||'shop';if(view=='bag'&&!S.own)return;
+const c=el('div','item ice50');c.dataset.cat='entry';
+const pv=el('div','epv');pv.style.cssText='background:linear-gradient(135deg,#081822,#0d2e3d,#081822);padding:6px';
+Promise.all([load(),dyn()]).then(([m,ov])=>{const k=canvas(m);k.style.cssText='width:100%;height:auto;max-height:108px;object-fit:contain';paint(k.getContext('2d'),m,18,ov);pv.append(k)}).catch(()=>pv.textContent='🪽');
+const redo=()=>{keep();c.remove();card()};
+const onPick=(extend)=>(days,cost)=>{if(coins<cost)return;coins-=cost;S.own=true;if(!extend){S.on=true;otherOff()}const base=extend?Math.max(Date.now(),S.exp||0):Date.now();S.exp=base+days*864e5;profile();window.shopSyncBal?.();redo()};
+const act=S.own
+  ?btn(S.on?'Hatayein':'Lagayein',()=>{S.on=!S.on;if(S.on)otherOff();redo()},'buy'+(S.on?' on':''))
+  :btn('Buy',()=>window.shopPick({name:NAME,basePrice:PRICE,preview:pvThumb,onBuy:onPick(false)}),'buy');
+c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+PRICE+' coins'));
+if(S.own&&S.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(S.exp):'')));
+c.append(btn('▶ Dekhein',play,'buy prev'),act);
+if(S.own)c.append(btn('+ Days',()=>window.shopPick({name:NAME,basePrice:PRICE,extend:true,preview:pvThumb,onBuy:onPick(true)}),'buy ext'));
+body.prepend(c)}
 new MutationObserver(card).observe($('shop'),{childList:true,subtree:true,attributes:true});})();
