@@ -27,7 +27,18 @@ $('lock').onclick=()=>{if(!cur.mine)return say('System','Sirf room banane wala l
 $('mic').onclick=e=>{const off=e.currentTarget.textContent!='🔇';e.currentTarget.textContent=off?'🔇':'🎙️'};
 $('send').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';say(me,t)}};
 let vip=1,frame=1,open=null;
-const uidNo=(()=>{let v='';try{v=localStorage.getItem('htUid')||''}catch(e){}if(!v){v=String(Math.floor(10000000+Math.random()*9e7));try{localStorage.setItem('htUid',v)}catch(e){}}return v})(),names=['Koi nahi','Sona','Neela','Panna','Gulabi'];
+const uidNo=(()=>{
+  let v='';try{v=localStorage.getItem('htUid')||''}catch(e){}
+  if(!/^[1-9]\d{9}$/.test(v)){
+    const a=new Uint32Array(2);
+    if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(a);
+    else{a[0]=(Math.random()*4294967296)>>>0;a[1]=(Math.random()*4294967296)>>>0}
+    const mix=(Number(a[0])^Date.now())>>>0;
+    v=String(1000000000+(mix%9000000000));
+    try{localStorage.setItem('htUid',v)}catch(e){}
+  }
+  return v;
+})(),names=['Koi nahi','Sona','Neela','Panna','Gulabi'];
 const icons={Live:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-3v8l-5-3"/>','Audio Live':'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',Message:'<path d="M4 5h16v11H9l-5 4z"/>',Moment:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M5 18l6-6 8 7"/>',Profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-10 15-10 16 0"/>'};
 function navDraw(){const on=document.querySelector('.s.on').id,now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];
 $('nav').replaceChildren(...Object.keys(icons).map(k=>{const b=el('button',k==now?'sel':'');b.innerHTML=`<svg viewBox="0 0 24 24">${icons[k]}</svg>${k}`;b.onclick=()=>go(k);return b}))}
@@ -96,15 +107,22 @@ const icon=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${art[k]}<
 const hi={Wallet:'वॉलेट','Coin Seller':'कॉइन विक्रेता',Invite:'दोस्त बुलाएँ',Medal:'मेडल',VIP:'वीआईपी',Level:'लेवल',Store:'स्टोर','My Items':'मेरा सामान',CP:'रिश्ते',Family:'परिवार','Custom ID':'कस्टम आईडी',Language:'भाषा',Feedback:'सुझाव',Settings:'सेटिंग',Live:'लाइव','Audio Live':'ऑडियो लाइव',Message:'संदेश',Moment:'पल',Profile:'प्रोफ़ाइल'};
 const tr=k=>lang=='Hindi'?hi[k]:k;
 let cid='',phone='',mail='';
+try{cid=localStorage.getItem('htCid')||''}catch(e){}
+window.htSetSpecialId=v=>{cid=v||'';try{localStorage.setItem('htCid',cid)}catch(e){}profile()};
 navDraw=function(){const on=document.querySelector('.s.on').id,now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];$('nav').replaceChildren(...['Live','Audio Live','Message','Moment','Profile'].map(k=>{const b=el('button',k==now?'sel':'');b.innerHTML=icon(k)+tr(k);b.onclick=()=>go(k);return b}))};
 const oldProfile=profile,oldFeature=feature;
-profile=function(){oldProfile();$('pid').replaceChildren('ID: '+(cid||uidNo)+' 🇮🇳 ',el('span','vipchip','👑 VIP '+vip));
+profile=function(){oldProfile();
+const curId=cid||uidNo,idBox=el('span','ht-uid'+(cid?' royal':''));
+idBox.append(el('i','ht-uid-crown',cid?'♛':'✦'),el('b','ht-uid-num',curId),el('i','ht-uid-flag','🇮🇳'));
+idBox.title='ID: '+curId+' (tap to copy)';
+idBox.onclick=()=>{try{navigator.clipboard?.writeText(curId)}catch(e){}idBox.classList.remove('copied');void idBox.offsetWidth;idBox.classList.add('copied')};
+$('pid').replaceChildren(idBox,el('span','vipchip','👑 VIP '+vip));
 $('stats').replaceChildren(...[[rooms.filter(r=>r.f).length,'Following'],[0,'Followers'],[0,'Visitors']].map(([n,t])=>{const d=el('div');d.append(el('b','',n),t);return d}));
 $('tiles').replaceChildren(...Object.keys(art).slice(0,14).map(k=>{const b=el('button');b.innerHTML=icon(k)+tr(k);b.onclick=()=>feature(k);return b}));navDraw()};
 function field(type,hint,val){const i=el('input','pill');i.type=type;i.placeholder=hint;i.value=val;return i}
 feature=function(t){const p=x=>el('p','',x);
 if(t=='Settings'){const m=field('tel','Mobile number (10 ank)',phone),g=field('email','Gmail address',mail),note=p('Demo: yeh verify nahi hota aur save sirf is baar ke liye hai.');return sheet(tr(t),[m,g,btn('Save karein',()=>{const a=m.value.trim(),b=g.value.trim();if(a&&!/^\d{10}$/.test(a))note.textContent='Mobile number 10 ank ka likhein';else if(b&&!/^\S+@gmail\.com$/i.test(b))note.textContent='Sahi Gmail address likhein';else{phone=a;mail=b;note.textContent='Save ho gaya ✓'}},'go'),note,btn('Logout',()=>{$('sheet').hidden=true;show('splash')},'pill')])}
-if(t=='Custom ID'){const d=el('div','pick');d.append(...['0001','0002','0003','0007','0786','1111'].map(v=>btn(v,()=>{cid=v;profile();feature(t)},v==cid?'sel':'')));return sheet(tr(t),[p('Apni pasand ki ID chunein (demo)'),d])}
+if(t=='Custom ID'){if(window.htOpenShopTab)return window.htOpenShopTab('uid');const d=el('div','pick');d.append(...['0001','0002','0003','0007','0786','1111'].map(v=>btn(v,()=>{cid=v;profile();feature(t)},v==cid?'sel':'')));return sheet(tr(t),[p('Apni pasand ki ID chunein (demo)'),d])}
 if(t=='Language'){const d=el('div','pick');d.append(...['Hindi','English'].map(v=>btn(v,()=>{lang=v;profile();feature(t)},(lang=='Hindi')==(v=='Hindi')?'sel':'')));return sheet(tr(t),[d])}
 if(t=='VIP')return oldFeature('VIP');
 if(t=='Store')return oldFeature('Mall');

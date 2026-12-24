@@ -1,3 +1,3 @@
 [data-g]::after{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:5px;border-radius:50%;font:900 12px system-ui;color:#fff;vertical-align:middle;text-shadow:none}
-[data-g=m]::after{content:'♂';background:#2563eb}[data-g=f]::after{content:'♀';background:#e11d48}#pid[data-dob]::before{content:'🎂 ' attr(data-dob);display:block;font-size:12px}
+[data-g=m]::after{content:'♂';background:#2563eb}[data-g=f]::after{content:'♀';background:#e11d48}
 .frm{display:block;width:100%;margin:4px 0 10px;padding:10px;border-radius:12px;border:1px solid #9bbfb9;background:#fff;color:#14211f;font-size:15px}#nav button{font-size:10px}

@@ -1,0 +1,227 @@
+/* Stylish unique ID badge in Profile */
+#pid{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:2px;
+}
+#pid .ht-uid{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 13px;
+  border-radius:999px;
+  background:linear-gradient(110deg,rgba(255,255,255,.14),rgba(255,214,120,.16),rgba(255,255,255,.08));
+  border:1px solid rgba(255,224,150,.55);
+  box-shadow:0 3px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  animation:htUidGlow 3.2s ease-in-out infinite;
+}
+#pid .ht-uid::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.45) 48%,transparent 72%);
+  transform:translateX(-120%);
+  animation:htUidShine 4.5s ease-in-out infinite;
+  pointer-events:none;
+}
+#pid .ht-uid.royal{
+  background:linear-gradient(110deg,rgba(120,24,12,.85),rgba(190,120,20,.7),rgba(90,12,40,.85));
+  border-color:#fcd34d;
+  box-shadow:0 4px 18px rgba(251,191,36,.45),0 0 22px rgba(251,191,36,.25);
+}
+#pid .ht-uid-crown{
+  font-style:normal;
+  font-size:15px;
+  color:#fde68a;
+  filter:drop-shadow(0 0 5px rgba(251,191,36,.8));
+  animation:htUidBob 2.4s ease-in-out infinite;
+}
+#pid .ht-uid-num{
+  font:900 14.5px/1.15 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.11em;
+  background:linear-gradient(90deg,#fff7d6,#fcd34d,#fffbeb,#fbbf24);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent!important;
+  color:transparent!important;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.35));
+}
+#pid .ht-uid-flag{font-style:normal;font-size:13px}
+#pid .ht-uid.copied .ht-uid-num{-webkit-text-fill-color:#6ee7b7!important;color:#6ee7b7!important;background:none}
+@keyframes htUidGlow{0%,100%{box-shadow:0 3px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28)}50%{box-shadow:0 3px 18px rgba(251,191,36,.35),inset 0 1px 0 rgba(255,255,255,.35)}}
+@keyframes htUidShine{0%,55%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+@keyframes htUidBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+/* Replace Date of Birth on Create Room / Profile form with stylish unique ID */
+#cr #crdob{display:none!important;pointer-events:none}
+#cr #crdobt,#cr #crdobt:not(:empty){
+  left:49.71%!important;
+  top:47.96%!important;
+  width:44.13%!important;
+  height:4.57%!important;
+  background:#14201f!important;
+  border:1px solid rgba(252,211,77,.55);
+  border-radius:1.2cqw;
+  box-shadow:inset 0 0 12px rgba(251,191,36,.12);
+  overflow:hidden;
+}
+#cr #crdobt .ht-uid{
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  animation:none;
+  gap:.8cqw;
+}
+#cr #crdobt::after{display:none}
+#cr #crdobt .ht-uid-num{font-size:3.4cqw;letter-spacing:.1em}
+
+/* Royal Special ID cards in Shop > Special ID */
+#shop .sid-card{
+  background:linear-gradient(160deg,#fffdf8,#fdf6e9)!important;
+  border:1px solid #f1dfba!important;
+  box-shadow:0 8px 22px rgba(146,92,20,.12)!important;
+}
+#shop .sid-card.sid-active{
+  border:1.5px solid #f59e0b!important;
+  box-shadow:0 0 0 2px rgba(251,191,36,.2),0 10px 26px rgba(217,119,6,.28)!important;
+}
+#shop .sid-vtag{
+  color:#92400e;background:#fef3c7;border-color:#fcd34d;
+  box-shadow:0 2px 8px rgba(245,158,11,.25);
+}
+#shop .sid-pv{
+  --g1:#2a0a0a;--g2:#b45309;--g3:#fde68a;
+  width:100%;
+  height:124px;
+  margin:0 0 10px;
+  border-radius:16px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 25%,var(--g2),var(--g1) 72%);
+  border:1px solid rgba(255,225,150,.55);
+  box-shadow:inset 0 0 26px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.25);
+}
+#shop .sid-pv::before{
+  content:'';
+  position:absolute;
+  inset:-60%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(255,226,150,.22) 14deg,transparent 28deg,transparent 45deg,rgba(255,226,150,.18) 60deg,transparent 74deg,transparent 90deg);
+  animation:sidSpin 12s linear infinite;
+  pointer-events:none;
+}
+#shop .sid-pv::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%);
+  transform:translateX(-120%);
+  animation:sidSweep 3.6s ease-in-out infinite;
+  pointer-events:none;
+}
+#shop .sid-rays{
+  position:absolute;
+  inset:-40%;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,120,.09) 0deg 8deg,transparent 8deg 20deg);
+  animation:sidSpin 22s linear infinite reverse;
+}
+#shop .sid-crown{
+  position:relative;
+  z-index:2;
+  font-size:34px;
+  line-height:1;
+  filter:drop-shadow(0 0 10px rgba(255,210,100,.85));
+  animation:sidBob 2.6s ease-in-out infinite;
+}
+#shop .sid-num{
+  position:relative;
+  z-index:2;
+  margin-top:4px;
+  font:900 29px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.14em;
+  background:linear-gradient(90deg,#fff8d8,#fcd34d 35%,#fffbeb 55%,#f59e0b 85%,#fff8d8);
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+  animation:sidGold 4s linear infinite;
+}
+#shop .sid-sparks i{
+  position:absolute;
+  font-style:normal;
+  color:#fde68a;
+  font-size:13px;
+  text-shadow:0 0 8px rgba(253,230,138,.9);
+  animation:sidFloat 3s ease-in-out infinite;
+}
+#shop .sid-sparks i:nth-child(1){left:16%;top:22%;animation-delay:0s}
+#shop .sid-sparks i:nth-child(2){right:18%;top:32%;animation-delay:.8s}
+#shop .sid-sparks i:nth-child(3){left:24%;bottom:18%;animation-delay:1.5s}
+#shop .sid-prev{
+  color:#92400e!important;
+  background:#fef3c7!important;
+  border:1px solid #fcd34d!important;
+}
+#shop .sid-card .buy:not(.prev):not(.ext):not(.on){
+  background:linear-gradient(90deg,#b45309,#f59e0b,#b45309)!important;
+  background-size:200% 100%!important;
+  animation:sidGold 3.5s linear infinite;
+}
+@keyframes sidSpin{to{transform:rotate(360deg)}}
+@keyframes sidSweep{0%,50%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes sidBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
+@keyframes sidGold{to{background-position:200% 0}}
+@keyframes sidFloat{0%,100%{transform:translateY(0) scale(.85);opacity:.5}50%{transform:translateY(-8px) scale(1.2);opacity:1}}
+
+/* Full-screen royal celebration when a Special ID is activated or room is entered */
+#sidRoyal{
+  position:absolute;
+  inset:0;
+  z-index:70;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,rgba(120,53,15,.92),rgba(28,8,20,.96) 70%);
+  color:#fff;
+  animation:sidPop .35s ease-out both;
+}
+#sidRoyal .sr-rays{
+  position:absolute;
+  inset:-60%;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,120,.16) 0deg 9deg,transparent 9deg 22deg);
+  animation:sidSpin 10s linear infinite;
+}
+#sidRoyal .sr-crown{position:relative;z-index:2;font-size:68px;filter:drop-shadow(0 0 20px rgba(255,205,90,.95));animation:sidBob 1.6s ease-in-out infinite}
+#sidRoyal .sr-title{position:relative;z-index:2;font:900 12px system-ui;letter-spacing:.3em;color:#fcd34d;margin-top:8px}
+#sidRoyal .sr-num{
+  position:relative;z-index:2;
+  font:900 52px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.15em;
+  background:linear-gradient(90deg,#fff8d8,#fcd34d,#fffbeb,#f59e0b,#fff8d8);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 16px rgba(251,191,36,.6));
+  animation:sidGold 3s linear infinite;
+}
+#sidRoyal .sr-name{position:relative;z-index:2;font:800 16px system-ui;color:#fde68a;letter-spacing:.08em;text-transform:uppercase}
+#sidRoyal .sr-sparks i{position:absolute;font-style:normal;font-size:22px;color:#fde68a;text-shadow:0 0 12px #fbbf24;animation:sidFloat 2s ease-in-out infinite}
+#sidRoyal .sr-sparks i:nth-child(1){left:18%;top:26%}
+#sidRoyal .sr-sparks i:nth-child(2){right:20%;top:30%;animation-delay:.5s}
+#sidRoyal .sr-sparks i:nth-child(3){left:24%;bottom:24%;animation-delay:1s}
+#sidRoyal .sr-sparks i:nth-child(4){right:22%;bottom:26%;animation-delay:1.4s}
+@keyframes sidPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}

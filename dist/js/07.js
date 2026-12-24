@@ -5,15 +5,15 @@ const apply=()=>{if(info.name&&info.name!=me){rooms.forEach(r=>r.seats=r.seats.m
 if(info.rname&&info.name&&!rooms.some(r=>r.mine||r.n==info.rname))rooms.unshift({n:info.rname,host:info.name,id:100100,l:'India',t:'Live',v:1,pin:'',mine:1,cat:'Dosti',seats:Array(9).fill(null),chat:[]});
 function mark(){document.querySelectorAll('#pn,#seats .seat>span,#home .cardhost div>span:first-child,#mbody b,#sc p').forEach(e=>{const t=e.textContent.split('·').pop().replace(/^\s*VIP\d+ /,'').replace(/[^\p{L}\p{M}\p{N} .]/gu,'').trim(),g=t==me?info.gender:G[t];
 if(g){if(e.dataset.g!=g)e.dataset.g=g}else if(e.dataset.g)delete e.dataset.g});
-const d=info.dob?info.dob.split('-').reverse().join('-'):'';if(d&&$('pid').dataset.dob!=d)$('pid').dataset.dob=d}
+if($('pid')?.dataset.dob)delete $('pid').dataset.dob}
 new MutationObserver(mark).observe($('app'),{childList:true,subtree:true,characterData:true});
 function form(){const my=rooms.find(r=>r.mine&&!r.official);let pic=photo||'';
 const pv=el('div','pv',pic?'':me[0]);pv.style.margin='4px auto 10px';const show_=()=>{if(pic){pv.textContent='';pv.style.backgroundImage=`url(${pic})`}};show_();
 const inp=(type,val)=>{const i=el('input','frm');i.type=type;if(type!='file')i.value=val;return i};
-const f=inp('file');f.accept='image/*';const nm=inp('text',me=='Aap'?'':me),rn=inp('text',my?my.n:''),dob=inp('date',info.dob||''),gd=el('select','frm'),err=el('p');nm.maxLength=rn.maxLength=30;dob.max=new Date().toISOString().slice(0,10);
+const f=inp('file');f.accept='image/*';const nm=inp('text',me=='Aap'?'':me),rn=inp('text',my?my.n:''),dob=inp('date','1998-01-01'),gd=el('select','frm'),err=el('p');nm.maxLength=rn.maxLength=30;dob.max=new Date().toISOString().slice(0,10);
 [['','Chunein'],['m','Male'],['f','Female']].forEach(([v,t])=>gd.append(new Option(t,v)));gd.value=info.gender||'';
 f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.createObjectURL(x);img.onload=()=>{const k=Math.min(1,500/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);pic=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);show_()};img.src=u};
-const save=go=>{const name=nm.value.trim(),room=rn.value.trim();if(!name||!room||!gd.value||!dob.value){err.textContent='Naam, room ka naam, male/female aur date of birth bharein.';return}
+const save=go=>{const name=nm.value.trim(),room=rn.value.trim();if(!name||!room||!gd.value){err.textContent='Naam, room ka naam aur male/female bharein.';return}
 if(rooms.some(r=>r!=my&&(r.n==room||(!r.official&&r.host==name)))){err.textContent='Yeh naam pehle se hai, doosra likhein.';return}
 info={name,gender:gd.value,dob:dob.value,rname:room,photo:pic||info.photo||''};saveMe();apply();
 let r=my;if(!r){r={n:room,l:'India',t:'Live',v:1,pin:'',mine:1,cat:'Dosti',seats:[me,null,null,null,null,null,null,null,null],chat:[]};rooms.unshift(r)}
