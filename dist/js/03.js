@@ -11,6 +11,7 @@ const save=()=>{try{localStorage.setItem('htShop',JSON.stringify({coins,have:[..
 const fmtLeft=ts=>{if(!ts)return'';const ms=ts-Date.now();if(ms<=0)return'Expired';const h=Math.ceil(ms/36e5);if(h>=24){const d=Math.floor(h/24),rh=h%24;return d+'d'+(rh?' '+rh+'h':'')+' baki'}return h+'h baki'};
 window.shopExp=fmtLeft;
 const pic=k=>{const i=el('img','sv');i.src=FRIMG[k];i.alt='';return i};
+window.htFrameOff=()=>{if(frame==-1){frame=0;key='';profile();if(!shop.hidden&&curView=='shop')open_(curView)}};
 function put(a){if(!a)return;a.querySelector('.sv')?.remove();if(frame==-1&&key){a.style.boxShadow='none';a.append(pic(key))}}
 const p0=profile;profile=function(){p0();put($('av'));save()};
 const d0=draw;draw=function(){d0();if(cur)put($('seats').children[cur.seats.indexOf(me)]?.firstElementChild)};
@@ -22,7 +23,7 @@ let activeTab='frame',curView='shop';
 const BACK_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
 const BAG_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
 const SHOP_SVG='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>';
-const TABS=[['frame','Frame'],['entry','Entry'],['bubble','Chat Bubble'],['uid','Special UID']];
+const TABS=[['frame','Frame'],['fjoin','FloatingJoin'],['entry','Entry'],['pbg','Profile BG'],['bubble','Chat Bubble'],['uid','Special UID']];
 
 const durPlans=base=>[
   {days:3,price:base,tag:''},
@@ -129,8 +130,8 @@ function open_(view,note){
       const owned=have.has(k);
       const pvClone=()=>{const d=el('div');d.style.cssText='width:34px;height:34px;border-radius:50%;background:#e8336d center/cover;position:relative;display:grid;place-items:center;color:#fff;font:800 14px system-ui';if(photo)d.style.backgroundImage=`url(${photo})`;else d.textContent=me[0];d.append(pic(k));return d};
       const act=owned
-        ?btn(on?'Active':'Lagayein',()=>{if(on)frame=0;else{key=k;frame=-1}profile();open_(view)},'buy'+(on?' on':''))
-        :btn('Buy',()=>window.shopPick({name:n,basePrice:price,preview:pvClone,onBuy:(days,cost)=>{if(coins<cost)return open_('wallet',`${cost-coins} coins kam hain.`);coins-=cost;have.add(k);expMap[k]=Date.now()+days*864e5;key=k;frame=-1;profile();open_(view,`${n} (${days} days) khareed liya aur laga diya ✓`)}}),'buy');
+        ?btn(on?'Active':'Lagayein',()=>{if(on)frame=0;else{window.svgaFr?.off();key=k;frame=-1}profile();open_(view)},'buy'+(on?' on':''))
+        :btn('Buy',()=>window.shopPick({name:n,basePrice:price,preview:pvClone,onBuy:(days,cost)=>{if(coins<cost)return open_('wallet',`${cost-coins} coins kam hain.`);coins-=cost;have.add(k);expMap[k]=Date.now()+days*864e5;window.svgaFr?.off();key=k;frame=-1;profile();open_(view,`${n} (${days} days) khareed liya aur laga diya ✓`)}}),'buy');
       c.append(pv,el('b','',n),el('small','',owned?(on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+price+' coins'));
       if(owned&&expMap[k])c.append(el('span','exp-tag','⏳ '+fmtLeft(expMap[k])));
       c.append(act);
