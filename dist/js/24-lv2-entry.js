@@ -19,7 +19,7 @@ let live,run=0;function stop(){run++;live?.remove();live=null}
 async function play(){stop();const id=run;try{const m=await load();if(id!=run)return;const c=canvas(m),g=c.getContext('2d');live=c;
 c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:40';$('app').append(c);const t0=performance.now();
 const step=t=>{if(id!=run)return;const n=Math.floor(Math.max(0,t-t0)*m.fps/1000);if(n>=m.n)return stop();paint(g,m,n);requestAnimationFrame(step)};requestAnimationFrame(step)}catch(e){say('System','Entry animation is phone par nahi chal payi')}}
-const e0=enter;enter=function(r){e0(r);if(S.on)play();else stop()};
+const e0=enter;enter=function(r){e0(r);if(S.on){window.ice50?.stop();play()}else stop()};
 window.lv2={stop,off(){S.on=false;keep();$('shop')?.querySelector('.lv2')?.remove()}};
 $('back').addEventListener('click',stop);
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.lv2')||body.querySelector('.bal'))return;
@@ -27,7 +27,7 @@ const bag=![...shop.querySelectorAll('.shead button')].some(b=>b.textContent=='�
 const c=el('div','item lv2'),pv=el('div');pv.style.cssText='height:130px;display:grid;place-items:center';
 load().then(m=>{const k=canvas(m);k.style.height='130px';paint(k.getContext('2d'),m,45);pv.append(k)}).catch(()=>pv.textContent='🎬');
 const redo=()=>{keep();c.remove();card()};let sure=false;
-const act=btn(S.own?(S.on?'Hatayein':'Lagayein'):'Kharidein',()=>{if(S.own){S.on=!S.on;if(S.on)window.vip9.off();return redo()}
+const act=btn(S.own?(S.on?'Hatayein':'Lagayein'):'Kharidein',()=>{if(S.own){S.on=!S.on;if(S.on){window.vip9.off();window.ice50?.off();}return redo()}
 if(coins<PRICE){act.textContent=(PRICE-coins)+' coins kam hain';return}
 if(!sure){sure=true;act.textContent='Pakka? '+PRICE+' coins';return}
 coins-=PRICE;S.own=true;profile();shop.querySelectorAll('.shead button').forEach(b=>{if(b.textContent.startsWith('🪙'))b.textContent='🪙 '+coins});redo()},'buy'+(S.own?' on':''));

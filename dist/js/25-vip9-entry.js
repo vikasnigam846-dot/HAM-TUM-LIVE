@@ -18,13 +18,13 @@ v.ontimeupdate=()=>{if(v.currentTime>.4)pic.style.opacity=1};
 const done=()=>{w.remove();if(live==w)live=null};v.onended=v.onerror=done;w.append(v,pic);a.append(w);
 v.play().catch(()=>{if(live!=w)return;v.muted=true;v.play().catch(done)})}
 window.vip9={stop,off(){S.on=false;keep();$('shop')?.querySelector('.vip9')?.remove()}};
-const e0=enter;enter=function(r){stop();e0(r);if(S.on){window.lv2.stop();play()}};
+const e0=enter;enter=function(r){stop();e0(r);if(S.on){window.lv2.stop();window.ice50?.stop();play()}};
 $('back').addEventListener('click',stop);
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.vip9')||body.querySelector('.bal'))return;
 const bag=![...shop.querySelectorAll('.shead button')].some(b=>b.textContent=='🎒');if(bag&&!S.own)return;
 const c=el('div','item vip9'),pv=el('img');pv.src='data:image/jpeg;base64,'+POSTER;pv.alt='';pv.style.cssText='height:130px;object-fit:contain';
 const redo=()=>{keep();c.remove();card()};let sure=false;
-const act=btn(S.own?(S.on?'Hatayein':'Lagayein'):'Kharidein',()=>{if(S.own){S.on=!S.on;if(S.on)window.lv2.off();return redo()}
+const act=btn(S.own?(S.on?'Hatayein':'Lagayein'):'Kharidein',()=>{if(S.own){S.on=!S.on;if(S.on){window.lv2.off();window.ice50?.off();}return redo()}
 if(coins<PRICE){act.textContent=(PRICE-coins)+' coins kam hain';return}
 if(!sure){sure=true;act.textContent='Pakka? '+PRICE+' coins';return}
 coins-=PRICE;S.own=true;profile();shop.querySelectorAll('.shead button').forEach(b=>{if(b.textContent.startsWith('🪙'))b.textContent='🪙 '+coins});redo()},'buy'+(S.own?' on':''));
