@@ -37,6 +37,53 @@ jobs:
             npx cap add android
           fi
 
+      - name: Apply Ham Tum Live app launcher icons
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          import os
+          from PIL import Image, ImageDraw
+
+          src = Image.open("dist/assets/logo.jpg").convert("RGBA")
+          w, h = src.size
+          s = min(w, h)
+          src = src.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
+
+          res_dir = "android/app/src/main/res"
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (icon_sz, fg_sz) in densities.items():
+              out = os.path.join(res_dir, folder)
+              os.makedirs(out, exist_ok=True)
+
+              # Standard square icon
+              sq = src.resize((icon_sz, icon_sz), Image.LANCZOS)
+              sq.save(os.path.join(out, "ic_launcher.png"), "PNG")
+
+              # Circular round icon
+              mask = Image.new("L", (icon_sz, icon_sz), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, icon_sz - 1, icon_sz - 1), fill=255)
+              rd = Image.new("RGBA", (icon_sz, icon_sz), (0, 0, 0, 0))
+              rd.paste(sq, (0, 0), mask)
+              rd.save(os.path.join(out, "ic_launcher_round.png"), "PNG")
+
+              # Full-bleed adaptive icon foreground (emblem already safe inside center 65%)
+              fg = src.resize((fg_sz, fg_sz), Image.LANCZOS)
+              fg.save(os.path.join(out, "ic_launcher_foreground.png"), "PNG")
+
+          bg_xml = os.path.join(res_dir, "values", "ic_launcher_background.xml")
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, "w", encoding="utf-8") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#220a42</color>\n</resources>\n')
+          print("Generated Android launcher icons for all densities!")
+          PY
+
       - name: Sync dist into Android and build APK
         run: |
           npx cap copy android

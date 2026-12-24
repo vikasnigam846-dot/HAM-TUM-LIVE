@@ -591,3 +591,21 @@ canvas.sv-anim{
   box-shadow:0 6px 18px rgba(155,77,255,.35);
   cursor:pointer;
 }
+
+/* App Logo polish */
+#splash img.logo{
+  border-radius:26%!important;
+  object-fit:cover;
+  aspect-ratio:1/1;
+  box-shadow:0 14px 32px rgba(42,10,72,.38)!important;
+  filter:none!important;
+}
+#home header img.logo{
+  border-radius:14px!important;
+  object-fit:cover;
+  aspect-ratio:1/1;
+  height:48px;
+  width:48px!important;
+  box-shadow:0 4px 12px rgba(42,10,72,.35)!important;
+  filter:none!important;
+}

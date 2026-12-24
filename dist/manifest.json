@@ -1,0 +1,17 @@
+{
+  "name": "Ham Tum Live",
+  "short_name": "Ham Tum",
+  "description": "Ham Tum Live Voice Chat Room App",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#220a42",
+  "theme_color": "#220a42",
+  "icons": [
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
