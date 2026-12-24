@@ -130,7 +130,8 @@ function mountVAP(spec){
     v.play().catch(()=>{if(id!=run)return;v.muted=true;v.play().catch(done)});
   }
 
-  const api={stop,isOn:()=>!!S.on,off(){S.on=false;keep();const b=$('shop')?.querySelector('.sbody');if(b){b.querySelector('.'+spec.cls)?.remove();delete b.dataset['done_'+spec.cls]}}};
+  const doneKey='done_'+spec.cls.replace(/-/g,'_');
+  const api={stop,isOn:()=>!!S.on,off(){S.on=false;keep();const b=$('shop')?.querySelector('.sbody');if(b){b.querySelector('.'+spec.cls)?.remove();delete b.dataset[doneKey]}}};
   window[spec.global]=api;
 
   const e0=enter;
@@ -148,8 +149,8 @@ function mountVAP(spec){
 
   function card(){
     const shop=$('shop'),body=shop.querySelector('.sbody');
-    if(!body||body.querySelector('.bal')||body.dataset['done_'+spec.cls])return;
-    body.dataset['done_'+spec.cls]='1';
+    if(!body||body.querySelector('.bal')||body.dataset[doneKey])return;
+    body.dataset[doneKey]='1';
     checkExp();
     const view=shop.dataset.view||'shop';
     if(view=='bag'&&!S.own)return;
@@ -159,7 +160,7 @@ function mountVAP(spec){
     const im=el('img');im.alt='';im.style.cssText='width:100%;height:100%;object-fit:contain';
     getThumb(spec.cfg,spec.seekSec).then(u=>{im.src=u}).catch(()=>{pv.textContent=spec.fallbackEmoji||'🎬'});
     pv.append(im);
-    const redo=()=>{keep();delete body.dataset['done_'+spec.cls];c.remove();card()};
+    const redo=()=>{keep();delete body.dataset[doneKey];c.remove();card()};
     const onPick=extend=>(days,cost)=>{
       if(coins<cost)return;
       coins-=cost;S.own=true;
