@@ -79,10 +79,10 @@ const e0=enter;
 enter=function(r){
   checkExp();stop();e0(r);
   const it=ITEMS.find(x=>x.id==S.active);
-  if(it)play(it);
+  if(it){window.vapWolf?.stop();play(it)}
 };
 $('back').addEventListener('click',stop);
-window.htFJ={stop,play:id=>play(ITEMS.find(x=>x.id==id))};
+window.htFJ={stop,play:id=>play(ITEMS.find(x=>x.id==id)),off(){if(S.active){S.active='';keep();const b=$('shop')?.querySelector('.sbody');if(b){delete b.dataset.fjDone;b.querySelectorAll('.fj-card').forEach(x=>x.remove());buildCards()}}}};
 
 const pvThumb=item=>()=>{const d=el('div');d.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:'+item.bg;Promise.all([load(item.url),dyn()]).then(([m,ov])=>{const k=el('canvas');k.width=m.w;k.height=m.h;k.style.cssText='width:100%;height:auto';paint(k.getContext('2d'),m,Math.floor(m.n/2),ov);d.append(k)}).catch(()=>d.textContent='✨');return d};
 
@@ -106,11 +106,11 @@ function buildCards(){
       coins-=cost;
       const base=extend?Math.max(Date.now(),(S.own[item.id]?.exp)||0):Date.now();
       S.own[item.id]={exp:base+days*864e5};
-      if(!extend)S.active=item.id;
+      if(!extend){S.active=item.id;window.vapWolf?.off()}
       profile();window.shopSyncBal?.();refresh();
     };
     const act=own
-      ?btn(on?'Active':'Lagayein',()=>{S.active=on?'':item.id;refresh()},'buy'+(on?' on':''))
+      ?btn(on?'Active':'Lagayein',()=>{S.active=on?'':item.id;if(S.active)window.vapWolf?.off();refresh()},'buy'+(on?' on':''))
       :btn('Buy',()=>window.shopPick({name:item.name,basePrice:item.price,preview:pvThumb(item),onBuy:onPick(false)}),'buy');
     c.append(pv,el('b','',item.name),el('small','',own?(on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+item.price+' coins'));
     if(own&&own.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(own.exp):'')));
