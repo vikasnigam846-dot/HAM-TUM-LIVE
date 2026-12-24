@@ -1,0 +1,5 @@
+.c{overflow:hidden;background-size:cover!important;background-position:center!important}.badge{position:absolute;top:8px;left:8px;border-radius:12px;padding:2px 9px;font:800 11px system-ui;background:#0008;color:#fff}.badge.live{background:#e0244a}.rid{font-size:11px}
+#grid{grid-auto-rows:max-content}.c{height:max-content;aspect-ratio:auto;padding:0;display:block;background:var(--card)!important;color:var(--ink);text-shadow:none;border:1px solid #e8336d44}
+.cv{aspect-ratio:16/10;position:relative;display:grid;place-items:center}.note{font-size:40px}.cnt{position:absolute;right:8px;bottom:8px;border-radius:12px;padding:2px 9px;font-size:12px;background:#0008;color:#fff}
+.inf{padding:8px 10px}.inf>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cardhost{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px}.cardhost small{display:block;color:#e8336d;font-weight:700}
+.dp{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e8336d;color:#fff;font-weight:800}

@@ -1,0 +1,10 @@
+
+#room header #title{flex:0 1 auto!important;max-width:58%;gap:6px;padding:2px 12px 2px 2px!important;border:1px solid #24504a!important;background:#0f201e!important;box-shadow:0 3px 8px #0007!important;font-size:13px}
+#room header #title i{width:30px;height:30px}#room header #title small{font-size:9px}
+#dots{flex:none;width:34px;height:34px;padding:0;border-radius:50%;font:900 20px system-ui;background:#0f201e!important;border:1px solid #24504a!important;color:#fff!important}
+#room header #mem{margin-left:auto}
+#bgm{left:10px;right:10px;top:58px;bottom:auto}
+#bgm b{display:block;color:#fff;padding:4px 6px}
+#bgm div{display:flex;gap:6px;flex-wrap:wrap}
+#bgm button,#bgm label{width:58px;height:58px;border-radius:14px;border:2px solid #fff4;color:#fff;font:800 10px system-ui;display:grid;place-items:end center;padding:4px;text-shadow:0 1px 3px #000;cursor:pointer}
+#bgm .on{border-color:#2dd4bf}#bgm input{display:none}

@@ -1,0 +1,4 @@
+#seats .seat:first-child{grid-column:1/-1;justify-self:center}
+#title{min-width:0;display:flex;gap:8px;align-items:center;text-align:left;cursor:pointer}
+#title i{width:40px;height:40px;flex:none;border-radius:50%;background:#e8336d center/cover;display:grid;place-items:center;font-style:normal}
+#title span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#title small{display:block;font-size:11px;opacity:.8}

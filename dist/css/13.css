@@ -1,0 +1,6 @@
+
+#send .who{display:none!important}
+#room #send{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 4px!important;height:auto!important;border-radius:24px!important;padding:8px!important;flex-shrink:0}
+#send #msg{order:-2;flex:1 1 calc(100% - 64px)!important;width:auto!important;min-width:0!important;height:48px!important;padding:0 16px!important;font-size:16px!important;border-radius:24px!important;background:#fff!important;color:#111!important;border:2px solid #14b8a6!important}
+#send .go{order:-1;flex:0 0 52px!important;width:52px!important;height:48px!important;margin:0!important;padding:8px!important;border-radius:24px!important}
+#room header .pill{background:linear-gradient(90deg,#0d9488,#14b8a6,#f59e0b)!important;border:1px solid #2dd4bf!important;color:#fff!important;box-shadow:none!important}

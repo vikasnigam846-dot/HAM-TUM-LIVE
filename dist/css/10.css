@@ -1,0 +1,7 @@
+
+#sheet>.box{background:#0f201e!important;color:#fff!important;border:1px solid #24504a!important}
+#sheet>.box b,#sheet>.box p,#sheet>.box small,#sheet>.box button,#sheet>.box button span{color:#fff!important}
+#room #send{background:#0f201e!important;border:1px solid #24504a!important}
+#sheet .rb{background:#163330!important;border:1px solid #2f6a60!important}
+.thg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tht{display:block;padding:0;text-align:center;font-size:11px;cursor:pointer}
+.tht i{display:grid;place-items:center;aspect-ratio:9/16;border-radius:12px;border:2px solid #24504a;font:30px system-ui}.tht.on i{border-color:#f59e0b}
