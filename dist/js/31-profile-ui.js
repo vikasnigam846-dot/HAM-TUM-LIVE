@@ -353,18 +353,67 @@ function render(){
   });
   relBox.append(rhd,slots);
 
-  const actions=el('div','np-actions');
-  [['🛍️','Shop','Store'],['👛','Wallet','Wallet'],['🎒','My Bag','My Bag'],['🖼️','Moment','Moment'],['💬','Messages','Messages'],['⚙️','Settings','Settings']].forEach(([ic,lbl,act])=>{
-    const b=el('button','np-act');b.type='button';b.append(el('i','',ic),lbl);
-    b.onclick=()=>{
-      if(act=='Moment')show('moment');
-      else if(act=='Messages')show('msgs');
-      else feature(act);
-    };
-    actions.append(b);
-  });
+  const ic=(d)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const IC={
+    wallet:ic('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2"/><path d="M3 10h18"/>'),
+    bag:ic('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'),
+    store:ic('<path d="M3 9h18l-1.5 11h-15Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>'),
+    rel:ic('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>'),
+    moment:ic('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/>'),
+    guard:ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>'),
+    set:ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
+    fb:ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M12 7v4"/><path d="M12 14h.01"/>')
+  };
+  const mkRow=(svg,lbl,onClick,opts={})=>{
+    const b=el('button','np-mrow');b.type='button';
+    const w=el('span','np-mic');w.innerHTML=svg;
+    if(opts.dot)w.append(el('i','np-dot'));
+    b.append(w,el('span','np-mtxt',lbl));
+    if(opts.right)b.append(el('span','np-mval',opts.right));
+    else b.append(el('span','np-marr','›'));
+    b.onclick=onClick;return b;
+  };
+  const openGuard=()=>{
+    const g=readLS('htGuard',{name:''});
+    const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
+    const items=[el('p','',g.name?('🛡️ Aapka Guardian: '+g.name):'Apna Guardian Knight chunein!')];
+    if(g.name)items.push(btn('✕ '+g.name+' hatayein',()=>{saveLS('htGuard',{name:''});$('sheet').hidden=true},'rb'));
+    pool.forEach(n=>items.push(btn((g.name==n?'✓ ':'🛡️ ')+n+'  (ID: '+idOf(n)+')',()=>{saveLS('htGuard',{name:n});$('sheet').hidden=true;sheet('Guardian Knight',[el('p','','🛡️ '+n+' ab aapke Guardian Knight hain!')])},'rb')));
+    sheet('🛡️ Guardian Knight',items);
+  };
+  const openFB=()=>{
+    const inp=el('input','pe-inp');inp.placeholder='Apna sujhav ya feedback likhein...';inp.maxLength=200;
+    const saved=readLS('htFeedback',[]);
+    const rows=[el('p','','Hamein batayein app kaisi lagi ya kya naya chahiye!'),inp,btn('Feedback Bhejein',()=>{
+      const t=inp.value.trim();if(!t)return;
+      const arr=Array.isArray(saved)?saved:[];arr.unshift({t,at:Date.now()});saveLS('htFeedback',arr.slice(0,20));
+      sheet('Thank You!',[el('p','','Aapka feedback save ho gaya hai ✓')]);
+    },'rb')];
+    if(Array.isArray(saved)&&saved.length)rows.push(el('p','','Pichla feedback: "'+saved[0].t+'"'));
+    sheet('💬 Feedback',rows);
+  };
 
-  sheetEl.append(avRow,nameEl,idRow,chips,stats,myRoomCard,two,famCard,relBox,actions);
+  const groups=el('div','np-groups');
+  const g1=el('div','np-grp');
+  g1.append(
+    mkRow(IC.wallet,'Wallet',()=>feature('Wallet'),{right:'🪙 '+(typeof coins=='number'?coins:0)}),
+    mkRow(IC.bag,'Bag',()=>feature('My Bag')),
+    mkRow(IC.store,'Store',()=>feature('Store'),{dot:true}),
+    mkRow(IC.rel,'Relationship',()=>pickRel('couple','Couple'))
+  );
+  const g2=el('div','np-grp');
+  g2.append(
+    mkRow(IC.moment,'Moment',()=>show('moment')),
+    mkRow(IC.guard,'Guardian Knight',openGuard)
+  );
+  const g3=el('div','np-grp');
+  g3.append(
+    mkRow(IC.set,'Setting',()=>feature('Settings')),
+    mkRow(IC.fb,'Feedback',openFB)
+  );
+  groups.append(g1,g2,g3);
+
+  sheetEl.append(avRow,nameEl,idRow,chips,stats,myRoomCard,two,famCard,relBox,groups);
   root.replaceChildren(cover,sheetEl);
   if(window.svgaFr?.sync)window.svgaFr.sync();
   const pbg=readLS('htPBG',{});

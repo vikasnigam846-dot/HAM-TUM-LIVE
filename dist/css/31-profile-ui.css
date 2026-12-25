@@ -635,3 +635,82 @@
 }
 .np-roomcard.myroom-top .np-rinfo b{color:#2e1065!important}
 .np-roomcard.myroom-top .np-rinfo span{color:#5b21b6!important}
+
+/* Hide legacy Sending / Receiving / Family / CP Couple Jodi bar */
+#mylv,#profile .lvcp,.lvcp{display:none!important}
+
+/* Grouped rounded menu list matching user screenshot */
+.np-groups{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:4px;
+}
+.np-grp{
+  background:#fff;
+  border:1px solid #efecf5;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.04);
+}
+.np-mrow{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px 16px;
+  border:0;
+  border-bottom:1px solid #f4f1f9;
+  background:transparent;
+  color:#1b1526;
+  font:700 15px system-ui,-apple-system,sans-serif;
+  text-align:left;
+  cursor:pointer;
+}
+.np-mrow:last-child{border-bottom:0}
+.np-mrow:active{background:#f7f4fb}
+.np-mic{
+  position:relative;
+  width:26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  color:#1b1526;
+  flex-shrink:0;
+}
+.np-mic .np-dot{
+  position:absolute;
+  top:-1px;
+  right:-2px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#ff3b7f;
+}
+.np-mtxt{flex:1}
+.np-mval{
+  font-size:13.5px;
+  font-weight:800;
+  color:#3b3448;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.np-marr{
+  font-size:18px;
+  color:#a198b3;
+  font-weight:700;
+}
+
+/* Dark mode for grouped menu rows */
+#profile.np-dark .np-grp{
+  background:#14141a!important;
+  border-color:#262632!important;
+  box-shadow:none!important;
+}
+#profile.np-dark .np-mrow{
+  color:#f4f4f5!important;
+  border-bottom-color:#23232e!important;
+}
+#profile.np-dark .np-mrow:active{background:#1d1d26!important}
+#profile.np-dark .np-mic,#profile.np-dark .np-mval{color:#e4e4e7!important}
