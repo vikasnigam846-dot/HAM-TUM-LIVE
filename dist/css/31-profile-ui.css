@@ -551,7 +551,7 @@
 /* DARK (Black) Mode */
 #profile.np-dark,#profile.np-dark #npRoot{background:#000!important;color:#fff!important}
 #profile.np-dark .np-sheet{background:#0b0b0f!important;box-shadow:0 -4px 20px rgba(0,0,0,.6)!important}
-#profile.np-dark .np-av{border-color:#0b0b0f!important}
+#profile.np-dark .np-av{border-color:#ffd0e8!important}
 #profile.np-dark .np-name,#profile.np-dark .np-stats b,#profile.np-dark .np-scard b,#profile.np-dark .np-act{color:#fff!important}
 #profile.np-dark .np-id,#profile.np-dark .np-stats span,#profile.np-dark .np-scard span{color:#a1a1aa!important}
 #profile.np-dark .np-copy,#profile.np-dark .np-edit-chip{background:#1c1c24!important;border-color:#2e2e3a!important;color:#f4f4f5!important}
@@ -559,9 +559,11 @@
 #profile.np-dark .np-chatcard{background:linear-gradient(125deg,#2a1230 0%,#1d1533 60%,#2c1330 100%)!important;border-color:#44234a!important}
 #profile.np-dark .np-chatpill{background:#231b35!important;color:#fff!important}
 #profile.np-dark .np-bio{color:#f3e8ff!important}
-#profile.np-dark .np-rel{background:linear-gradient(135deg,#12182b 0%,#1a1630 52%,#0f1c2e 100%)!important;border-color:#2b3252!important}
+#profile.np-dark .np-rel{background:linear-gradient(135deg,#2a1230 0%,#1a1630 52%,#2a1230 100%)!important;border-color:#4b2a55!important}
 #profile.np-dark .np-rel-hd b,#profile.np-dark .np-rel-hd span{color:#e0e7ff!important}
-#profile.np-dark .np-rcir{background:#1e2236!important;border-color:#3a4066!important;color:#a5b4fc!important}
+#profile.np-dark .np-rcir{background-color:#1e2236!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-color:#ffb4d8!important;color:#f5d0fe!important}
+#profile.np-dark .np-couple-pair .np-rcir{border-color:#ffd76a!important;box-shadow:0 0 10px #ff7fbc66!important}
+#profile.np-dark .np-couple-heart{background:linear-gradient(135deg,#ff8fc0,#d946ef)!important;box-shadow:0 2px 8px rgba(236,72,153,.6)!important}
 #profile.np-dark .np-online{background:rgba(34,197,94,.16)!important;color:#4ade80!important}
 #profile.np-dark .pe-card{background:#111116!important;color:#fff!important}
 #profile.np-dark .pe-inp{background:#1b1b24!important;border-color:#2f2f3d!important;color:#fff!important}
