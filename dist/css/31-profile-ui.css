@@ -549,3 +549,89 @@
 #profile.np-dark .pe-card{background:#111116!important;color:#fff!important}
 #profile.np-dark .pe-inp{background:#1b1b24!important;border-color:#2f2f3d!important;color:#fff!important}
 #profile.np-dark .pe-cancel,#profile.np-dark .pe-x{background:#23232e!important;border-color:#333342!important;color:#e4e4e7!important}
+
+/* Safe positioning for Dark/Light + Pencil buttons on cover */
+.np-top-acts{
+  top:42px!important;
+  right:14px!important;
+  z-index:6!important;
+}
+.np-cover{
+  min-height:205px!important;
+  height:205px!important;
+}
+
+/* Couple double-seat in Relationship card */
+.np-rel-slots{
+  grid-template-columns:1.45fr 1fr 1fr 1fr!important;
+  align-items:start!important;
+}
+.np-couple-pair{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.np-couple-pair .np-rcir{
+  width:46px!important;
+  height:46px!important;
+}
+.np-couple-pair .np-rcir+.np-rcir{
+  margin-left:-12px;
+}
+.np-couple-heart{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  box-shadow:0 2px 6px rgba(236,72,153,.35);
+  z-index:3;
+}
+/* List rows for Joined Rooms / Followed Rooms / Family sheets */
+.np-lrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.07);
+  color:inherit;
+  text-align:left;
+  margin-bottom:8px;
+  cursor:pointer;
+}
+.np-lav{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#9b4dff,#ec4899) center/cover no-repeat;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font:800 18px system-ui,sans-serif;
+  flex-shrink:0;
+}
+.np-lmeta{flex:1;min-width:0}
+.np-lmeta b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-lmeta small{display:block;font-size:12px;opacity:.8;margin-top:1px}
+.np-roomcard.myroom-top{
+  background:linear-gradient(125deg,#fce7f3 0%,#ede9fe 58%,#f5d0fe 100%)!important;
+  color:#2e1065!important;
+  border:1px solid #f3d5ea;
+  box-shadow:0 6px 16px rgba(217,70,239,.1)!important;
+}
+.np-roomcard.myroom-top .np-rinfo small{
+  background:#fff!important;
+  color:#9333ea!important;
+}
+.np-roomcard.myroom-top .np-rinfo b{color:#2e1065!important}
+.np-roomcard.myroom-top .np-rinfo span{color:#5b21b6!important}
