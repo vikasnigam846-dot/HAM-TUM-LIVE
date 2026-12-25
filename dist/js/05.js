@@ -15,7 +15,7 @@ window.htLogout=()=>{try{localStorage.removeItem('htAuth')}catch(e){}location.re
 /* Agar ID pehle se bani hai ya user login hai, to seedha app kholein */
 if(savedAuth.signedIn||savedMe.name){
   restoreUser();
-  $('splash').style.visibility='';
+  show('home');
   setTimeout(()=>{restoreUser();enterApp();if(typeof profile=='function')profile()},0);
   return;
 }
@@ -43,7 +43,7 @@ function open_(u){
   if(p)curMe.photo=p;
   saveLS('htMe',curMe);
   saveLS('htAuth',{signedIn:true,email:u.email||'',name:me,photo:photo||''});
-  box.remove();$('splash').style.visibility='';enterApp();if(typeof profile=='function')profile();
+  box.remove();if($('splash'))$('splash').classList.remove('on');enterApp();if(typeof profile=='function')profile();
 }
 const load=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.append(x)});
 if(ready){const b='https://www.gstatic.com/firebasejs/10.12.2/';load(b+'firebase-app-compat.js').then(()=>load(b+'firebase-auth-compat.js')).then(()=>{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();return auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}).catch(()=>{auth=null;msg('Login load nahi hua. Internet check karke dobara kholein.')})}
