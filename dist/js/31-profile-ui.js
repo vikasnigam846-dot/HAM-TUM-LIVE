@@ -173,9 +173,8 @@ function render(){
 
   const chips=el('div','np-chips');
   chips.append(el('span','np-flag','🇮🇳'));
-  const age=calcAge(info.dob);
   const g=info.gender=='f'?'f':'m';
-  chips.append(el('span','np-gchip'+(g=='f'?' f':''),(g=='f'?'♀':'♂')+(age?' '+age:'')));
+  chips.append(el('span','np-gchip'+(g=='f'?' f':''),g=='f'?'♀ Female':'♂ Male'));
 
   const stats=el('div','np-stats');
   const mkSt=(n,t,fn)=>{const b=el('button');b.type='button';b.innerHTML=`<b>${n}</b><span>${t}</span>`;b.onclick=fn;return b};

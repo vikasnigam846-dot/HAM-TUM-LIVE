@@ -5,7 +5,7 @@ const apply=()=>{if(info.name&&info.name!=me){rooms.forEach(r=>r.seats=r.seats.m
 if(info.rname&&info.name&&!rooms.some(r=>r.mine||r.n==info.rname))rooms.unshift({n:info.rname,host:info.name,id:100100,l:'India',t:'Live',v:1,pin:'',mine:1,cat:'Dosti',seats:Array(9).fill(null),chat:[]});
 function mark(){document.querySelectorAll('#pn,#seats .seat>span,#home .cardhost div>span:first-child,#mbody b,#sc p').forEach(e=>{const t=e.textContent.split('·').pop().replace(/^\s*VIP\d+ /,'').replace(/[^\p{L}\p{M}\p{N} .]/gu,'').trim(),g=t==me?info.gender:G[t];
 if(g){if(e.dataset.g!=g)e.dataset.g=g}else if(e.dataset.g)delete e.dataset.g});
-const d=info.dob?info.dob.split('-').reverse().join('-'):'';if(d&&$('pid').dataset.dob!=d)$('pid').dataset.dob=d}
+if($('pid').dataset.dob)delete $('pid').dataset.dob}
 new MutationObserver(mark).observe($('app'),{childList:true,subtree:true,characterData:true});
 function form(){const my=rooms.find(r=>r.mine&&!r.official);let pic=photo||'';
 const pv=el('div','pv',pic?'':me[0]);pv.style.margin='4px auto 10px';const show_=()=>{if(pic){pv.textContent='';pv.style.backgroundImage=`url(${pic})`}};show_();
