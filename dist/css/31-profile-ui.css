@@ -175,6 +175,23 @@
   background:#38bdf8;
 }
 .np-gchip.f{background:#f472b6}
+.np-lvchip{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(90deg,#f59e0b,#e8336d);
+}
+.np-gdchip{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(90deg,#4f46e5,#7c3aed);
+  cursor:pointer;
+}
 
 .np-stats{
   display:flex;

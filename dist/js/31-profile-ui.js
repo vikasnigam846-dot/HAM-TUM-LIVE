@@ -33,6 +33,63 @@ const body=document.querySelector('#profile>.body');
 const root=el('div');root.id='npRoot';
 body.prepend(root);
 
+/* Migrate every name-keyed piece of state so VIP Level, Guardian Knight,
+   rooms, relationships and profile details refresh instantly after a rename. */
+const syncAll=()=>{profile();render();if(cur)draw();if($('msgs')?.classList.contains('on')&&typeof inbox=='function')inbox()};
+function renameMe(next){
+  const old=me;
+  if(!next||next==old)return;
+  const renameObj=(key,mapValues)=>{
+    const o=readLS(key,null);if(!o||typeof o!='object'||Array.isArray(o))return;
+    let ch=false;
+    for(const k of Object.keys(o)){
+      if(k==old){o[next]=o[k];delete o[k];ch=true}
+      if(mapValues&&typeof o[k]=='string'&&o[k]==old){o[k]=next;ch=true}
+    }
+    if(ch)saveLS(key,o);
+  };
+  renameObj('htFollow',false);
+  renameObj('htCP',true);
+  renameObj('htReports',false);
+  renameObj('htRel',true);
+  renameObj('htGuard',true);
+  const fam=readLS('htFamily',null);
+  if(fam&&Array.isArray(fam.members)&&fam.members.includes(old)){
+    fam.members=fam.members.map(x=>x==old?next:x);saveLS('htFamily',fam);
+  }
+  const jr=readLS('htJoinedRooms',null);
+  if(Array.isArray(jr)&&jr.some(r=>r&&r.host==old)){
+    jr.forEach(r=>{if(r&&r.host==old)r.host=next});saveLS('htJoinedRooms',jr);
+  }
+  if(typeof dms=='object'&&dms){
+    if(dms[old]&&!dms[next]){dms[next]=dms[old];delete dms[old]}
+    Object.keys(dms).forEach(k=>{if(Array.isArray(dms[k]))dms[k]=dms[k].map(m=>m.startsWith(old+': ')?next+': '+m.slice(old.length+2):m)});
+  }
+  if(Array.isArray(posts))posts.forEach(p=>{if(p&&p.n==old)p.n=next});
+  const fixRoom=r=>{
+    if(!r)return;
+    if(Array.isArray(r.seats))r.seats=r.seats.map(s=>s==old?next:s);
+    if(r.host==old)r.host=next;
+    if(Array.isArray(r.members))r.members=r.members.map(s=>s==old?next:s);
+    if(Array.isArray(r.admins))r.admins=r.admins.map(s=>s==old?next:s);
+    if(Array.isArray(r.muted))r.muted=r.muted.map(s=>s==old?next:s);
+    if(Array.isArray(r.banned))r.banned=r.banned.map(s=>s==old?next:s);
+    if(r.chat&&Array.isArray(r.chat))r.chat.forEach(m=>{if(m&&m.n==old)m.n=next});
+  };
+  rooms.forEach(fixRoom);
+  if(cur&&cur!==rooms.find(r=>r===cur))fixRoom(cur);
+  const covs=readLS('htCovers',null);
+  if(covs&&covs[old]&&!covs[next]){covs[next]=covs[old];delete covs[old];saveLS('htCovers',covs)}
+  me=next;
+}
+window.htRename=name=>{
+  renameMe(name);
+  const latest=readLS('htMe',{});latest.name=me;saveLS('htMe',latest);
+  const au=readLS('htAuth',{});au.name=me;au.signedIn=true;saveLS('htAuth',au);
+  syncAll();
+};
+window.htSyncProfile=syncAll;
+
 /* Edit Profile Modal: Instant Background/Cover + DP Photo + Name + Bio */
 const modal=el('div');modal.id='profEditModal';modal.hidden=true;$('app').append(modal);
 function openEdit(){
@@ -97,12 +154,7 @@ function openEdit(){
   saveBtn.onclick=()=>{
     if(busy>0)return;
     const newName=nmInp.value.trim()||me;
-    if(newName!=me){
-      rooms.forEach(r=>r.seats=r.seats.map(s=>s==me?newName:s));
-      const myR=rooms.find(r=>r.mine&&!r.official);
-      if(myR)myR.host=newName;
-      me=newName;
-    }
+    if(newName!=me)renameMe(newName);
     if(draftPhoto)photo=draftPhoto;
     const latest=readLS('htMe',{});
     latest.name=me;
@@ -114,9 +166,7 @@ function openEdit(){
     au.signedIn=true;au.name=me;if(draftPhoto)au.photo=draftPhoto;
     saveLS('htAuth',au);
     close();
-    profile();
-    render();
-    if(cur)draw();
+    syncAll();
   };
 
   covLbl.append(covInp);covPv.append(covLbl);
@@ -281,6 +331,13 @@ function render(){
   chips.append(el('span','np-flag','🇮🇳'));
   const g=info.gender=='f'?'f':'m';
   chips.append(el('span','np-gchip'+(g=='f'?' f':''),g=='f'?'♀ Female':'♂ Male'));
+  const vipLv=info.vipLevel||(typeof vip=='number'?vip:1);
+  chips.append(el('span','np-lvchip','👑 VIP Level '+vipLv));
+  const guard=readLS('htGuard',{});
+  const gdChip=el('button','np-gdchip',guard.name?('🛡️ Guardian: '+guard.name):'🛡️ Guardian Knight');
+  gdChip.type='button';
+  gdChip.onclick=()=>openGuard();
+  chips.append(gdChip);
 
   const stats=el('div','np-stats');
   const mkSt=(n,t,fn)=>{const b=el('button');b.type='button';b.innerHTML=`<b>${n}</b><span>${t}</span>`;b.onclick=fn;return b};
@@ -377,8 +434,8 @@ function render(){
     const g=readLS('htGuard',{name:''});
     const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
     const items=[el('p','',g.name?('🛡️ Aapka Guardian: '+g.name):'Apna Guardian Knight chunein!')];
-    if(g.name)items.push(btn('✕ '+g.name+' hatayein',()=>{saveLS('htGuard',{name:''});$('sheet').hidden=true},'rb'));
-    pool.forEach(n=>items.push(btn((g.name==n?'✓ ':'🛡️ ')+n+'  (ID: '+idOf(n)+')',()=>{saveLS('htGuard',{name:n});$('sheet').hidden=true;sheet('Guardian Knight',[el('p','','🛡️ '+n+' ab aapke Guardian Knight hain!')])},'rb')));
+    if(g.name)items.push(btn('✕ '+g.name+' hatayein',()=>{saveLS('htGuard',{name:''});$('sheet').hidden=true;render()},'rb'));
+    pool.forEach(n=>items.push(btn((g.name==n?'✓ ':'🛡️ ')+n+'  (ID: '+idOf(n)+')',()=>{saveLS('htGuard',{name:n});$('sheet').hidden=true;render();sheet('Guardian Knight',[el('p','','🛡️ '+n+' ab aapke Guardian Knight hain!')])},'rb')));
     sheet('🛡️ Guardian Knight',items);
   };
   const openFB=()=>{
