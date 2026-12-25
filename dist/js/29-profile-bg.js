@@ -46,6 +46,7 @@ const applyBG=()=>{
   const it=ITEMS.find(x=>x.id==S.active);
   const cls=it?it.cls:'';
   decor(document.querySelector('#profile .hero'),cls);
+  decor(document.querySelector('#npRoot'),cls);
   const pf=$('sheet');
   if(pf&&!pf.hidden&&pf.classList.contains('pf')){
     const pc=pf.querySelector('.pc');

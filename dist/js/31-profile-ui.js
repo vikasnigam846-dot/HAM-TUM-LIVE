@@ -366,9 +366,13 @@ function render(){
 
   sheetEl.append(avRow,nameEl,idRow,chips,stats,myRoomCard,two,famCard,relBox,actions);
   root.replaceChildren(cover,sheetEl);
+  if(window.svgaFr?.sync)window.svgaFr.sync();
+  const pbg=readLS('htPBG',{});
+  if(pbg&&pbg.active=='silver_sword')root.classList.add('pbg-silver');else root.classList.remove('pbg-silver');
 }
 
 window.renderNewProfile=render;
 const p0=profile;profile=function(){p0();render()};
+if($('shop'))new MutationObserver(()=>{if($('shop').hidden)render()}).observe($('shop'),{attributes:true,attributeFilter:['hidden']});
 render();
 })();

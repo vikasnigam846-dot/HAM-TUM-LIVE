@@ -11,7 +11,7 @@ const save=()=>{try{localStorage.setItem('htShop',JSON.stringify({coins,have:[..
 const fmtLeft=ts=>{if(!ts)return'';const ms=ts-Date.now();if(ms<=0)return'Expired';const h=Math.ceil(ms/36e5);if(h>=24){const d=Math.floor(h/24),rh=h%24;return d+'d'+(rh?' '+rh+'h':'')+' baki'}return h+'h baki'};
 window.shopExp=fmtLeft;
 const pic=k=>{const i=el('img','sv');i.src=FRIMG[k];i.alt='';return i};
-window.htFrameOff=()=>{if(frame==-1){frame=0;key='';profile();if(!shop.hidden&&curView=='shop')open_(curView)}};
+window.htFrameOff=()=>{if(frame==-1){frame=0;key='';profile();window.renderNewProfile?.();if(!shop.hidden&&curView=='shop')open_(curView)}};
 function put(a){if(!a)return;a.querySelector('.sv')?.remove();if(frame==-1&&key){a.style.boxShadow='none';a.append(pic(key))}}
 const p0=profile;profile=function(){p0();put($('av'));save()};
 const d0=draw;draw=function(){d0();if(cur)put($('seats').children[cur.seats.indexOf(me)]?.firstElementChild)};

@@ -49,6 +49,7 @@ const putFr=host=>{
 const syncAll=()=>{
   checkExp();
   putFr($('av'));
+  putFr(document.querySelector('.np-av'));
   if(cur){const idx=cur.seats.indexOf(me);if(idx>-1)putFr($('seats').children[idx]?.firstElementChild)}
   $('grid').querySelectorAll('.c').forEach(c=>{const n=c.querySelector('.cardhost span span, .cardhost div span');if(n&&n.textContent.trim().endsWith(me))putFr(c.querySelector('.dp'))});
   const pf=$('sheet');
@@ -58,12 +59,12 @@ const syncAll=()=>{
   }
 };
 
-const p0=profile;profile=function(){p0();putFr($('av'))};
+const p0=profile;profile=function(){p0();putFr($('av'));putFr(document.querySelector('.np-av'))};
 const d0=draw;draw=function(){d0();if(cur)putFr($('seats').children[cur.seats.indexOf(me)]?.firstElementChild)};
 const h0=home;home=function(){h0();syncAll()};
 let pfTick=0;new MutationObserver(()=>{const pf=$('sheet');if(pf&&!pf.hidden&&pf.classList.contains('pf')&&!pfTick){pfTick=1;setTimeout(()=>{pfTick=0;syncAll()},0)}}).observe($('sheet'),{childList:true,attributes:true});
 
-window.svgaFr={off(){if(S.active){S.active='';keep();syncAll();const s=$('shop');if(s&&!s.hidden){const b=s.querySelector('.sbody');if(b){delete b.dataset.sfDone;b.querySelectorAll('.sf-card').forEach(x=>x.remove());buildCards()}}}}};
+window.svgaFr={sync:syncAll,off(){if(S.active){S.active='';keep();syncAll();const s=$('shop');if(s&&!s.hidden){const b=s.querySelector('.sbody');if(b){delete b.dataset.sfDone;b.querySelectorAll('.sf-card').forEach(x=>x.remove());buildCards()}}}}};
 if(S.active){if(frame==-1)frame=0;setTimeout(syncAll,50)}
 
 const pvThumb=it=>()=>{
