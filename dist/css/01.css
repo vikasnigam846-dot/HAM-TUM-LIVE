@@ -3,6 +3,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#170826;--card:#2a1442;--ink:#f8eefc;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#170826;--card:#2a1442;--ink:#f8eefc;color-scheme:dark}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
+@supports (height:100dvh){html,body{height:100dvh}}
 body{background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
 #app{max-width:430px;height:100%;margin:auto;display:flex;flex-direction:column;overflow:hidden;position:relative}
 button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
