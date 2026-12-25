@@ -1,5 +1,5 @@
 
-(()=>{const F=[['Room theme',''],['Dark','#081413'],['Teal','linear-gradient(#0d9488,#081413)'],['Orange','linear-gradient(#b45309,#140b04)'],['Neela','linear-gradient(#1d4ed8,#050a1f)'],['Gulabi','linear-gradient(#be185d,#1f0512)']];
+(()=>{const F=[['Default','']];
 let bg={};try{bg=JSON.parse(localStorage.getItem('htBg')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('htBg',JSON.stringify(bg))}catch(e){say('System','Photo badi hai, app band karne par save nahi rahegi')}};
 const room=$('room'),apply=()=>{};
