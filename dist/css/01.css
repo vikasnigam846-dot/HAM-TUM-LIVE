@@ -88,7 +88,7 @@ header img{width:48px;filter:drop-shadow(0 3px 4px #000a)}#splash img{filter:dro
 #profile{background:linear-gradient(#f6a9dc,#b9ebe3 30%,#fff 55%);color:#4a2a55}
 #profile .hero{background:none;border:0;box-shadow:none}#profile .hero h2{color:#4a2a55}#profile .hero .pill{background:#fff}
 #profile .stats{background:none;border:0;grid-template-columns:repeat(3,1fr)}#profile .stats b{color:#4a2a55}
-#levels,#vipbar,#menu{display:none!important}
+#levels,#menu{display:none!important}
 #profile .tiles{grid-template-columns:repeat(4,1fr);text-align:center;gap:14px 2px;border:2px solid #eec4e6;border-radius:22px}
 #profile .tiles button{display:block;border:0;font-size:11px;font-weight:700;padding:0}
 .ic{display:block;margin:0 auto 4px;width:52px;height:52px;filter:drop-shadow(0 4px 3px #8a4a8055)}

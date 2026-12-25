@@ -69,10 +69,17 @@ window.shopPick=function(opts){
     }
   };
   go.onclick=()=>{
-    const p=plans[sel];
-    if(coins<p.price){close();open_('wallet',(p.price-coins)+' coins kam hain. Pehle coins jodein.');return}
-    close();
-    opts.onBuy(p.days,p.price);
+    try{
+      const p=plans[sel];
+      if(coins<p.price){close();open_('wallet',(p.price-coins)+' coins kam hain. Pehle coins jodein.');return}
+      close();
+      opts.onBuy(p.days,p.price);
+      if(typeof shopSyncBal==='function')shopSyncBal();
+    }catch(err){
+      console.error('shop buy',err);
+      try{close()}catch(e){}
+      alert('Purchase mein error aaya. Dobara try karein.');
+    }
   };
   sync();
   actions.append(cancel,go);

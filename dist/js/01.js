@@ -319,9 +319,12 @@ const pVipOff=profile;profile=function(){pVipOff();
   const c=$('pid').querySelector('.vipchip:not(.svip)');
   if(c){
     if(vipOn){const [n,ic,h]=vc();c.textContent=`${ic} VIP ${vip} ${n}`;c.style.background=grad(h);c.style.color='#fff';c.style.opacity='1';}
-    else{c.textContent='VIP Off (tap VIP to apply)';c.style.background='#8b7aa8';c.style.color='#fff';c.style.opacity='.9';}
+    else{c.textContent='VIP Off';c.style.background='#8b7aa8';c.style.color='#fff';c.style.opacity='.72';c.style.display='none';}
   }
-  const vt=$('vt'); if(vt) vt.textContent=vipOn?('Aapka level: VIP '+vip):'VIP abhi band hai. VIP tab dabakar lagayein.';
+  const sendN=(typeof gifts==='function'&&typeof level==='function')?level(gifts()):1;
+  const recvN=(typeof gifts==='function'&&typeof level==='function')?level(gifts(true)):1;
+  const vt=$('vt'); if(vt) vt.textContent=`📤 Sending Lv.${sendN}  ·  📥 Receiving Lv.${recvN}`;
+  const vb=$('vipbar'); if(vb){vb.onclick=()=>{try{feature('Level')}catch(e){}};const em=vb.querySelector('em'); if(em) em.textContent='Level'; const b=vb.querySelector('b'); if(b) b.textContent='Aapka Level';}
   const pn=$('pn'); if(pn) pn.textContent=me+(vipOn?' 👑':'');
   const av=$('av'); if(av && !vipOn){av.style.boxShadow='';}
 };

@@ -1,6 +1,5 @@
 (()=>{
-/* Pull down anywhere on the screen to restart the app.
-   Only triggers when the visible list is already at the top, so normal scrolling is untouched. */
+/* Pull down at top to refresh the CURRENT screen (no full reload / no page jump). */
 const THRESH=130;
 const style=el('style');
 style.textContent=`
@@ -30,10 +29,25 @@ const scrollable=e=>{
 };
 const blocked=e=>{
   const t=e.target;
-  return t instanceof Element&&!!t.closest('input,textarea,select,#sheet,#modal,#profEditModal');
+  return t instanceof Element&&!!t.closest('input,textarea,select,#sheet,#modal,#profEditModal,#durModal');
+};
+const softRestart=()=>{
+  try{
+    const on=[...document.querySelectorAll('.s')].find(s=>s.classList.contains('on'))?.id;
+    if(on==='room'){ if(typeof draw==='function') draw(); }
+    else if(on==='home'){ if(typeof home==='function') home(); }
+    else if(on==='msgs'){ if(typeof inbox==='function') inbox(); }
+    else if(on==='moment'){ if(typeof feed==='function') feed(); }
+    else if(on==='profile'){ if(typeof profile==='function') profile(); }
+    else if(on==='splash'){ /* stay */ }
+    else if(typeof home==='function') home();
+    if(typeof profile==='function' && on!=='profile') try{profile()}catch(e){}
+    // keep room/seat IDs stable: redraw seats from current room state
+    if(on==='room' && typeof cur!=='undefined' && cur && typeof draw==='function') draw();
+  }catch(e){ console.warn('soft restart',e); }
 };
 let start=null,active=false,pulled=0;
-const reset=()=>{active=false;start=null;pulled=0;ind.hidden=true;ind.classList.remove('ready')};
+const reset=()=>{active=false;start=null;pulled=0;ind.hidden=true;ind.classList.remove('ready');ind.style.opacity='';ind.style.transform='';};
 
 app.addEventListener('touchstart',e=>{
   if(e.touches.length!=1||blocked(e))return;
@@ -52,7 +66,7 @@ app.addEventListener('touchmove',e=>{
   e.preventDefault();
   const p=Math.min(1,dy/THRESH);
   ind.hidden=false;
-  ind.textContent=p>=1?'↻ Chhodtein hi Restart hoga':'↻ Restart ke liye niche kheenchein';
+  ind.textContent=p>=1?'↻ Chhodtein hi Refresh hoga':'↻ Refresh ke liye niche kheenchein';
   ind.style.opacity=String(.45+p*.55);
   ind.style.transform=`translate(-50%,${Math.min(70,dy*.4)}px) scale(${.92+p*.08})`;
   ind.classList.toggle('ready',p>=1);
@@ -65,8 +79,8 @@ app.addEventListener('touchend',()=>{
   if(ok){
     ind.hidden=false;ind.classList.add('ready');
     ind.style.opacity='1';ind.style.transform='translate(-50%,0)';
-    ind.textContent='↻ Restart ho raha hai...';
-    setTimeout(()=>location.reload(),160);
+    ind.textContent='↻ Refresh ho raha hai...';
+    setTimeout(()=>{softRestart();reset();},160);
   }
 },{passive:true});
 
