@@ -23,7 +23,7 @@ let activeTab='frame',curView='shop';
 const BACK_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
 const BAG_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
 const SHOP_SVG='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>';
-const TABS=[['frame','Frame'],['fjoin','FloatingJoin'],['entry','Entry'],['pbg','Profile BG'],['bubble','Chat Bubble'],['uid','Special ID']];
+const TABS=[['frame','Frame'],['fjoin','FloatingJoin'],['entry','Entry'],['pbg','Profile BG'],['bubble','Chat Bubble'],['uid','Special UID']];
 
 const durPlans=base=>[
   {days:3,price:base,tag:''},
@@ -90,7 +90,6 @@ const emptyCard=(ic,title,desc,cls)=>{
 
 const syncBal=()=>shop.querySelectorAll('.shead button.sbal').forEach(b=>{b.textContent='🪙 '+coins});
 window.shopSyncBal=syncBal;
-window.htOpenShopTab=id=>{activeTab=id;open_('shop')};
 
 function open_(view,note){
   cleanExp();
@@ -144,6 +143,8 @@ function open_(view,note){
 
     if(view=='shop'&&activeTab=='bubble'){
       body.append(emptyCard('💬','Chat Bubble jald aa raha hai','Naye stylish chat bubbles yahan add honge.'));
+    }else if(view=='shop'&&activeTab=='uid'){
+      body.append(emptyCard('🪪','Special UID jald aa rahi hai','VIP aur unique Special UID numbers yahan milenge.'));
     }else if(view=='bag'){
       body.append(emptyCard('🎒','Bag khaali hai','Abhi koi frame ya entry nahi hai. Shop se kharidein.','shop-empty-bag'));
     }
