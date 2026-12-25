@@ -170,7 +170,7 @@ function openEdit(){
   };
 
   covLbl.append(covInp);covPv.append(covLbl);
-  avLbl.append(avInp);avRow.append(avPv,avLbl);
+  avLbl.append(avInp);avRow.append(avPv);avPv.append(avLbl);
   btns.append(cancel,saveBtn);
   card.append(hd,covPv,avRow,el('label','pe-lbl','Naam'),nmInp,el('label','pe-lbl','Bio / Status'),bioInp,btns);
   modal.replaceChildren(card);
