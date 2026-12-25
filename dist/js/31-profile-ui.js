@@ -96,30 +96,44 @@ function openEdit(){
   const info=readLS('htMe',{});
   let draftPhoto=photo||info.photo||'';
   let draftCover=info.cover||'';
+  let clearPhoto=false;
   let busy=0;
   const card=el('div','pe-card');
   const hd=el('div','pe-head');
   const close=()=>{modal.hidden=true;modal.replaceChildren()};
-  const x=el('button','pe-x','×');x.type='button';x.onclick=close;
-  hd.append(el('b','','Profile Edit Karein'),x);
+  const x=el('button','pe-x','←');x.type='button';x.onclick=close;x.setAttribute('aria-label','Wapas');
+  const hdTx=el('div');hdTx.append(el('b','','Edit Profile'),el('span','pe-sub','Set up your identity in voice rooms'));
+  hd.append(x,hdTx);
 
   const covPv=el('div','pe-cover-pv');
   if(draftCover)covPv.style.backgroundImage=`url("${draftCover}")`;
   const covLbl=el('label','pe-pick','🖼️ Background Photo Badlein');
   const covInp=el('input');covInp.type='file';covInp.accept='image/*';covInp.hidden=true;
 
-  const avRow=el('div','pe-av-row');
-  const avPv=el('div','pe-av-pv',draftPhoto?'':(me||'A')[0]);
+  const avInp=el('input');avInp.type='file';avInp.accept='image/*';avInp.hidden=true;avInp.id='peAvInput';
+  const avWrap=el('div','pe-av-wrap');
+  const avRing=el('div','pe-av-ring');
+  const avPv=el('label','pe-av-pv',draftPhoto?'':(me||'A')[0]);
   if(draftPhoto)avPv.style.backgroundImage=`url("${draftPhoto}")`;
-  const avLbl=el('label','pe-av-btn','📷 Profile Photo Badlein');
-  const avInp=el('input');avInp.type='file';avInp.accept='image/*';avInp.hidden=true;
+  avRing.append(avPv,el('span','pe-av-badge','✏️'));
+  const avLbl=el('label','pe-av-btn','🖼️ Choose Photo from Gallery');avLbl.htmlFor='peAvInput';
+  const initialsBtn=el('button','pe-initials','Use initials avatar instead');initialsBtn.type='button';
+  const avPickWrap=el('div','pe-av-pick-wrap');avPickWrap.append(avLbl,initialsBtn);
+  avWrap.append(avRing,avPickWrap);
 
   const nmInp=el('input','pe-inp');nmInp.type='text';nmInp.maxLength=30;nmInp.value=me||'';nmInp.placeholder='Apna naam likhein';
-  const bioInp=el('input','pe-inp');bioInp.type='text';bioInp.maxLength=80;bioInp.value=info.bio||'';bioInp.placeholder='Apna bio / status likhein';
+  const bioInp=el('textarea','pe-inp');bioInp.rows=3;bioInp.maxLength=80;bioInp.value=info.bio||'';bioInp.placeholder='Bio';
 
-  const btns=el('div','pe-btns');
-  const cancel=el('button','pe-cancel','Cancel');cancel.type='button';cancel.onclick=close;
   const saveBtn=el('button','pe-save','Save Profile');saveBtn.type='button';
+  const INT_LIST=['Music','Comedy','Shayari','Gaming','Friendship','Singing'];
+  const selInts=new Set(Array.isArray(info.interests)?info.interests.filter(v=>INT_LIST.includes(v)):[]);
+  const chipWrap=el('div','pe-chips');
+  INT_LIST.forEach(n=>{
+    const on=selInts.has(n);
+    const b=el('button','pe-chip'+(on?' on':''),(on?'✓ ':'')+n);b.type='button';
+    b.onclick=()=>{if(selInts.has(n)){selInts.delete(n);b.className='pe-chip';b.textContent=n}else{selInts.add(n);b.className='pe-chip on';b.textContent='✓ '+n}};
+    chipWrap.append(b);
+  });
   const syncBusy=()=>{saveBtn.disabled=busy>0;saveBtn.textContent=busy>0?'Photo load ho rahi hai...':'Save Profile'};
 
   covInp.onchange=()=>{
@@ -140,8 +154,8 @@ function openEdit(){
     const f=avInp.files[0];if(!f)return;
     busy++;syncBusy();
     compressImg(f,256,true,0.85,u=>{
-      draftPhoto=u;photo=u;
-      avPv.textContent='';avPv.style.backgroundImage=`url("${u}")`;
+      draftPhoto=u;clearPhoto=false;photo=u;
+      [...avPv.childNodes].forEach(n=>{if(n.nodeType==3)n.remove()});avPv.style.backgroundImage=`url("${u}")`;
       const latest=readLS('htMe',{});latest.photo=u;saveLS('htMe',latest);
       const au=readLS('htAuth',{});au.photo=u;au.signedIn=true;saveLS('htAuth',au);
       const liveAv=root.querySelector('.np-av');
@@ -151,30 +165,41 @@ function openEdit(){
     avInp.value='';
   };
 
+  initialsBtn.onclick=()=>{
+    draftPhoto='';clearPhoto=true;photo='';
+    [...avPv.childNodes].forEach(n=>{if(n.nodeType==3)n.remove()});
+    avPv.append(document.createTextNode((nmInp.value.trim()||me||'A')[0]));avPv.style.backgroundImage='';
+    const latest=readLS('htMe',{});latest.photo='';saveLS('htMe',latest);
+    const au=readLS('htAuth',{});au.photo='';au.signedIn=true;saveLS('htAuth',au);
+    const liveAv=root.querySelector('.np-av');
+    if(liveAv){liveAv.style.backgroundImage='';[...liveAv.childNodes].forEach(n=>{if(n.nodeType==3)n.remove()});liveAv.append(document.createTextNode((me||'A')[0]))}
+  };
+
   saveBtn.onclick=()=>{
     if(busy>0)return;
     const newName=nmInp.value.trim()||me;
     if(newName!=me)renameMe(newName);
-    if(draftPhoto)photo=draftPhoto;
+    if(clearPhoto){photo='';draftPhoto=''}else if(draftPhoto)photo=draftPhoto;
     const latest=readLS('htMe',{});
     latest.name=me;
-    if(draftPhoto)latest.photo=draftPhoto;
+    if(clearPhoto)latest.photo='';else if(draftPhoto)latest.photo=draftPhoto;
     if(draftCover)latest.cover=draftCover;
     latest.bio=bioInp.value.trim();
+    latest.interests=[...selInts];
     saveLS('htMe',latest);
     const au=readLS('htAuth',{});
-    au.signedIn=true;au.name=me;if(draftPhoto)au.photo=draftPhoto;
+    au.signedIn=true;au.name=me;if(clearPhoto)au.photo='';else if(draftPhoto)au.photo=draftPhoto;
     saveLS('htAuth',au);
     close();
     syncAll();
   };
 
   covLbl.append(covInp);covPv.append(covLbl);
-  avLbl.append(avInp);avRow.append(avPv);avPv.append(avLbl);
-  btns.append(cancel,saveBtn);
-  card.append(hd,covPv,avRow,el('label','pe-lbl','Naam'),nmInp,el('label','pe-lbl','Bio / Status'),bioInp,btns);
+  avPv.append(avInp);
+  const form=el('div','pe-form');
+  form.append(el('label','pe-lbl','Name'),nmInp,el('label','pe-lbl','Bio'),bioInp,el('b','pe-int-title','Choose Your Interests'),el('span','pe-int-sub','Select your favorite topics'),chipWrap,saveBtn);
+  card.append(hd,covPv,avWrap,form);
   modal.replaceChildren(card);
-  modal.onclick=e=>{if(e.target==modal)close()};
   modal.hidden=false;
 }
 
