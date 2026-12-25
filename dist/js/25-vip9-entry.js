@@ -19,9 +19,9 @@ v.ontimeupdate=()=>{if(v.currentTime>.4)pic.style.opacity=1};
 const done=()=>{w.remove();if(live==w)live=null};v.onended=v.onerror=done;w.append(v,pic);a.append(w);
 v.play().catch(()=>{if(live!=w)return;v.muted=true;v.play().catch(done)})}
 window.vip9={stop,off(){S.on=false;keep();$('shop')?.querySelector('.vip9')?.remove()}};
-const e0=enter;enter=function(r){checkExp();stop();e0(r);if(S.on){window.lv2?.stop();window.vapLambo?.stop();play()}};
+const e0=enter;enter=function(r){checkExp();stop();e0(r);if(S.on){window.lv2?.stop();window.vapLambo?.stop();window.goddessEntry?.stop();play()}};
 $('back').addEventListener('click',stop);
-const otherOff=()=>{window.lv2?.off();window.vapLambo?.off()};
+const otherOff=()=>{window.lv2?.off();window.vapLambo?.off();window.goddessEntry?.off()};
 const pvThumb=()=>{const im=el('img');im.src='data:image/jpeg;base64,'+POSTER;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover';return im};
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.vip9')||body.querySelector('.bal'))return;
 checkExp();const view=shop.dataset.view||'shop';if(view=='bag'&&!S.own)return;
