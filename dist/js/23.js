@@ -8,7 +8,7 @@ let h=7;for(const c of n)h=(h*31+c.codePointAt(0))%89999999;const id=own?uidNo:1
 const av=el(own?'label':'div','pav',own&&photo?'':n[0]);if(own){if(photo)av.style.backgroundImage=`url("${photo}")`;const f=el('input');f.type='file';f.accept='image/*';
 f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.createObjectURL(x);img.onload=()=>{const c=el('canvas'),m=Math.min(img.width,img.height);c.width=c.height=256;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);photo=c.toDataURL('image/jpeg',.85);const o=load('htMe');o.photo=photo;store('htMe',o);URL.revokeObjectURL(u);draw();prof(n)};img.src=u};av.append(f)}
 const chips=el('div','ch'),owner=own?cur.mine:n==(cur.host||cur.n);
-chips.append(...[svip&&own?'💎 SVIP'+(svip===true?'':svip):'',own?'👑 VIP '+vip:'Lv.1',owner?'Owner':(cur.admins||[]).includes(n)?'Admin':''].filter(Boolean).map(x=>el('i','',x)));
+chips.append(...[svip&&own?'💎 SVIP'+(svip===true?'':svip):'',own&&vipOn?'👑 VIP '+vip:'Lv.1',owner?'Owner':(cur.admins||[]).includes(n)?'Admin':''].filter(Boolean).map(x=>el('i','',x)));
 const bar=el('div','idr');bar.append(el('span','flag','🇮🇳'),el('span','','| '+id),btn('⧉',()=>{const no=()=>say('System','ID: '+id);navigator.clipboard?navigator.clipboard.writeText(String(id)).then(()=>say('System','ID copy ho gayi'),no):no()}));
 if(own){let fr=frame==-1?$('av').querySelector('.sv')?.cloneNode():null;if(!fr&&svip){fr=node(sv9('frame',svip)).firstChild;fr.classList.add('sv')}if(fr){av.classList.add('fr');av.append(fr)}}
 const tl=el('div','tl'),tile=(ic,t,f,c,on)=>{const b=btn(t,f,(c||'')+(on?' on':''));b.prepend(el('i','',ic));tl.append(b)};

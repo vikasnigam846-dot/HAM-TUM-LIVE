@@ -16,7 +16,7 @@ $('grid').replaceChildren(...list.map((r,i)=>{const c=el('button','c');c.style.b
 if(!list.length)$('grid').append(el('p','','Yahan abhi koi room nahi. + Room se banayein.'))}
 function say(n,t){cur.chat.push([n,t]);draw()}
 function draw(){$('title').textContent=cur.n;$('lock').textContent=cur.pin?'🔒 Locked':'🔓 Lock room';
-$('seats').replaceChildren(...cur.seats.map((s,i)=>{const b=el('button','seat'+(s?' full':''));b.append(el('b',s==me&&frame?'f'+frame:'',s?s[0]:'+'),el('span','',s?(s==me&&vip?'VIP'+vip+' ':'')+s:'Seat '+(i+1)));if(s==me&&photo){const a=b.firstChild;a.textContent='';paint(a);a.style.backgroundSize='cover'}b.onclick=()=>{if(s&&s!=me)return;const at=cur.seats.indexOf(me);if(at>-1)cur.seats[at]=null;if(!s)cur.seats[i]=me;say(me,s?'seat chhod di':`seat ${i+1} par baith gaye`)};return b}));
+$('seats').replaceChildren(...cur.seats.map((s,i)=>{const b=el('button','seat'+(s?' full':''));b.append(el('b',s==me&&frame?'f'+frame:'',s?s[0]:'+'),el('span','',s?(s==me&&vipOn?'VIP'+vip+' ':'')+s:'Seat '+(i+1)));if(s==me&&photo){const a=b.firstChild;a.textContent='';paint(a);a.style.backgroundSize='cover'}b.onclick=()=>{if(s&&s!=me)return;const at=cur.seats.indexOf(me);if(at>-1)cur.seats[at]=null;if(!s)cur.seats[i]=me;say(me,s?'seat chhod di':`seat ${i+1} par baith gaye`)};return b}));
 $('chat').replaceChildren(...cur.chat.map(([n,t])=>{const p=el('p');p.append(el('span','',n+': '),t);return p}));$('chat').scrollTop=1e9}
 function enter(r){cur=r;show('room');draw()}
 $('bf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>$('banner').style.backgroundImage=`url(${r.result})`;r.readAsDataURL(f)};
@@ -26,7 +26,7 @@ $('new').onclick=()=>ask('Room ka naam',n=>{if(!n)return;const r={n,l:'India',t:
 $('lock').onclick=()=>{if(!cur.mine)return say('System','Sirf room banane wala lock kar sakta hai');if(cur.pin){cur.pin='';draw()}else ask('4 ank ka PIN rakhein',p=>/^\d{4}$/.test(p)?(cur.pin=p,say('System','Room lock ho gaya')):say('System','PIN 4 ank ka hona chahiye'))};
 $('mic').onclick=e=>{const off=e.currentTarget.textContent!='🔇';e.currentTarget.textContent=off?'🔇':'🎙️'};
 $('send').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){$('msg').value='';say(me,t)}};
-let vip=1,frame=1,open=null;
+let vip=1,vipOn=false,frame=1,open=null,htApplyVip=null,htRemoveVip=null;
 const uidNo=(()=>{
   let v='';try{v=localStorage.getItem('htUid')||''}catch(e){}
   if(!/^\d+$/.test(v)||+v<1000){
@@ -62,7 +62,7 @@ let photo='',coins=100,signed=false,lang='Hinglish';
 const btn=(t,fn,c)=>{const b=el('button',c,t);b.onclick=fn;return b};
 function paint(e){e.style.backgroundImage=photo?`url(${photo})`:''}
 function profile(){const a=$('av');a.className='av f'+frame;a.replaceChildren($('photo'));if(!photo)a.append(me[0]);paint(a);
-$('pn').textContent=me+' 👑';$('pid').textContent='ID: '+uidNo+' · VIP '+vip;$('vt').textContent='Aapka level: VIP '+vip;
+$('pn').textContent=me+(vipOn?' 👑':'');$('pid').textContent='ID: '+uidNo+(vipOn?' · VIP '+vip:'');$('vt').textContent=vipOn?('Aapka level: VIP '+vip):'Aapka level: Normal';
 $('stats').replaceChildren(...[[6,'Friends'],[rooms.filter(r=>r.f).length,'Follow'],[0,'Followers'],[0,'Visitors']].map(([n,t])=>{const d=el('div');d.append(el('b','',n),t);return d}));
 $('levels').replaceChildren(...[['💎 Wealth LV.1','#4f46e5'],['⭐ Charm LV.1','#b45309']].map(([t,c])=>{const b=btn(t,()=>sheet(t,[el('p','','Demo level. Gifts judne ke baad yeh badhega.')]));b.style.background=c;return b}));
 $('tiles').replaceChildren(...[['👛','Wallet'],['🏪','Mall'],['🎒','My Bag'],['👥','Invite'],['💜','Fan Club'],['🏠','Family'],['📅','Sign-in'],['🤝','Distributors']].map(([i,t])=>{const b=btn(t,()=>feature(t));b.prepend(el('i','',i));return b}));
@@ -113,7 +113,7 @@ const tr=k=>lang=='Hindi'?hi[k]:k;
 let cid='',phone='',mail='';
 navDraw=function(){const on=document.querySelector('.s.on').id,now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];$('nav').replaceChildren(...['Live','Audio Live','Message','Moment','Profile'].map(k=>{const b=el('button',k==now?'sel':'');b.innerHTML=icon(k)+tr(k);b.onclick=()=>go(k);return b}))};
 const oldProfile=profile,oldFeature=feature;
-profile=function(){oldProfile();$('pid').replaceChildren('ID: '+(cid||uidNo)+' 🇮🇳 ',el('span','vipchip','👑 VIP '+vip));
+profile=function(){oldProfile();$('pid').replaceChildren('ID: '+(cid||uidNo)+' 🇮🇳 ',el('span','vipchip',vipOn?('👑 VIP '+vip):'VIP Off'));
 $('stats').replaceChildren(...[[rooms.filter(r=>r.f).length,'Following'],[0,'Followers'],[0,'Visitors']].map(([n,t])=>{const d=el('div');d.append(el('b','',n),t);return d}));
 $('tiles').replaceChildren(...Object.keys(art).slice(0,14).map(k=>{const b=el('button');b.innerHTML=icon(k)+tr(k);b.onclick=()=>feature(k);return b}));navDraw()};
 function field(type,hint,val){const i=el('input','pill');i.type=type;i.placeholder=hint;i.value=val;return i}
@@ -129,13 +129,13 @@ sheet(tr(t),[p({'Coin Seller':'Demo mein coins bikte nahi hain.',Medal:'Abhi koi
 const VIPS=[['Ankur','🌱',140],['Sitara','⭐',45],['Heera','💎',195],['Shola','🔥',12],['Titli','🦋',285],['Sher','🦁',30],['Dragon','🐉',165],['Samrat','👑',260],['Rocket King','🚀',335]];
 frame=0;
 const vc=()=>VIPS[vip-1],grad=h=>`linear-gradient(135deg,hsl(${h} 80% 55%),hsl(${h+50} 75% 28%))`;
-function ring(e){const h=vc()[2];e.style.boxShadow=frame?'':`0 0 0 3px #fff,0 0 0 ${5+Math.ceil(vip/3)}px hsl(${h} 85% 50%),0 0 ${vip*2}px ${4+vip/2}px hsl(${h+60} 90% 60%)`}
+function ring(e){if(!vipOn){e.style.boxShadow='';return}const h=vc()[2];e.style.boxShadow=frame?'':`0 0 0 3px #fff,0 0 0 ${5+Math.ceil(vip/3)}px hsl(${h} 85% 50%),0 0 ${vip*2}px ${4+vip/2}px hsl(${h+60} 90% 60%)`}
 function entry(){document.getElementById('entry')?.remove();const [n,ic,h]=vc(),o=el('div');o.id='entry';const bar=el('div','',`${ic} VIP ${vip} ${n}: ${me} aa gaye! ${ic}`);bar.style.background=grad(h);o.append(bar);for(let i=0;i<vip+5;i++){const s=el('span','',ic);s.style.left=(i*37%92)+'%';s.style.animationDelay=(i%5)*.15+'s';o.append(s)}$('app').append(o);setTimeout(()=>o.remove(),3300)}
 const prevFeature=feature,prevProfile=profile,prevDraw=draw,prevEnter=enter,prevHome=home;
-feature=function(t){if(t!='VIP')return prevFeature(t);sheet('VIP 1 se 9',[el('p','','Demo: level chunein. Har level ka alag frame aur entry hai.'),...VIPS.map(([n,ic,h],i)=>{const b=el('button','vcard'+(vip==i+1?' sel':''));b.style.background=grad(h);b.append(el('i','',ic),`VIP ${i+1} · ${n}`);b.onclick=()=>{vip=i+1;frame=0;profile();$('sheet').hidden=true;entry()};return b})])};
-profile=function(){prevProfile();ring($('av'));const c=$('pid').querySelector('.vipchip'),[n,ic,h]=vc();c.textContent=`${ic} VIP ${vip} ${n}`;c.style.background=grad(h);c.style.color='#fff'};
+feature=function(t){if(t!='VIP')return prevFeature(t);sheet('VIP 1 se 9',[el('p','',vipOn?('Abhi VIP '+vip+' laga hai. Band karne ke liye niche button dabayein.'): 'Demo: VIP level chunein. Sirf aap lagayenge tabhi lagega.'),...VIPS.map(([n,ic,h],i)=>{const b=el('button','vcard'+(vipOn&&vip==i+1?' sel':''));b.style.background=grad(h);b.append(el('i','',ic),`VIP ${i+1} · ${n}`);b.onclick=()=>{if(htApplyVip)htApplyVip(i+1);else{vip=i+1;vipOn=true;frame=0;profile();entry()}$('sheet').hidden=true};return b}),btn(vipOn?'VIP band karein':'VIP band hai',()=>{if(htRemoveVip)htRemoveVip();else{vipOn=false;profile()}feature('VIP')},'pill')])};
+profile=function(){prevProfile();ring($('av'));const c=$('pid').querySelector('.vipchip'),[n,ic,h]=vc();if(vipOn){c.textContent=`${ic} VIP ${vip} ${n}`;c.style.background=grad(h);c.style.color='#fff';c.style.opacity='1'}else{c.textContent='VIP Off';c.style.background='#8b7aa8';c.style.color='#fff';c.style.opacity='.85'}};
 draw=function(){prevDraw();const i=cur.seats.indexOf(me);if(i>-1)ring($('seats').children[i].firstChild)};
-enter=function(r){prevEnter(r);entry()};
+enter=function(r){prevEnter(r);if(vipOn)entry()};
 function toon(name){let k=0;for(const ch of name)k=(k*31+ch.charCodeAt(0))%9973;const h=k*47%360,hair=['#2b1630','#6b3410','#c2410c','#1e293b','#7c2d6b'][k%5],girl=k%2;
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="hsl(${h},75%,68%)"/>${girl?`<path d="M22 75Q14 10 50 12T78 75z" fill="${hair}"/>`:''}<path d="M18 100q4-30 32-30t32 30z" fill="hsl(${(h+150)%360},65%,45%)"/><circle cx="50" cy="44" r="24" fill="#ffd9bb"/><path d="M25 44C20 8 80 8 75 44Q62 40 56 27Q46 40 25 44z" fill="${hair}"/><g fill="#2b1630"><ellipse cx="41" cy="47" rx="4" ry="5"/><ellipse cx="59" cy="47" rx="4" ry="5"/></g><g fill="#fff"><circle cx="42.5" cy="45" r="1.5"/><circle cx="60.5" cy="45" r="1.5"/></g><path d="M43 57q7 7 14 0" stroke="#b4325a" stroke-width="2.5" fill="none"/><g fill="#ff7a9c" opacity=".5"><circle cx="34" cy="54" r="4"/><circle cx="66" cy="54" r="4"/></g></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
 home=function(){prevHome();$('grid').querySelectorAll('.c').forEach(c=>c.style.background=`linear-gradient(transparent 55%,#000c),${toon(c.querySelector('b').textContent)} center/cover`)};
@@ -160,7 +160,7 @@ let list=posts.filter(p=>mtab=='All'||(mtab=='Video'?p.m?.video:mtab=='Follow'?p
 $('feed').replaceChildren(...list.map(p=>{const d=el('div','mc'),top=el('div','top'),pf=el('div','pf'),who=el('div');pf.style.backgroundImage=p.official?logoUrl:p.own&&photo?`url(${photo})`:toon(p.n);who.append(el('b','',p.n+' '+(p.tag||'')),el('div','','🏅 💎 ⭐'));top.append(pf,who);if(!p.own)top.append(btn(p.follow?'✓ Following':'+ Follow',()=>{p.follow=!p.follow;feed()},'fl'));d.append(top);if(p.t)d.append(el('p','',p.t));if(p.m)d.append(media(p.m,'media'));d.append(el('small','',`Abhi · 👁 ${p.views||0}`));
 const acts=el('div','acts');p.c=p.c||[];acts.append(btn((p.mine?'❤️ ':'🤍 ')+p.l,()=>{p.mine=!p.mine;p.l+=p.mine?1:-1;feed()}),btn('💬 '+p.c.length,()=>{const i=el('input','pill');i.placeholder='Comment likhein';sheet('Comments',[...p.c.map(x=>el('p','',x)),i,btn('Bhejein',()=>{if(i.value.trim()){p.c.push(me+': '+i.value.trim());$('sheet').hidden=true;feed()}},'go')])}),btn('🎁 '+(p.g||0),()=>sheet('Gift bhejein',['🌹','🍫','💍'].map(g=>btn(g+' Bhejein (demo)',()=>{p.g=(p.g||0)+1;$('sheet').hidden=true;feed()},'pill')))),btn('⋮',()=>sheet('Options',[btn(p.own?'Delete karein':'Chhupayein',()=>{posts.splice(posts.indexOf(p),1);$('sheet').hidden=true;feed()},'pill'),btn('Report karein',()=>sheet('Report',[el('p','','Demo: report asli mein bheji nahi jaati.')]),'pill')])));d.append(acts);return d}));
 if(!list.length)$('feed').append(el('p','','Yahan abhi kuch nahi hai.'))};
-vip=6;VIPS[5]=['Royal Gem','👑',285];
+VIPS[5]=['Royal Gem','👑',285]; // vip applied only when user selects
 const wing='M38 78C14 80 2 58 4 30c8 12 14 14 20 14-10-8-11-18-10-28 8 16 20 18 28 30z',G='#ffc93c',V='#c026d3';
 const wings=`<g class="wl"><path d="${wing}" fill="${G}"/><path d="${wing}" fill="${V}" transform="translate(9 12) scale(.8)"/></g><g class="wr"><g transform="matrix(-1 0 0 1 120 0)"><path d="${wing}" fill="${G}"/><path d="${wing}" fill="${V}" transform="translate(9 12) scale(.8)"/></g></g>`;
 const crown=`<path d="M42 30l-4-20 12 10 10-17 10 17 12-10-4 20z" fill="${G}" stroke="#fff3b0"/><circle cx="60" cy="23" r="4" fill="#f0f"/>`,tag=`<path d="M34 94h52l8 10-8 10H34l-8-10z" fill="#7e1aa8" stroke="${G}" stroke-width="3"/><text x="60" y="109" text-anchor="middle" font-size="14" font-weight="900" fill="#ffe27a" font-family="Georgia">VIP 6</text>`;
@@ -171,12 +171,12 @@ const ring6=c=>svg6(`<circle cx="60" cy="64" r="48" fill="none" stroke="#d946ef"
 const html=(cls,h)=>{const d=el('div',cls);d.innerHTML=h;return d};
 const plate=()=>html('plate','<span>💎 VIP 6 💎</span>');
 function patti(text){const d=html('p6 plate',badge('mini'));d.append(el('b','',text));return d}
-function deco(e){if(vip==6&&!frame&&e){e.style.boxShadow='';e.insertAdjacentHTML('beforeend',frame6('fr6'))}}
+function deco(e){if(vipOn&&vip==6&&!frame&&e){e.style.boxShadow='';e.insertAdjacentHTML('beforeend',frame6('fr6'))}}
 function card6(){const o=el('div');o.id='card6';o.innerHTML=badge('big');const av=el('div','av',photo?'':me[0]);paint(av);av.style.cssText+=';background-size:cover;margin:14px';o.append(el('h2','',me+' 👑'),av,el('div','','ID: '+(cid||uidNo)),plate(),btn('Band karein',()=>o.remove(),'go'));$('app').append(o);deco(av)}
 const e5=entry,pr5=profile,dr5=draw,in5=inbox,ft5=feature;
 entry=function(){e5();if(vip!=6)return;const o=$('entry');o.replaceChildren(patti(me+' ne room mein entry li!'));o.firstChild.style.cssText='position:absolute;top:40%;left:4%;right:4%;width:auto;clip-path:none;border-radius:40px;animation:slide 3s both'};
 profile=function(){pr5();if(vip!=6)return;$('av').style.boxShadow='';deco($('av'))};
-$('pn').closest('.grow').onclick=()=>{if(vip==6)card6()};
+$('pn').closest('.grow').onclick=()=>{if(vipOn&&vip==6)card6()};
 draw=function(){dr5();if(vip!=6)return;const i=cur.seats.indexOf(me);if(i>-1){const s=$('seats').children[i].firstChild;s.style.boxShadow='';deco(s)}let mine=false;$('chat').querySelectorAll('p').forEach(p=>{const n=p.firstChild;if(n.textContent==me+': '){p.classList.add('p6');mine=true;n.onclick=card6}});if(mine){$('chat').append(patti(me+' · VIP 6'));$('chat').scrollTop=1e9}};
 inbox=function(){in5();if(vip!=6||!open)return;let mine=false;[...$('mbody').children].forEach(d=>{if(d.textContent.startsWith(me+': ')){d.classList.add('p6');d.onclick=card6;mine=true}});if(mine)$('mbody').append(patti(me+' · VIP 6'))};
 feature=function(t){ft5(t);if(t!='VIP')return;const item=(n,h)=>{const d=el('div','mid');d.append(h,el('small','',n));return d},svg=s=>{const d=html('',s);d.firstChild.style.cssText='width:110px;height:110px';return d},box=el('div','p6 plate',me+': Namaste!');box.style.clipPath='none';
@@ -272,7 +272,7 @@ return `<svg class="${cls||''}" viewBox="${vb}" aria-label="VIP ${v} ${kind}">${
 const node=(h,c)=>html(c||'',h);
 const sp9=pattiN;pattiN=function(){const d=node(piece('entry',vip,'ban'));if(svip)d.append(el('div','vipchip svip','💎 SVIP'));return d};
 const dec9=decoN;decoN=function(e){dec9(e);if(e&&e.id=='av')e.append(el('span','nm',me))};
-function bag(){const keep=vip,sets=VIPS.map((x,i)=>{vip=i+1;const c=el('div','bset'),r=el('div','row');r.innerHTML=theme(frame6())+piece('badge',vip);const av=node(piece('plate',vip,'vs')+piece('chat',vip,'vs')+piece('entry',vip,'vs'));c.append(el('b','',`VIP ${vip}`),r,el('span','vipchip',me),av,btn(keep==i+1&&!frame?'Laga hua ✓':'Lagayein',()=>{vip=i+1;frame=0;profile();bag()},keep==i+1&&!frame?'pill':'go'));return c});vip=keep;const y=$('sheet').firstElementChild.scrollTop;sheet('My Bag',sets);$('sheet').firstElementChild.scrollTop=y}
+function bag(){const keep=vip,sets=VIPS.map((x,i)=>{vip=i+1;const c=el('div','bset'),r=el('div','row');r.innerHTML=theme(frame6())+piece('badge',vip);const av=node(piece('plate',vip,'vs')+piece('chat',vip,'vs')+piece('entry',vip,'vs'));c.append(el('b','',`VIP ${vip}`),r,el('span','vipchip',me),av,btn(vipOn&&keep==i+1&&!frame?'Laga hua ✓':'Lagayein',()=>{if(htApplyVip)htApplyVip(i+1);else{vip=i+1;vipOn=true;frame=0;profile()}bag()},vipOn&&keep==i+1&&!frame?'pill':'go'));return c});vip=keep;const y=$('sheet').firstElementChild.scrollTop;sheet('My Bag',sets);$('sheet').firstElementChild.scrollTop=y}
 const f12=feature;feature=function(t){if(t=='My Items'||t=='My Bag')return bag();f12(t)};
 const p12=profile;profile=function(){p12();$('myplate')?.remove();const d=node(piece('plate',vip,'ban'));d.id='myplate';$('stats').before(d)};
 let family='';
@@ -314,6 +314,17 @@ function svList(){const cards=SV.map((x,i)=>{const k=i+1,c=el('div','bset'),g=el
 const f20=feature;feature=function(t){if(t=='SVIP')return svList();f20(t)};
 const dec20=decoN;decoN=function(e){if(!svip)return dec20(e);if(!e)return;hues();e.style.boxShadow='';e.querySelector('.fr6')?.remove();e.insertAdjacentHTML('beforeend',sv9('frame',svip).replace('<svg ','<svg class="fr6" '));if(e.id=='av'&&!e.querySelector('.nm'))e.append(el('span','nm',me))};
 const p20=profile;profile=function(){hues();p20();const c=$('pid').querySelector('.vipchip.svip');if(c)c.textContent=SV[svip-1][0]+' SVIP'+svip};
+
+const pVipOff=profile;profile=function(){pVipOff();
+  const c=$('pid').querySelector('.vipchip:not(.svip)');
+  if(c){
+    if(vipOn){const [n,ic,h]=vc();c.textContent=`${ic} VIP ${vip} ${n}`;c.style.background=grad(h);c.style.color='#fff';c.style.opacity='1';}
+    else{c.textContent='VIP Off (tap VIP to apply)';c.style.background='#8b7aa8';c.style.color='#fff';c.style.opacity='.9';}
+  }
+  const vt=$('vt'); if(vt) vt.textContent=vipOn?('Aapka level: VIP '+vip):'VIP abhi band hai. VIP tab dabakar lagayein.';
+  const pn=$('pn'); if(pn) pn.textContent=me+(vipOn?' 👑':'');
+  const av=$('av'); if(av && !vipOn){av.style.boxShadow='';}
+};
 const d20=draw,i20=inbox;draw=function(){hues();d20();if(svip)$('chat').querySelectorAll('p').forEach(p=>{if(p.firstChild.textContent==me+': ')p.classList.add('s9')})};
 inbox=function(){hues();i20();if(svip&&open)[...$('mbody').children].forEach(d=>{if(d.textContent.startsWith(me+': '))d.classList.add('s9')})};
 function melody(){try{ac=ac||new AudioContext();ac.resume();const base=220*Math.pow(2,svip/12);[0,4,7,12,11,7,9,12].forEach((s,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+i*.4;o.type=svip%2?'sine':'triangle';o.frequency.value=base*Math.pow(2,s/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.12,at+.05);g.gain.exponentialRampToValueAtTime(.001,at+.9);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+1)})}catch(e){}}

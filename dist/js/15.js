@@ -1,7 +1,7 @@
 
 (()=>{const idOf=n=>{if(n==me)return uidNo;let h=7;for(const c of n)h=(h*31+c.codePointAt(0))%89999999;return String(10000000+h)};
 const lvl=()=>vip;
-const tags=n=>{const t=[];if(n==me){t.push('👑 VIP '+lvl());if(svip)t.push('💎 SVIP '+(svip===true?'':svip))}if(cur&&n==(cur.mine?me:cur.seats[0]))t.push('🏠 Host');if(cur&&cur.admins&&cur.admins.includes(n))t.push('👮 Admin');return t};
+const tags=n=>{const t=[];if(n==me){if(vipOn)t.push('👑 VIP '+lvl());if(svip)t.push('💎 SVIP '+(svip===true?'':svip))}if(cur&&n==(cur.mine?me:cur.seats[0]))t.push('🏠 Host');if(cur&&cur.admins&&cur.admins.includes(n))t.push('👮 Admin');return t};
 const tagRow=n=>{const d=el('div','ptags');d.append(...tags(n).map(x=>el('i','',x)));return d};
 const close=()=>$('sheet').hidden=true;
 const setDP=(f)=>{if(!f)return;const img=new Image(),r=new FileReader();img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=256;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);photo=c.toDataURL('image/jpeg',.85);
