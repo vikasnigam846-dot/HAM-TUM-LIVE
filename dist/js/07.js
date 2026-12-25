@@ -16,7 +16,7 @@ f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.crea
 const save=go=>{const name=nm.value.trim(),room=rn.value.trim();if(!name||!room||!gd.value||!dob.value){err.textContent='Naam, room ka naam, male/female aur date of birth bharein.';return}
 if(!window.htAdult(dob.value)){err.textContent='18 saal se kam ke liye room open nahi hota. Sahi date of birth chunein.';return}
 if(rooms.some(r=>r!=my&&(r.n==room||(!r.official&&r.host==name)))){err.textContent='Yeh naam pehle se hai, doosra likhein.';return}
-info={name,gender:gd.value,dob:dob.value,rname:room,photo:pic||info.photo||''};saveMe();apply();
+try{info=Object.assign(JSON.parse(localStorage.getItem('htMe')||'{}'),info)}catch(e){}info=Object.assign({},info,{name,gender:gd.value,dob:dob.value,rname:room,photo:pic||info.photo||''});saveMe();apply();
 let r=my;if(!r){r={n:room,l:'India',t:'Live',v:1,pin:'',mine:1,cat:'Dosti',seats:[me,null,null,null,null,null,null,null,null],chat:[]};rooms.unshift(r)}
 if(r.n!=room&&covers[r.n]){covers[room]=covers[r.n];delete covers[r.n]}r.n=room;r.host=me;if(pic)covers[room]=pic;try{localStorage.setItem('htCovers',JSON.stringify(covers))}catch(e){}
 $('sheet').hidden=true;if(go)enter(r);else home()};
@@ -35,7 +35,7 @@ const e7=enter;enter=function(r){
   }
   return e7(r);
 };
-const bind=()=>{const b=[...document.querySelectorAll('.top3 button')].find(x=>x.textContent=='My Room');if(b)b.onclick=form};bind();
+const bind=()=>{const b=[...document.querySelectorAll('.top3 button')].find(x=>x.textContent=='My Room');if(b)b.onclick=()=>{const my=rooms.find(r=>r.mine&&!r.official);if(my)enter(my);else form()}};bind();
 const oldNav=navDraw;navDraw=function(){oldNav();const n=$('nav'),b=[...n.children];if(b.length!=4)return;const on=document.querySelector('.s.on')?.id,[home_,disc,msg]=b,m=el('button',on=='moment'?'sel':'');
 m.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M5 19l6-7 8 8"/></svg>Moment';m.onclick=disc.onclick;disc.classList.remove('sel');
 disc.onclick=()=>{show('home');home();$('q').hidden=false;$('q').focus()};n.insertBefore(m,msg)};
