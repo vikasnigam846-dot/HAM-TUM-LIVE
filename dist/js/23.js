@@ -10,7 +10,7 @@ f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.crea
 const chips=el('div','ch'),owner=own?cur.mine:n==(cur.host||cur.n);
 chips.append(...[svip&&own?'💎 SVIP'+(svip===true?'':svip):'',own&&vipOn?'👑 VIP '+vip:'Lv.1',owner?'Owner':(cur.admins||[]).includes(n)?'Admin':''].filter(Boolean).map(x=>el('i','',x)));
 const bar=el('div','idr');bar.append(el('span','flag','🇮🇳'),el('span','','| '+id),btn('⧉',()=>{const no=()=>say('System','ID: '+id);navigator.clipboard?navigator.clipboard.writeText(String(id)).then(()=>say('System','ID copy ho gayi'),no):no()}));
-if(own){let fr=frame==-1?$('av').querySelector('.sv')?.cloneNode():null;if(!fr&&svip){fr=node(sv9('frame',svip)).firstChild;fr.classList.add('sv')}if(fr){av.classList.add('fr');av.append(fr)}}
+if(own){let fr=frame==-1?$('av').querySelector('.sv')?.cloneNode():null;if(fr){av.classList.add('fr');av.append(fr)}}
 const tl=el('div','tl'),tile=(ic,t,f,c,on)=>{const b=btn(t,f,(c||'')+(on?' on':''));b.prepend(el('i','',ic));tl.append(b)};
 const adm=f=>()=>{if(!can())return say('System','Yeh sirf owner ya admin kar sakte hain');f();draw();prof(n)};
 const info=()=>prof(n,!more);
