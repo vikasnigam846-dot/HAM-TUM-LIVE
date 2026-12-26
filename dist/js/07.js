@@ -13,10 +13,9 @@ const inp=(type,val)=>{const i=el('input','frm');i.type=type;if(type!='file')i.v
 const f=inp('file');f.accept='image/*';const nm=inp('text',me=='Aap'?'':me),rn=inp('text',my?my.n:''),dob=inp('date',info.dob||''),gd=el('select','frm'),err=el('p');nm.maxLength=rn.maxLength=30;dob.max=new Date().toISOString().slice(0,10);
 [['','Chunein'],['m','Male'],['f','Female']].forEach(([v,t])=>gd.append(new Option(t,v)));gd.value=info.gender||'';
 f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.createObjectURL(x);img.onload=()=>{const k=Math.min(1,500/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);pic=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);show_()};img.src=u};
-const save=go=>{const name=nm.value.trim(),room=rn.value.trim();if(!name||!room||!gd.value||!dob.value){err.textContent='Naam, room ka naam, male/female aur date of birth bharein.';return}
-if(!window.htAdult(dob.value)){err.textContent='18 saal se kam ke liye room open nahi hota. Sahi date of birth chunein.';return}
+const save=go=>{const name=nm.value.trim(),room=rn.value.trim();if(!name||!room||!gd.value){err.textContent='Naam, room ka naam aur gender chunein.';return}
 if(rooms.some(r=>r!=my&&(r.n==room||(!r.official&&r.host==name)))){err.textContent='Yeh naam pehle se hai, doosra likhein.';return}
-try{info=Object.assign(JSON.parse(localStorage.getItem('htMe')||'{}'),info)}catch(e){}info=Object.assign({},info,{name,gender:gd.value,dob:dob.value,rname:room,photo:pic||info.photo||''});saveMe();apply();
+try{info=Object.assign(JSON.parse(localStorage.getItem('htMe')||'{}'),info)}catch(e){}info=Object.assign({},info,{name,gender:gd.value,rname:room,photo:pic||info.photo||''});saveMe();apply();
 let r=my;if(!r){r={n:room,l:'India',t:'Live',v:1,pin:'',mine:1,cat:'Dosti',seats:[me,null,null,null,null,null,null,null,null],chat:[]};rooms.unshift(r)}
 if(r.n!=room&&covers[r.n]){covers[room]=covers[r.n];delete covers[r.n]}r.n=room;r.host=me;if(pic)covers[room]=pic;try{localStorage.setItem('htCovers',JSON.stringify(covers))}catch(e){}
 $('sheet').hidden=true;if(go)enter(r);else home()};
@@ -28,13 +27,7 @@ const p7=profile;profile=function(){p7();syncMe()};
 addEventListener('pagehide',syncMe);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncMe()});
 if(info.name||info.photo)profile();
-const e7=enter;enter=function(r){
-  if(info.dob&&!window.htAdult(info.dob)){
-    sheet('⚠️ 18+ age limit',[el('p','','Aapki umar 18 saal se kam hai. Is app me room open nahi ho sakta. Sahi date of birth daalein.')]);
-    return;
-  }
-  return e7(r);
-};
+const e7=enter;enter=function(r){return e7(r)};
 const bind=()=>{const b=[...document.querySelectorAll('.top3 button')].find(x=>x.textContent=='My Room');if(b)b.onclick=()=>{const my=rooms.find(r=>r.mine&&!r.official);if(my)enter(my);else form()}};bind();
 /* Discover tab in bottom nav opens the Discover page (Moments + Live Rooms) */
 const oldNav07=navDraw;navDraw=function(){oldNav07();const d=[...$('nav').children].find(x=>x.textContent.trim()=='Discover');if(d)d.onclick=()=>{show('moment');if(typeof feed=='function')feed()}};

@@ -1,24 +1,21 @@
 
 (()=>{const header=document.querySelector('#home header'),top=el('div','top3'),bn=el('div','bn'),ln=el('div','ln'),q=$('q');
-const online=el('span','pill3'),mine=btn('My Room',()=>{const r=rooms.find(r=>r.mine);r?enter(r):$('new').onclick()},'g');
+const mine=btn('My Room',()=>{const r=rooms.find(r=>r.mine);r?enter(r):$('new').onclick()},'g');
 const srch=btn('',()=>{q.hidden=!q.hidden;if(!q.hidden)q.focus();else{q.value='';home()}},'top-ic');srch.innerHTML=HT_ICONS.svg('search',17);srch.setAttribute('aria-label','Search');
 const bell=btn('',()=>sheet('Notifications',[el('p','','Abhi koi nayi notification nahi.'),btn('Rank dekhein',()=>{$('sheet').hidden=true;$('rankbtn')?.click()},'rb')]),'top-ic');bell.innerHTML=HT_ICONS.svg('bell',17);bell.setAttribute('aria-label','Notifications');
-top.append(el('b','lg3 g','H'),el('b','','Ham Tum Live'),online,mine,srch,bell);
+top.append(el('b','lg3 g','H'),el('b','','Ham Tum Live'),mine,srch,bell);
 q.hidden=true;header.prepend(top,q,bn);$('tabs').after(ln);
 const slides=[['Join Live Rooms & Make New Friends','Room mein seat par baitho aur naye dost banao.'],['Apna Room Banao','My Room dabao aur doston ko bulao.'],['Naye Frames Store Mein','Profile ke Store se apna frame chunein.']];let n=0,cat='All';
 const stats=()=>[rooms.filter(r=>r.seats.some(Boolean)).length,rooms.reduce((a,r)=>a+r.seats.filter(Boolean).length,0)];
-function banner(){const[l,o]=stats(),d=el('div','dots3');slides.forEach((_,i)=>d.append(el('i',i==n?'on':'')));
-const livePill=el('span');livePill.innerHTML='<span class="ht-dot live"></span> LIVE NOW';
-const lr=el('span');lr.innerHTML='<span class="ht-dot live"></span> '+l+' Live Rooms';
-const on=el('span');on.innerHTML='<span class="ht-dot on"></span> '+o+' Online';
+function banner(){const d=el('div','dots3');slides.forEach((_,i)=>d.append(el('i',i==n?'on':'')));
 const mic=el('div','mic3');mic.innerHTML=HT_ICONS.svg('mic',28);
-bn.replaceChildren(livePill,el('h2','',slides[n][0]),el('p','',slides[n][1]),lr,on,mic,d)}
+bn.replaceChildren(el('h2','',slides[n][0]),el('p','',slides[n][1]),mic,d)}
 bn.onclick=()=>{n=(n+1)%3;banner()};
 const old=home;home=function(){tab='Sab';land='Trend';old();
 chips('tabs',['All','Music','Comedy','Poetry','Gaming','Dosti'],cat,x=>{cat=x;home()});
 $('grid').querySelectorAll('.c').forEach(c=>{const id=c.textContent.match(/Room ID: (\d+)/)?.[1],r=rooms.find(r=>r.id==id);if(r&&cat!='All'&&(r.cat||'Dosti')!=cat)c.remove()});
 if(!$('grid').querySelector('.c'))$('grid').replaceChildren(el('p','','Is category mein abhi koi room nahi.'));
-const[l,o]=stats();online.innerHTML='<span class="ht-dot on"></span> '+o+' online';
+const[l,o]=stats();
 const lnB=el('b');lnB.innerHTML='<span class="ht-dot live"></span> Live Now';
 ln.replaceChildren(lnB,el('em','',l+' Live · '+o+' Online'));banner()};
 q.oninput=home;
