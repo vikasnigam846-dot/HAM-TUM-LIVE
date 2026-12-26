@@ -1,3 +1,0 @@
-#seats [data-g]::after{display:none!important}
-#seats .seat b,#seats .seat.full b{margin-bottom:11px!important}#seats .seat>span{line-height:16px;height:16px}
-#join{flex:none;border-radius:20px;padding:7px 12px;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(90deg,#0d9488,#f59e0b)}#join[hidden]{display:none}#room header #title{max-width:70%!important}#title #join{margin-left:8px;padding:2px 12px;font-size:11px;vertical-align:middle}

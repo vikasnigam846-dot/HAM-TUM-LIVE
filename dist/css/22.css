@@ -1,9 +1,0 @@
-
-#gban{position:absolute;top:62px;left:0;z-index:19;display:flex;align-items:center;gap:8px;max-width:94%;padding:5px 16px 5px 5px;border-radius:40px;border:2px solid #ffd76a;color:#fff;pointer-events:none;background:linear-gradient(90deg,#0d9488,#14b8a6 45%,#d97706 80%,#f59e0b);box-shadow:0 0 16px #f59e0baa;overflow:hidden;animation:gbrun 5s linear forwards}
-#gban .ph{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#e8336d center/cover;display:grid;place-items:center;font:800 18px system-ui}
-#gban .tx{min-width:0;font-size:12px;text-shadow:0 1px 3px #0009}#gban .tx b{display:block;font-size:14px;color:#fff3b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gban .tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gban .gi{flex:none;font-size:34px;animation:gbpop .6s ease-in-out infinite alternate}
-#gban::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-35%;background:linear-gradient(105deg,transparent,#fff9,transparent);animation:gbsh 1.4s linear infinite}
-@keyframes gbrun{0%{transform:translateX(110vw)}14%,84%{transform:translateX(10px)}100%{transform:translateX(-110%)}}
-@keyframes gbpop{to{transform:scale(1.2)}}@keyframes gbsh{to{left:110%}}

@@ -1,4 +1,0 @@
-/* Hide legacy splash/login screen & completely hide VIP/SVIP UI */
-#splash,#lg,.vipchip,.hvtag,#nvEntry,.nv-spark,.nv-ring,.nv-crown,.nv-cbadge,.hvf,.hvc,.hvbadge{display:none!important}
-#vipbar{display:flex!important}
-#royal,#entry,#entry6,#entry9,.p6.plate,.fr6,#myplate,#av .nm{display:none!important}

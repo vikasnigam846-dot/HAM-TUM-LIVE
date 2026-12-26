@@ -1,9 +1,0 @@
-
-.pop[hidden]{display:none!important}
-#send svg{margin:0!important}
-#seats{position:relative;z-index:0;isolation:isolate}
-#room #send,#room #send.typing{padding:8px 6px!important;gap:4px!important}
-#room #send>.rc,#room #send.typing>.rc{flex-basis:38px!important;width:38px!important;height:38px!important}
-#say{padding-left:8px;gap:2px}#say>svg{width:19px!important;height:19px!important}
-#emo{width:26px}
-#room #send #say .go,#room #send.typing #say .go{flex-basis:36px!important;width:36px!important;height:36px!important}

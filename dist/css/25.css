@@ -1,8 +1,0 @@
-#modal{background:#000c!important}
-#modal form#ask{width:92%;background:linear-gradient(#17233c,#0d1424)!important;border:1px solid #2b3445;border-radius:32px;padding:14px 20px 22px;gap:12px;color:#fff;text-align:center}
-#ask::before{content:"";align-self:center;width:56px;height:6px;border-radius:6px;background:linear-gradient(90deg,#065f46,#047857,#d4af37)}
-#qtext{font-size:19px;font-weight:800}#qrow{display:flex;justify-content:space-between;font-weight:700;color:#9ca3af}#qcount{color:#34d399}
-#app #modal #ans,#app #home #q,#app #mq,#app #crname:focus,#app #crname:not(:placeholder-shown){background:#0a0f1b!important;color:#fff!important;border:1px solid #394256!important;caret-color:#34d399}
-#app #modal #ans{border-radius:18px;padding:16px;font-size:16px}#ans::placeholder,#q::placeholder,#mq::placeholder{color:#6b7280}
-#ask .go{background:linear-gradient(110deg,#065f46,#047857 55%,#d4af37)!important;color:#fff!important;border-radius:22px;padding:16px;font-weight:800;box-shadow:0 8px 24px #04785766}
-#ask #no{color:#b6bbc6;font-weight:700;padding:8px}

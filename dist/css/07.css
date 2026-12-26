@@ -1,5 +1,0 @@
-#app:has(#nav:not([hidden])){background:#0b1614}
-#mbody button,#mbody>* *{background-color:transparent}#mbody>*,#mbody button{background:#11211f!important;border-color:#24504a!important;color:#f2fbf9!important}#mbody small,#mbody span:not([style*=background]){color:#cfe5e1!important}
-#profile .stats b,#profile .stats div{color:#f2fbf9!important}#profile #levels>*{background:linear-gradient(90deg,#0d7f7a,#14b8a6 55%,#d97706)!important}#msgs .pick button:not(.sel){background:#11211f!important;color:#a7c4bf!important}
-.cv[style*=gradient]{background:linear-gradient(135deg,#0d7f7a,#134e4a)!important}#home .c:nth-child(even) .cv[style*=gradient]{background:linear-gradient(135deg,#b45309,#7c2d12)!important}
-.top3{gap:4px}.top3>b:nth-child(2){font-size:14px;white-space:normal;line-height:1.1}.top3 button,.pill3{padding:7px 8px;font-size:11px}
