@@ -615,6 +615,8 @@ mpUpdate();
 
   const EXIT_MS=2000;
   const BACK_TOGGLE_KEY='htBackConfirm';
+  const NAV_STATE_KEY='htNavState';
+  const TRANSIENT_KEYS=new Set(['modal','sheet','cr','durModal','pbgPrev','profEdit','screen:room']);
   const readBackToggle=()=>{try{return localStorage.getItem(BACK_TOGGLE_KEY)!=='false'}catch(e){return true}};
   const isDevBuild=()=>{
     try{
@@ -627,6 +629,26 @@ mpUpdate();
   let lastHomeBackAt=0,exitTimer=null,exitLocked=false;
   let stack=[{key:'home'}];
   let ignoringPop=0,suppressSync=false,allowNativeExit=false;
+
+  const parentChainFor=key=>{
+    if(!key||key==='home'||key==='screen:home'||key==='screen:splash')return[];
+    if(key==='durModal')return['home','screen:profile','shop:shop'];
+    if(key.startsWith('shop:')||key==='subpage'||key==='profEdit'||key==='pbgPrev')return['home','screen:profile'];
+    if(key==='msgs-dm')return['home','screen:msgs'];
+    return['home'];
+  };
+  const persistRouteStack=()=>{
+    try{
+      const saved=[];
+      for(const it of stack){
+        if(!it||!it.key||TRANSIENT_KEYS.has(it.key))continue;
+        saved.push({key:it.key,meta:it.meta});
+      }
+      if(saved.length>1)localStorage.setItem(NAV_STATE_KEY,JSON.stringify(saved));
+      else localStorage.removeItem(NAV_STATE_KEY);
+    }catch(e){}
+  };
+  const clearPersistedNav=()=>{try{localStorage.removeItem(NAV_STATE_KEY)}catch(e){}};
 
   const logBack=(route,stackLen,canGoBack)=>{
     if(isDevBuild()){
@@ -653,6 +675,7 @@ mpUpdate();
     exitLocked=true;
     setTimeout(()=>{exitLocked=false},1000);
     clearExitPrompt();
+    clearPersistedNav();
     if(window.Capacitor?.Plugins?.App?.exitApp){
       try{window.Capacitor.Plugins.App.exitApp();return}catch(e){}
     }
@@ -741,6 +764,7 @@ mpUpdate();
     if(k.startsWith('shop:')){
       const view=k.slice(5);
       hideOverlaysBelow(['shop']);
+      if(activeScreen()!=='profile'&&typeof show==='function'){show('profile');if(typeof profile==='function')profile()}
       if(window.htShopNav)window.htShopNav.show(view,item.meta?.tab);
       return;
     }
@@ -753,9 +777,9 @@ mpUpdate();
     const target=stack[stack.length-1];
     if(k==='modal'){const m=q('modal');if(m){if(m._htRestore)m._htRestore();else m.style.display='none'}return true}
     if(k==='durModal'){const dm=q('durModal');if(vis(dm)){dm.hidden=true;try{dm.replaceChildren()}catch(e){}}return true}
-    if(k==='pbgPrev'){const p=q('pbgPrev');if(vis(p)){p.hidden=true;try{p.replaceChildren()}catch(e){}}return true}
-    if(k==='profEdit'){const pe=q('profEditModal');if(vis(pe)){pe.hidden=true;try{pe.replaceChildren()}catch(e){}}return true}
-    if(k==='subpage'){const ps=q('profSubPage');if(vis(ps)){ps.hidden=true;try{ps.replaceChildren()}catch(e){}if(typeof profile==='function')profile()}return true}
+    if(k==='pbgPrev'){const p=q('pbgPrev');if(vis(p)){p.hidden=true;try{p.replaceChildren()}catch(e){}}if(target&&target.key.startsWith('screen:')&&activeScreen()!==target.key.slice(7))applyItem(target);return true}
+    if(k==='profEdit'){const pe=q('profEditModal');if(vis(pe)){pe.hidden=true;try{pe.replaceChildren()}catch(e){}}if(target&&target.key.startsWith('screen:')&&activeScreen()!==target.key.slice(7))applyItem(target);return true}
+    if(k==='subpage'){const ps=q('profSubPage');if(vis(ps)){ps.hidden=true;try{ps.replaceChildren()}catch(e){}if(typeof profile==='function')profile()}if(target&&target.key.startsWith('screen:')&&activeScreen()!==target.key.slice(7))applyItem(target);return true}
     if(k==='cr'){const cr=q('cr');if(vis(cr))cr.hidden=true;return true}
     if(k==='sheet'){const sh=q('sheet');if(vis(sh))sh.hidden=true;return true}
     if(k.startsWith('shop:')){
@@ -765,6 +789,7 @@ mpUpdate();
       }
       if(window.htShopNav)window.htShopNav.hide();
       else{const sp=q('shop');if(sp)sp.hidden=true;try{typeof profile==='function'&&profile()}catch(e){}}
+      if(target&&target.key.startsWith('screen:')&&activeScreen()!==target.key.slice(7))applyItem(target);
       return true;
     }
     if(k==='msgs-dm'){
@@ -801,20 +826,70 @@ mpUpdate();
     return false;
   };
 
+  const rebuildHistoryFromStack=()=>{
+    try{
+      const st=history.state;
+      let start=0;
+      if(st&&st.htIdx===0){
+        /* Root exit guard already sits below current Home entry: reuse Home slot without duplicating htExitRoot */
+        history.replaceState({htIdx:0,key:stack[0].key},'');
+        start=1;
+      }else if(st&&st.htExitRoot){
+        start=0;
+      }else{
+        history.replaceState({htExitRoot:1,idx:-1},'');
+        start=0;
+      }
+      for(let i=start;i<stack.length;i++){
+        history.pushState({htIdx:i,key:stack[i].key},'');
+      }
+    }catch(e){}
+  };
+
+  const ensureParentRoutes=(key)=>{
+    const parents=parentChainFor(key);
+    for(const pk of parents){
+      if(!stack.some(x=>x.key===pk)){
+        stack.push({key:pk});
+        pushHist();
+      }
+    }
+  };
+
+  const hydrateRouteStack=(targetKey,meta,applyUI)=>{
+    const parents=parentChainFor(targetKey);
+    const nextStack=[];
+    for(const pk of parents){
+      if(!nextStack.some(x=>x.key===pk))nextStack.push({key:pk});
+    }
+    if(targetKey&&targetKey!=='home'&&!nextStack.some(x=>x.key===targetKey)){
+      nextStack.push({key:targetKey,meta});
+    }
+    if(!nextStack.length)nextStack.push({key:'home'});
+    stack=nextStack;
+    rebuildHistoryFromStack();
+    persistRouteStack();
+    if(applyUI)applyItem(stack[stack.length-1]);
+  };
+
   const push=(key,meta)=>{
     if(suppressSync||q('auth'))return;
     clearExitPrompt();
     try{if(history.state&&history.state.htExitRoot)history.pushState({htIdx:0,key:'home'},'')}catch(e){}
     const top=stack[stack.length-1];
-    if(top&&top.key===key){top.meta=meta;replaceHist();return}
+    if(top&&top.key===key){top.meta=meta;replaceHist();persistRouteStack();return}
     /* If opening a new shop view directly from durModal (insufficient coins -> wallet), replace durModal */
     if(key.startsWith('shop:')&&top&&top.key==='durModal'){
+      ensureParentRoutes(key);
       stack[stack.length-1]={key,meta};
       replaceHist();
+      persistRouteStack();
       return;
     }
+    ensureParentRoutes(key);
     stack.push({key,meta});
     pushHist();
+    persistRouteStack();
   };
 
   const currentTopKey=()=>{
@@ -841,6 +916,7 @@ mpUpdate();
       /* UI navigated directly back to Home (e.g. Room back/exit or Home tab) */
       const delta=stack.length-1;
       stack=[{key:'home'}];
+      persistRouteStack();
       ignoringPop++;
       try{history.go(-delta)}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
       return;
@@ -850,6 +926,7 @@ mpUpdate();
     if(idx>-1&&idx<stack.length-1){
       const delta=stack.length-1-idx;
       stack.length=idx+1;
+      persistRouteStack();
       ignoringPop++;
       try{history.go(-delta)}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
       return;
@@ -859,6 +936,7 @@ mpUpdate();
 
   const goHome=()=>{
     clearExitPrompt();
+    clearPersistedNav();
     if(stack.length<=1){applyItem({key:'home'});return}
     const delta=stack.length-1;
     stack=[{key:'home'}];
@@ -897,6 +975,7 @@ mpUpdate();
     if(stack.length>1){
       const popped=stack.pop();
       popTopUI(popped);
+      persistRouteStack();
       if(source!=='popstate'){
         ignoringPop++;
         try{history.back()}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
@@ -912,17 +991,65 @@ mpUpdate();
     return handleHomeBack(meta);
   };
 
-  let bound={capHandle:null,popFn:null,docBackFn:null,keyFn:null};
-  const unbindListeners=()=>{
-    if(bound.capHandle){
-      try{
-        if(typeof bound.capHandle.remove==='function')bound.capHandle.remove();
-        else if(typeof bound.capHandle.then==='function')bound.capHandle.then(h=>h?.remove?.(),()=>{});
-      }catch(e){}
-      bound.capHandle=null;
+  const syncOnResume=()=>{
+    if(q('auth'))return;
+    const on=activeScreen();
+    if(on==='splash')return;
+    const domKey=currentTopKey();
+    if(domKey!=='home'){
+      /* WebView resumed directly on a deep screen (e.g. Shop): ensure parents + history exist beneath it */
+      const needParents=parentChainFor(domKey);
+      const missing=needParents.some(pk=>!stack.some(x=>x.key===pk));
+      if(missing||stack[stack.length-1]?.key!==domKey){
+        hydrateRouteStack(domKey,undefined,false);
+      }
     }
+  };
+
+  const restorePersistedNav=()=>{
+    if(q('auth'))return false;
+    const domKey=currentTopKey();
+    if(domKey!=='home'){
+      syncOnResume();
+      return true;
+    }
+    if(activeScreen()==='splash')return false;
+    try{
+      const raw=JSON.parse(localStorage.getItem(NAV_STATE_KEY)||'null');
+      if(!Array.isArray(raw)||raw.length<=1)return false;
+      const valid=raw.filter(x=>x&&typeof x.key==='string'&&!TRANSIENT_KEYS.has(x.key));
+      if(valid.length<=1)return false;
+      const topItem=valid[valid.length-1];
+      const merged=[{key:'home'}];
+      for(const pk of parentChainFor(topItem.key)){
+        if(!merged.some(x=>x.key===pk))merged.push({key:pk});
+      }
+      for(const x of valid){
+        if(!merged.some(m=>m.key===x.key))merged.push(x);
+      }
+      stack=merged;
+      rebuildHistoryFromStack();
+      applyItem(stack[stack.length-1]);
+      return true;
+    }catch(e){return false}
+  };
+
+  let bound={capHandle:null,capResumeHandle:null,capStateHandle:null,popFn:null,docBackFn:null,docResumeFn:null,pageShowFn:null,keyFn:null};
+  const dropCapHandle=h=>{
+    if(!h)return;
+    try{
+      if(typeof h.remove==='function')h.remove();
+      else if(typeof h.then==='function')h.then(res=>res?.remove?.(),()=>{});
+    }catch(e){}
+  };
+  const unbindListeners=()=>{
+    dropCapHandle(bound.capHandle);bound.capHandle=null;
+    dropCapHandle(bound.capResumeHandle);bound.capResumeHandle=null;
+    dropCapHandle(bound.capStateHandle);bound.capStateHandle=null;
     if(bound.popFn){removeEventListener('popstate',bound.popFn);bound.popFn=null}
     if(bound.docBackFn){document.removeEventListener('backbutton',bound.docBackFn);bound.docBackFn=null}
+    if(bound.docResumeFn){document.removeEventListener('resume',bound.docResumeFn);bound.docResumeFn=null}
+    if(bound.pageShowFn){removeEventListener('pageshow',bound.pageShowFn);bound.pageShowFn=null}
     if(bound.keyFn){document.removeEventListener('keydown',bound.keyFn);bound.keyFn=null}
   };
   const bindListeners=()=>{
@@ -936,6 +1063,7 @@ mpUpdate();
         if(stack.length>1){
           const popped=stack.pop();
           popTopUI(popped);
+          persistRouteStack();
           pushHist();
           return;
         }
@@ -954,6 +1082,7 @@ mpUpdate();
           const popped=stack.pop();
           popTopUI(popped);
         }
+        persistRouteStack();
         return;
       }
       handleBack(true,{source:'popstate',canGoBack:false});
@@ -965,6 +1094,8 @@ mpUpdate();
         bound.capHandle=window.Capacitor.Plugins.App.addListener('backButton',info=>{
           handleBack(true,{source:'capacitor',canGoBack:info?.canGoBack});
         });
+        bound.capResumeHandle=window.Capacitor.Plugins.App.addListener('resume',syncOnResume);
+        bound.capStateHandle=window.Capacitor.Plugins.App.addListener('appStateChange',st=>{if(st?.isActive)syncOnResume()});
       }catch(e){}
     }
     bound.docBackFn=e=>{
@@ -972,6 +1103,12 @@ mpUpdate();
       handleBack(true,{source:'cordova',canGoBack:stack.length>1});
     };
     document.addEventListener('backbutton',bound.docBackFn);
+
+    bound.docResumeFn=()=>syncOnResume();
+    document.addEventListener('resume',bound.docResumeFn);
+
+    bound.pageShowFn=()=>syncOnResume();
+    addEventListener('pageshow',bound.pageShowFn);
 
     bound.keyFn=e=>{
       if(e.key==='Escape'||e.key==='BrowserBack'){
@@ -1013,6 +1150,8 @@ mpUpdate();
     goHome,
     requestExit,
     clearExitPrompt,
+    hydrateStack:hydrateRouteStack,
+    restoreRoute:restorePersistedNav,
     getBackToggle:()=>backToggle,
     setBackToggle:next=>setBackToggle(next,false),
     rebindListeners:bindListeners,
@@ -1020,12 +1159,12 @@ mpUpdate();
   };
   window.htBack=()=>handleBack(true,{source:'gesture'});
 
-  try{
-    history.replaceState({htExitRoot:1,idx:-1},'');
-    history.pushState({htIdx:0,key:'home'},'');
-  }catch(e){}
-
+  rebuildHistoryFromStack();
   bindListeners();
+  addEventListener('DOMContentLoaded',()=>{
+    bindListeners();
+    setTimeout(()=>{if(!q('auth'))restorePersistedNav()},15);
+  });
 
   if(appEl){
     const obs=new MutationObserver(()=>{if(!suppressSync)syncFromUI()});

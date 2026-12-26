@@ -16,7 +16,7 @@ window.htLogout=()=>{try{localStorage.removeItem('htAuth')}catch(e){}location.re
 if(savedAuth.signedIn||savedMe.name){
   restoreUser();
   show('home');
-  setTimeout(()=>{restoreUser();enterApp();if(typeof profile=='function')profile()},0);
+  setTimeout(()=>{restoreUser();enterApp();if(typeof profile=='function')profile();window.HT_NAV?.restoreRoute?.()},0);
   return;
 }
 const box=el('div');box.id='auth';
