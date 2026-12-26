@@ -11,7 +11,7 @@ say.append(m,emo,go);m.placeholder='Say hi...';
 const pop=id=>{const d=el('div','pop');d.id=id;d.hidden=true;$('room').append(d);return d};
 const emom=pop('emom'),morem=pop('morem');
 ['😀','😂','😍','🥰','😎','😢','👍','❤️'].forEach(x=>{const b=el('button','',x);b.type='button';b.onclick=()=>{if(m.value.length+x.length<=200)m.value+=x;has();emom.hidden=true};emom.append(b)});
-[['Private message','💬 Private message'],['Game','🎮 Game'],['Music','🎵 Music'],['Video aur YouTube','▶️ Video / YouTube'],['Room settings','⚙️ Settings']].forEach(([k,t])=>{const b=el('button','',t);b.type='button';b.onclick=()=>{morem.hidden=true;old(k).click()};morem.append(b)});
+[['Private message','comment','Private message'],['Game','game','Game'],['Music','music','Music'],['Video aur YouTube','video','Video / YouTube'],['Room settings','settings','Settings']].forEach(([k,ic,t])=>{const b=el('button');b.type='button';b.innerHTML=HT_ICONS.svg(ic,16)+' '+t;b.onclick=()=>{morem.hidden=true;old(k).click()};morem.append(b)});
 let quiet=false;const media=new Set(),play0=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){media.add(this);this.muted=quiet;return play0.call(this)};
 const sv='<path d="M11 5L6 9H2v6h4l5 4z"/>';

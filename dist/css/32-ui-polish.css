@@ -1,0 +1,290 @@
+/* Shared UI SVG polish: Sofa seats, Discover (Rooms + Moments), Home/Messages/Room SVG alignment */
+.ht-ic{display:inline-block;vertical-align:middle;flex-shrink:0}
+.ht-dot{display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:middle;flex-shrink:0}
+.ht-dot.on{background:#22c55e;box-shadow:0 0 6px #22c55e88}
+.ht-dot.off{background:#94a3b8}
+.ht-dot.live{background:#ef4444;box-shadow:0 0 6px #ef4444aa}
+
+/* Room seats: SVG sofa on empty seats, SVG lock on locked seats */
+#seats .seat b .seat-sofa{
+  width:28px;
+  height:28px;
+  color:rgba(255,255,255,.88);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));
+}
+#seats .seat b .seat-lock{
+  width:22px;
+  height:22px;
+  color:#fde68a;
+}
+#seats .seat>span{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+}
+#seats .seat .seat-adm{
+  display:inline-flex;
+  color:#38bdf8;
+}
+.rm-mute{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;vertical-align:middle;margin-left:4px}
+
+/* Home top SVG buttons */
+.top3 .top-ic{
+  width:36px;
+  height:36px;
+  padding:0!important;
+  display:grid;
+  place-items:center;
+}
+.bn .mic3 svg{color:#fff}
+#home .badge,#home .cnt{display:inline-flex;align-items:center;gap:4px}
+#home .note{display:grid;place-items:center;color:#fff9}
+
+/* Room header & popup SVG alignment */
+#room header .pill,#mem,#dots,#lock{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+#morem button{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#sheet.pf .tl button i{
+  display:grid!important;
+  place-items:center!important;
+  height:30px;
+}
+#sheet.pf .bt button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+#sheet.pf .idr{gap:6px}
+#sheet.pf .idr button{display:inline-grid;place-items:center;padding:4px}
+#sheet.pf .c3.r{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#sheet.pf .pf-g{display:inline-flex;vertical-align:middle}
+
+/* Messages SVG alignment */
+#msgs .pick button,#msgs .users small{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+#mback,#dm .go{display:grid;place-items:center}
+
+/* Discover Page (#moment) with Live Rooms + Stories + Moments Feed */
+#moment{
+  background:#0b1614!important;
+  color:#f2fbf9!important;
+}
+#moment header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 12px 8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+#moment header::-webkit-scrollbar{display:none}
+#moment header button{
+  font:700 13.5px system-ui,sans-serif!important;
+  text-shadow:none!important;
+  padding:7px 13px!important;
+  border-radius:999px!important;
+  border:1px solid #24504a!important;
+  background:#11211f!important;
+  color:#a7c4bf!important;
+  white-space:nowrap;
+  flex:none;
+}
+#moment header button.sel{
+  border-color:transparent!important;
+  background:linear-gradient(90deg,#0d7f7a,#14b8a6 55%,#f59e0b)!important;
+  color:#fff!important;
+}
+#moment header .bell{
+  margin-left:auto;
+  width:38px;
+  height:38px;
+  padding:0!important;
+  border-radius:50%!important;
+  display:grid;
+  place-items:center;
+  color:#fff!important;
+}
+#discRooms{padding:4px 12px 8px;flex:none}
+#discRooms[hidden],#story[hidden],#post[hidden],#feed[hidden]{display:none!important}
+.disc-hd{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+.disc-hd b{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:14.5px;
+  font-weight:800;
+  color:#f2fbf9;
+}
+.disc-hd button{
+  font-size:12px;
+  font-weight:700;
+  color:#2dd4bf;
+}
+.disc-strip .disc-cards{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding-bottom:4px;
+  scrollbar-width:none;
+}
+.disc-strip .disc-cards::-webkit-scrollbar{display:none}
+.disc-strip .disc-rc{flex:0 0 138px}
+.disc-grid{flex:1;overflow-y:auto;padding-bottom:14px!important}
+.disc-grid .disc-cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.disc-rc{
+  background:#11211f;
+  border:1px solid #24504a;
+  border-radius:16px;
+  overflow:hidden;
+  text-align:left;
+  color:#fff;
+  padding:0;
+}
+.disc-cv{
+  position:relative;
+  height:86px;
+  display:grid;
+  place-items:center;
+}
+.disc-live{
+  position:absolute;
+  top:6px;
+  left:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(0,0,0,.55);
+  font-size:9.5px;
+  font-weight:800;
+}
+.disc-cnt{
+  position:absolute;
+  top:6px;
+  right:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(0,0,0,.55);
+  font-size:10px;
+  font-weight:700;
+}
+.disc-note{color:rgba(255,255,255,.85)}
+.disc-meta{padding:7px 9px 9px}
+.disc-meta b{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-size:12.5px;
+  font-weight:800;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.disc-meta small{
+  display:block;
+  font-size:11px;
+  color:#8ab3ad;
+  margin-top:2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Discover Stories & Post Composer & Moments Feed */
+#story .story-add i,#story button i{
+  display:grid!important;
+  place-items:center!important;
+  color:#fff;
+}
+#story button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  color:#d4ede8;
+  font-size:11px;
+  font-weight:600;
+}
+#post{padding:8px 12px;gap:8px;flex:none}
+#post .att{
+  width:40px;
+  height:40px;
+  padding:0!important;
+  border-radius:14px!important;
+  display:grid!important;
+  place-items:center!important;
+  background:#11211f!important;
+  border:1px solid #24504a!important;
+  color:#2dd4bf!important;
+}
+#post .go{
+  width:40px;
+  height:40px;
+  padding:0!important;
+  border-radius:14px!important;
+  display:grid!important;
+  place-items:center!important;
+}
+#moment #feed{padding:6px 12px 18px}
+#moment .mc{
+  background:#11211f!important;
+  border:1px solid #24504a!important;
+  border-radius:18px!important;
+}
+#moment .mc .fl{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  border:0;
+}
+#moment .mc-badge,#moment .mc-stars,#moment .mc-views{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:#2dd4bf;
+  vertical-align:middle;
+}
+#moment .mc-views{color:#8ab3ad;margin-top:6px}
+#moment .mc .acts{
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid #1d3c37;
+}
+#moment .mc .acts button{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:13px;
+  font-weight:700;
+  color:#b6d5d0;
+  padding:4px 8px;
+  border-radius:10px;
+}
+#moment .mc .acts button.liked{color:#fb7185}

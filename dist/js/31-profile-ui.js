@@ -107,13 +107,13 @@ function openEdit(){
   const card=el('div','pe-card');
   const hd=el('div','pe-head');
   const close=()=>{modal.hidden=true;modal.replaceChildren()};
-  const x=el('button','pe-x','←');x.type='button';x.onclick=close;x.setAttribute('aria-label','Wapas');
+  const x=el('button','pe-x');x.type='button';x.innerHTML=HT_ICONS.svg('back',20);x.onclick=close;x.setAttribute('aria-label','Wapas');
   const hdTx=el('div');hdTx.append(el('b','','Edit Profile'),el('span','pe-sub','Set up your identity in voice rooms'));
   hd.append(x,hdTx);
 
   const covPv=el('div','pe-cover-pv');
   if(draftCover)covPv.style.backgroundImage=`url("${draftCover}")`;
-  const covLbl=el('label','pe-pick','🖼️ Background Photo Badlein');
+  const covLbl=el('label','pe-pick');covLbl.innerHTML=HT_ICONS.svg('image',15)+' Background Photo Badlein';
   const covInp=el('input');covInp.type='file';covInp.accept='image/*';covInp.hidden=true;
 
   const avInp=el('input');avInp.type='file';avInp.accept='image/*';avInp.hidden=true;avInp.id='peAvInput';
@@ -121,8 +121,9 @@ function openEdit(){
   const avRing=el('div','pe-av-ring');
   const avPv=el('label','pe-av-pv',draftPhoto?'':(me||'A')[0]);
   if(draftPhoto)avPv.style.backgroundImage=`url("${draftPhoto}")`;
-  avRing.append(avPv,el('span','pe-av-badge','✏️'));
-  const avLbl=el('label','pe-av-btn','🖼️ Choose Photo from Gallery');avLbl.htmlFor='peAvInput';
+  const avBadge=el('span','pe-av-badge');avBadge.innerHTML=HT_ICONS.svg('pencil',15);
+  avRing.append(avPv,avBadge);
+  const avLbl=el('label','pe-av-btn');avLbl.innerHTML=HT_ICONS.svg('image',15)+' Choose Photo from Gallery';avLbl.htmlFor='peAvInput';
   const initialsBtn=el('button','pe-initials','Use initials avatar instead');initialsBtn.type='button';
   const avPickWrap=el('div','pe-av-pick-wrap');avPickWrap.append(avLbl,initialsBtn);
   avWrap.append(avRing,avPickWrap);
@@ -352,7 +353,7 @@ function render(){
   const nameEl=el('div','np-name',me||'Aap');
 
   const idRow=el('div','np-idrow');
-  const copyBtn=el('button','np-copy','⧉');copyBtn.type='button';copyBtn.title='Copy ID';
+  const copyBtn=el('button','np-copy');copyBtn.type='button';copyBtn.title='Copy ID';copyBtn.innerHTML=HT_ICONS.svg('copy',14);copyBtn.setAttribute('aria-label','Copy ID');
   copyBtn.onclick=()=>{
     const done=()=>sheet('ID Copied',[el('p','','Aapki ID copy ho gayi: '+uidNo)]);
     navigator.clipboard?navigator.clipboard.writeText(String(uidNo)).then(done,done):done();
@@ -360,13 +361,16 @@ function render(){
   idRow.append(el('span','np-id','ID: '+uidNo),copyBtn,el('span','np-online','Online'));
 
   const chips=el('div','np-chips');
-  chips.append(el('span','np-flag','🇮🇳'));
+  const flgChip=el('span','np-flag');flgChip.innerHTML=HT_ICONS.svg('flagIn',18);
+  chips.append(flgChip);
   const g=info.gender=='f'?'f':'m';
-  chips.append(el('span','np-gchip'+(g=='f'?' f':''),g=='f'?'♀ Female':'♂ Male'));
+  const gChip=el('span','np-gchip'+(g=='f'?' f':''));gChip.innerHTML=HT_ICONS.svg(g=='f'?'female':'male',13)+' '+(g=='f'?'Female':'Male');
+  chips.append(gChip);
   const vipLv=info.vipLevel||(typeof vip=='number'?vip:1);
-  chips.append(el('span','np-lvchip','👑 VIP Level '+vipLv));
+  const lvChip=el('span','np-lvchip');lvChip.innerHTML=HT_ICONS.svg('crown',13)+' VIP Level '+vipLv;
+  chips.append(lvChip);
   const guard=readLS('htGuard',{});
-  const gdChip=el('button','np-gdchip',guard.name?('🛡️ Guardian: '+guard.name):'🛡️ Guardian Knight');
+  const gdChip=el('button','np-gdchip');gdChip.innerHTML=HT_ICONS.svg('shield',13)+' '+(guard.name?('Guardian: '+guard.name):'Guardian Knight');
   gdChip.type='button';
   gdChip.onclick=()=>openGuard();
   chips.append(gdChip);
@@ -375,49 +379,13 @@ function render(){
   const mkSt=(n,t,fn)=>{const b=el('button');b.type='button';b.innerHTML=`<b>${n}</b><span>${t}</span>`;b.onclick=fn;return b};
   stats.append(
     mkSt(followers,'Followers',()=>sheet('Followers',[el('p','',followers?('Aapke '+followers+' followers hain.'):'Abhi koi follower nahi hai.')])),
-    mkSt(following,'Following',()=>{const list=Object.keys(folObj).filter(k=>folObj[k]);sheet('Following',list.length?list.map(x=>el('p','','👤 '+x)):[el('p','','Abhi kisi ko follow nahi kiya.')])}),
+    mkSt(following,'Following',()=>{const list=Object.keys(folObj).filter(k=>folObj[k]);sheet('Following',list.length?list.map(x=>el('p','',x)):[el('p','','Abhi kisi ko follow nahi kiya.')])}),
     mkSt(friends,'Friends',()=>{const list=Object.entries(rel).filter(([,v])=>v);sheet('Friends',list.length?list.map(([k,v])=>el('p','',k+': '+v)):[el('p','','Relationship se friends add karein.')])})
   );
 
-  /* 1. Top Pastel Card = MY ROOM (replaces Chat card!) */
-  const myRoomCard=el('div','np-roomcard myroom-top');
-  const rPic=el('div','np-rpic',myRoom&&covers[myRoom.n]?'':'🎙️');
-  if(myRoom&&covers[myRoom.n])rPic.style.backgroundImage=`url("${covers[myRoom.n]}")`;
-  const rInfo=el('div','np-rinfo');
-  rInfo.append(
-    el('small','','🔥 '+(myRoom?'My Room':'Create Room')),
-    el('b','',myRoom?myRoom.n:'Apna Room Banayein'),
-    el('span','',myRoom?('👥 '+Math.max(1,myRoom.seats.filter(Boolean).length)+' live · Touch karke kholein'):'Touch karke shuru karein')
-  );
-  myRoomCard.append(rPic,rInfo,el('div','np-rbadge','🎤'));
-  myRoomCard.onclick=()=>{if(myRoom)enter(myRoom);else document.querySelector('#new')?.click()};
-
-  /* 2. Joined Rooms (who joined MY room) & Followed Rooms (rooms I joined) */
-  const two=el('div','np-twocards');
-  const jCard=el('button','np-scard');jCard.type='button';
-  jCard.innerHTML=`<div><b>${myJoiners.length}</b><span>Joined Rooms</span></div><i>🏠</i>`;
-  jCard.onclick=()=>openMyRoomJoiners(myRoom);
-  const fCard=el('button','np-scard fl');fCard.type='button';
-  fCard.innerHTML=`<div><b>${followedCount}</b><span>Followed Rooms</span></div><i>✓</i>`;
-  fCard.onclick=openFollowedRooms;
-  two.append(jCard,fCard);
-
-  /* 3. Peach-Gold Card = FAMILY (replaces old My Room card!) */
-  const famCard=el('div','np-roomcard');
-  const fPic=el('div','np-rpic','🛡️');
-  const fInfo=el('div','np-rinfo');
-  const fCount=(Array.isArray(fam.members)?fam.members.length:0)+(fam.name?1:0);
-  fInfo.append(
-    el('small','','🛡️ Family'),
-    el('b','',fam.name||'Apni Family Banayein'),
-    el('span','',fam.name?('👥 '+fCount+' members'):'Touch karke family banayein')
-  );
-  famCard.append(fPic,fInfo,el('div','np-rbadge','👑'));
-  famCard.onclick=openFamily;
-
   /* 4. Relationship Card — Couple has DOUBLE SEAT (You + Partner side-by-side!) */
   const relBox=el('div','np-rel');
-  const rhd=el('div','np-rel-hd');rhd.append(el('b','','Relationship'),el('span','','›'));
+  const rhd=el('div','np-rel-hd'),rArr=el('span');rArr.innerHTML=HT_ICONS.svg('chevron',16);rhd.append(el('b','','Relationship'),rArr);
   const slots=el('div','np-rel-slots');
 
   /* Double Couple Slot */
@@ -426,8 +394,10 @@ function render(){
   const pair=el('div','np-couple-pair');
   const meCir=el('div','np-rcir',photo?'':(me||'A')[0]);
   if(photo)meCir.style.backgroundImage=`url("${photo}")`;
-  const partnerCir=el('div','np-rcir',cpName?cpName[0]:'+');
-  pair.append(meCir,el('span','np-couple-heart','❤️'),partnerCir);
+  const partnerCir=el('div','np-rcir');
+  if(cpName)partnerCir.textContent=cpName[0];else partnerCir.innerHTML=HT_ICONS.svg('plus',16);
+  const cpHeart=el('span','np-couple-heart');cpHeart.innerHTML=HT_ICONS.svg('heartFill',11);
+  pair.append(meCir,cpHeart,partnerCir);
   cpBtn.append(pair,el('span','np-rtag couple',cpName?cpName:'Couple'));
   cpBtn.onclick=()=>pickRel('couple','Couple');
   slots.append(cpBtn);
@@ -435,40 +405,22 @@ function render(){
   [['friend','Friend'],['sister','Sister'],['bro','Bro']].forEach(([k,lbl])=>{
     const nm=rel[k]||'';
     const b=el('button','np-rslot');b.type='button';
-    const cir=el('div','np-rcir',nm?nm[0]:'+');
+    const cir=el('div','np-rcir');
+    if(nm)cir.textContent=nm[0];else cir.innerHTML=HT_ICONS.svg('plus',16);
     b.append(cir,el('span','np-rtag '+k,nm?nm:lbl));
     b.onclick=()=>pickRel(k,lbl);
     slots.append(b);
   });
   relBox.append(rhd,slots);
 
-  const ic=(d)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const IC={
-    wallet:ic('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2"/><path d="M3 10h18"/>'),
-    bag:ic('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'),
-    store:ic('<path d="M3 9h18l-1.5 11h-15Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>'),
-    rel:ic('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>'),
-    moment:ic('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/>'),
-    guard:ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>'),
-    set:ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
-    fb:ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M12 7v4"/><path d="M12 14h.01"/>')
-  };
-  const mkRow=(svg,lbl,onClick,opts={})=>{
-    const b=el('button','np-mrow');b.type='button';
-    const w=el('span','np-mic');w.innerHTML=svg;
-    if(opts.dot)w.append(el('i','np-dot'));
-    b.append(w,el('span','np-mtxt',lbl));
-    if(opts.right)b.append(el('span','np-mval',opts.right));
-    else b.append(el('span','np-marr','›'));
-    b.onclick=onClick;return b;
-  };
+  const ic=(k)=>HT_ICONS.svg(k,20);
   const openGuard=()=>{
     const g=readLS('htGuard',{name:''});
     const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
-    const items=[el('p','',g.name?('🛡️ Aapka Guardian: '+g.name):'Apna Guardian Knight chunein!')];
+    const items=[el('p','',g.name?('Aapka Guardian: '+g.name):'Apna Guardian Knight chunein!')];
     if(g.name)items.push(btn('✕ '+g.name+' hatayein',()=>{saveLS('htGuard',{name:''});$('sheet').hidden=true;render()},'rb'));
-    pool.forEach(n=>items.push(btn((g.name==n?'✓ ':'🛡️ ')+n+'  (ID: '+idOf(n)+')',()=>{saveLS('htGuard',{name:n});$('sheet').hidden=true;render();sheet('Guardian Knight',[el('p','','🛡️ '+n+' ab aapke Guardian Knight hain!')])},'rb')));
-    sheet('🛡️ Guardian Knight',items);
+    pool.forEach(n=>items.push(btn((g.name==n?'✓ ':'')+n+'  (ID: '+idOf(n)+')',()=>{saveLS('htGuard',{name:n});$('sheet').hidden=true;render();sheet('Guardian Knight',[el('p','',n+' ab aapke Guardian Knight hain!')])},'rb')));
+    sheet('Guardian Knight',items);
   };
   const openFB=()=>{
     const inp=el('input','pe-inp');inp.placeholder='Apna sujhav ya feedback likhein...';inp.maxLength=200;
@@ -479,30 +431,33 @@ function render(){
       sheet('Thank You!',[el('p','','Aapka feedback save ho gaya hai ✓')]);
     },'rb')];
     if(Array.isArray(saved)&&saved.length)rows.push(el('p','','Pichla feedback: "'+saved[0].t+'"'));
-    sheet('💬 Feedback',rows);
+    sheet('Feedback',rows);
   };
 
-  const groups=el('div','np-groups');
-  const g1=el('div','np-grp');
-  g1.append(
-    mkRow(IC.wallet,'Wallet',()=>feature('Wallet'),{right:'🪙 '+(typeof coins=='number'?coins:0)}),
-    mkRow(IC.bag,'Bag',()=>feature('My Bag')),
-    mkRow(IC.store,'Store',()=>feature('Store'),{dot:true}),
-    mkRow(IC.rel,'Relationship',()=>pickRel('couple','Couple'))
+  /* Menu Grid (4x2) with crisp SVG icons */
+  const menuGrid=el('div','vp-menu-grid');
+  const mkTile=(k,lbl,onClick,opts={})=>{
+    const b=el('button','vp-gbtn'+(opts.tone?' '+opts.tone:''));b.type='button';
+    const w=el('span','vp-gic');w.innerHTML=ic(k);
+    if(opts.dot)w.append(el('i','np-dot'));
+    b.append(w,el('span','vp-glbl',lbl));
+    if(opts.badge)b.append(el('small','vp-gbadge',opts.badge));
+    b.onclick=onClick;
+    return b;
+  };
+  menuGrid.append(
+    mkTile('wallet','Wallet',()=>feature('Wallet'),{tone:'t-amber',badge:String(typeof coins=='number'?coins:0)}),
+    mkTile('bag','Bag',()=>feature('My Bag'),{tone:'t-violet'}),
+    mkTile('store','Store',()=>feature('Store'),{tone:'t-pink',dot:true}),
+    mkTile('heart','Relationship',()=>pickRel('couple','Couple'),{tone:'t-rose'}),
+    mkTile('image','Moment',()=>show('moment'),{tone:'t-cyan'}),
+    mkTile('shield','Guardian',openGuard,{tone:'t-indigo'}),
+    mkTile('settings','Setting',()=>feature('Settings'),{tone:'t-slate'}),
+    mkTile('feedback','Feedback',openFB,{tone:'t-emerald'})
   );
-  const g2=el('div','np-grp');
-  g2.append(
-    mkRow(IC.moment,'Moment',()=>show('moment')),
-    mkRow(IC.guard,'Guardian Knight',openGuard)
-  );
-  const g3=el('div','np-grp');
-  g3.append(
-    mkRow(IC.set,'Setting',()=>feature('Settings')),
-    mkRow(IC.fb,'Feedback',openFB)
-  );
-  groups.append(g1,g2,g3);
 
   const vipProfile=el('div','vp-profile');
+  const vpCard=el('div','vp-card');
   const vpTop=el('div','vp-top');
   const coverHero=el('div','vp-cover');
   if(info.cover)coverHero.style.backgroundImage=`linear-gradient(180deg,#0002,#0004),url("${info.cover}")`;
@@ -522,15 +477,20 @@ function render(){
   vpTop.append(identity);
 
   const diamondCard=el('button','vp-diamond');diamondCard.type='button';diamondCard.onclick=()=>feature('Wallet');
-  diamondCard.append(el('b','','💎 Wallet'),el('span','','🪙 '+(typeof coins=='number'?coins:0)),el('i','','›'));
+  const dTit=el('b');dTit.innerHTML=HT_ICONS.svg('diamond',15)+' Wallet';
+  const dSub=el('span');dSub.innerHTML=HT_ICONS.svg('coin',13)+' '+(typeof coins=='number'?coins:0);
+  const dArr=el('i');dArr.innerHTML=HT_ICONS.svg('chevron',16);
+  diamondCard.append(dTit,dSub,dArr);
+
   const vipCard=el('button','vp-vip');vipCard.type='button';vipCard.onclick=()=>feature('VIP');
-  vipCard.append(el('b','','👑 VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1))),el('span','','VIP benefits'),el('i','','›'));
+  const vTit=el('b');vTit.innerHTML=HT_ICONS.svg('crown',15)+' VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1));
+  const vSub=el('span','','VIP benefits');
+  const vArr=el('i');vArr.innerHTML=HT_ICONS.svg('chevron',16);
+  vipCard.append(vTit,vSub,vArr);
+
   const balances=el('div','vp-balances');balances.append(vipCard,diamondCard);
-  const community=el('div','vp-community');
-  community.append(el('h3','','Room and Community'));
-  const extras=el('div','vp-extras');extras.append(myRoomCard,two,famCard);
-  community.append(extras);
-  vipProfile.append(coverHero,vpTop,balances,relBox,groups);
+  vpCard.append(vpTop,balances,relBox,menuGrid);
+  vipProfile.append(coverHero,vpCard);
   root.replaceChildren(vipProfile);
   if(window.svgaFr?.sync)window.svgaFr.sync();
   const pbg=readLS('htPBG',{});

@@ -18,5 +18,5 @@ function members(){sheet('👥 Joined members ('+people().length+')',[...people(
 const mem=el('button','pill');mem.type='button';mem.id='mem';mem.setAttribute('aria-label','Joined members');mem.onclick=members;$('pw').before(mem);
 $('seats').addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b)return;const n=cur.seats[[...$('seats').children].indexOf(b)];if(!n)return;e.stopImmediatePropagation();card(n)},true);
 $('chat').addEventListener('click',e=>{const sp=e.target.closest('p>span');if(!sp)return;const n=sp.textContent.replace(/:\s*$/,'');if(n&&n!='System'){e.stopImmediatePropagation();card(n)}},true);
-const d0=draw;draw=function(){d0();if(!cur)return;mem.textContent='👥 '+people().length;const i=cur.seats.indexOf(me);if(i>-1){const a=$('seats').children[i].firstElementChild;a.querySelector('.hvtag')?.remove();}};
+const d0=draw;draw=function(){d0();if(!cur)return;mem.innerHTML=HT_ICONS.svg('users',14)+' '+people().length;const i=cur.seats.indexOf(me);if(i>-1){const a=$('seats').children[i].firstElementChild;a.querySelector('.hvtag')?.remove();}};
 const e0=enter;enter=r=>{e0(r);if($('room').classList.contains('on'))say('System','👋 '+me+' room mein join hue')}})();

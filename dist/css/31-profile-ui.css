@@ -986,9 +986,27 @@ textarea.pe-inp{resize:none;min-height:76px}
 }
 .vp-cover-btn:active,.vp-edit:active{transform:scale(.92)}
 .vp-cover-btn svg,.vp-edit svg{display:block;pointer-events:none}
-/* Profile avatar & Shop frame overlay: frame sits cleanly over/around avatar while photo stays visible */
+/* Profile avatar & Shop frame overlay: half on cover, half on rounded profile card */
+.vp-cover{
+  height:210px!important;
+  min-height:210px!important;
+}
+.vp-card{
+  position:relative;
+  z-index:2;
+  margin:-26px -16px 0;
+  padding:0 16px 24px;
+  border-radius:26px 26px 0 0;
+  background:#fff;
+  box-shadow:0 -6px 20px rgba(0,0,0,.08);
+}
+#profile.np-dark .vp-card{
+  background:#101018;
+  box-shadow:0 -6px 24px rgba(0,0,0,.5);
+}
 .vp-top{
-  margin-top:-42px!important;
+  margin-top:0!important;
+  padding-top:0!important;
   position:relative!important;
   z-index:3!important;
 }
@@ -996,16 +1014,171 @@ textarea.pe-inp{resize:none;min-height:76px}
   position:relative!important;
   width:84px!important;
   height:84px!important;
-  margin:0 auto 10px!important;
+  margin:-42px auto 8px!important;
   padding:0!important;
   overflow:visible!important;
   background:transparent!important;
   box-shadow:none!important;
 }
 .vp-avatar-wrap:has(.sv,.sv-anim){
-  margin-top:8px!important;
-  margin-bottom:20px!important;
+  margin:-42px auto 18px!important;
 }
+/* Compact VIP & Wallet cards with aligned SVG chevron */
+.vp-balances{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:10px!important;
+  margin:0 0 12px!important;
+  align-items:stretch!important;
+}
+.vp-vip,.vp-diamond{
+  position:relative!important;
+  width:100%!important;
+  max-width:none!important;
+  height:56px!important;
+  min-height:56px!important;
+  margin:0!important;
+  padding:8px 28px 8px 12px!important;
+  border-radius:15px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:2px!important;
+  text-align:left!important;
+  overflow:hidden!important;
+}
+.vp-vip>b,.vp-diamond>b{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  font-size:13.5px!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+.vp-vip>span,.vp-diamond>span{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+}
+.vp-vip>i,.vp-diamond>i{
+  position:absolute!important;
+  right:9px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:grid!important;
+  place-items:center!important;
+  font-style:normal!important;
+  opacity:.7!important;
+}
+#profile.np-dark .vp-vip{
+  background:linear-gradient(135deg,#2a163b,#1d142c)!important;
+  border-color:#5a2e7a!important;
+  color:#f9e6ff!important;
+}
+#profile.np-dark .vp-vip>span{color:#d8b4fe!important}
+#profile.np-dark .vp-diamond{
+  background:linear-gradient(135deg,#132742,#161d36)!important;
+  border-color:#2c4d7a!important;
+  color:#e0f2fe!important;
+}
+#profile.np-dark .vp-diamond>span{color:#93c5fd!important}
+.vp-identity .np-chips .ht-ic,.vp-vip .ht-ic,.vp-diamond .ht-ic,.np-couple-heart .ht-ic,.pe-pick .ht-ic,.pe-av-btn .ht-ic{vertical-align:middle;flex-shrink:0}
+.np-gchip,.np-lvchip,.np-gdchip{display:inline-flex!important;align-items:center!important;gap:4px!important}
+.np-flag{display:inline-grid!important;place-items:center!important;padding:5px 8px!important}
+/* 4x2 Menu Grid with SVG icons */
+.vp-menu-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:2px;
+}
+.vp-gbtn{
+  position:relative;
+  border:1px solid #efecf5;
+  background:#fff;
+  color:#1b1526;
+  border-radius:16px;
+  padding:11px 4px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.04);
+  transition:transform .12s ease;
+}
+.vp-gbtn:active{transform:scale(.95)}
+.vp-gic{
+  position:relative;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#f4effc;
+  color:#7c3aed;
+}
+.vp-gbtn.t-amber .vp-gic{background:#fef3c7;color:#d97706}
+.vp-gbtn.t-violet .vp-gic{background:#ede9fe;color:#7c3aed}
+.vp-gbtn.t-pink .vp-gic{background:#fce7f3;color:#db2777}
+.vp-gbtn.t-rose .vp-gic{background:#ffe4e6;color:#e11d48}
+.vp-gbtn.t-cyan .vp-gic{background:#cffafe;color:#0891b2}
+.vp-gbtn.t-indigo .vp-gic{background:#e0e7ff;color:#4f46e5}
+.vp-gbtn.t-slate .vp-gic{background:#f1f5f9;color:#475569}
+.vp-gbtn.t-emerald .vp-gic{background:#d1fae5;color:#059669}
+.vp-gic .np-dot{
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#ff3b7f;
+  border:1.5px solid #fff;
+}
+.vp-glbl{
+  font:700 11.5px/1.2 system-ui,-apple-system,sans-serif;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+.vp-gbadge{
+  position:absolute;
+  top:5px;
+  right:6px;
+  font:800 9.5px system-ui,sans-serif;
+  padding:1px 5px;
+  border-radius:999px;
+  background:#fef3c7;
+  color:#b45309;
+}
+#profile.np-dark .vp-gbtn{
+  background:#171824!important;
+  border-color:#282a3c!important;
+  color:#f4f4f5!important;
+  box-shadow:none!important;
+}
+#profile.np-dark .vp-gic{background:#232436;color:#c4b5fd}
+#profile.np-dark .vp-gbtn.t-amber .vp-gic{background:rgba(245,158,11,.18);color:#fbbf24}
+#profile.np-dark .vp-gbtn.t-violet .vp-gic{background:rgba(139,92,246,.18);color:#c4b5fd}
+#profile.np-dark .vp-gbtn.t-pink .vp-gic{background:rgba(236,72,153,.18);color:#f472b6}
+#profile.np-dark .vp-gbtn.t-rose .vp-gic{background:rgba(244,63,94,.18);color:#fb7185}
+#profile.np-dark .vp-gbtn.t-cyan .vp-gic{background:rgba(6,182,212,.18);color:#22d3ee}
+#profile.np-dark .vp-gbtn.t-indigo .vp-gic{background:rgba(99,102,241,.18);color:#818cf8}
+#profile.np-dark .vp-gbtn.t-slate .vp-gic{background:rgba(148,163,184,.18);color:#cbd5e1}
+#profile.np-dark .vp-gbtn.t-emerald .vp-gic{background:rgba(16,185,129,.18);color:#34d399}
+#profile.np-dark .vp-gic .np-dot{border-color:#171824}
+#profile.np-dark .vp-gbadge{background:rgba(245,158,11,.2);color:#fcd34d}
+.pe-pick,.pe-av-btn{display:inline-flex!important;align-items:center;gap:6px}
+.pe-x{display:grid;place-items:center}
 .vp-avatar.np-av{
   position:relative!important;
   width:100%!important;

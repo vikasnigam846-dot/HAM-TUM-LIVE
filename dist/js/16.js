@@ -11,7 +11,7 @@ function build(){const g=el('div');F.forEach(([n,v])=>{const b=el('button',(bg[c
 const l=el('label','','🖼️ Gallery'),i=el('input');l.style.background='#111';i.type='file';i.accept='image/*';
 i.onchange=()=>{const f=i.files[0];if(!f)return;const img=new Image(),r=new FileReader();img.onload=()=>{const k=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);set(`linear-gradient(#0005,#0007),url("${c.toDataURL('image/jpeg',.8)}") center/cover`)};img.onerror=()=>say('System','Yeh photo nahi khul saki');r.onload=()=>img.src=r.result;r.readAsDataURL(f)};
 l.append(i);g.append(l);menu.replaceChildren(el('b','','🎨 Background filter'),g)}
-const dots=el('button','pill','⋮');dots.type='button';dots.id='dots';dots.setAttribute('aria-label','Background filter');$('title').after(dots);
+const dots=el('button','pill');dots.type='button';dots.id='dots';dots.innerHTML=HT_ICONS.svg('more',17);dots.setAttribute('aria-label','Background filter');$('title').after(dots);
 menu.onclick=e=>e.stopPropagation();
 dots.onclick=e=>{e.stopPropagation();if(menu.hidden)build();menu.hidden=!menu.hidden};
 document.addEventListener('click',()=>menu.hidden=true);

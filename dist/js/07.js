@@ -36,7 +36,6 @@ const e7=enter;enter=function(r){
   return e7(r);
 };
 const bind=()=>{const b=[...document.querySelectorAll('.top3 button')].find(x=>x.textContent=='My Room');if(b)b.onclick=()=>{const my=rooms.find(r=>r.mine&&!r.official);if(my)enter(my);else form()}};bind();
-const oldNav=navDraw;navDraw=function(){oldNav();const n=$('nav'),b=[...n.children];if(b.length!=4)return;const on=document.querySelector('.s.on')?.id,[home_,disc,msg]=b,m=el('button',on=='moment'?'sel':'');
-m.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M5 19l6-7 8 8"/></svg>Moment';m.onclick=disc.onclick;disc.classList.remove('sel');
-disc.onclick=()=>{show('home');home();$('q').hidden=false;$('q').focus()};n.insertBefore(m,msg)};
+/* Discover tab in bottom nav opens the Discover page (Moments + Live Rooms) */
+const oldNav07=navDraw;navDraw=function(){oldNav07();const d=[...$('nav').children].find(x=>x.textContent.trim()=='Discover');if(d)d.onclick=()=>{show('moment');if(typeof feed=='function')feed()}};
 })();

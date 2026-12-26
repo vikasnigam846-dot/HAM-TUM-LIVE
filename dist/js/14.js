@@ -10,4 +10,4 @@ const end=()=>{d=null;if(moved)try{localStorage.setItem('htMiniPos',JSON.stringi
 mini.addEventListener('pointerup',end);mini.addEventListener('pointercancel',end);
 mini.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
 const menu=$('morem');
-[['🖼️ Room photo',()=>document.querySelector('#room header>label.pill input').click()],['🔒 Room lock',()=>$('lock').click()]].forEach(([t,fn])=>{const b=el('button','',t);b.type='button';b.onclick=()=>{menu.hidden=true;fn()};menu.append(b)})})();
+[['image','Room photo',()=>document.querySelector('#room header>label.pill input').click()],['lock','Room lock',()=>$('lock').click()]].forEach(([ic,t,fn])=>{const b=el('button');b.type='button';b.innerHTML=HT_ICONS.svg(ic,16)+' '+t;b.onclick=()=>{menu.hidden=true;fn()};menu.append(b)})})();
