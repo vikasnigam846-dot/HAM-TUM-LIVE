@@ -799,3 +799,68 @@ textarea.pe-inp{resize:none;min-height:76px}
 }
 #profile.np-dark .np-mrow:active{background:#1d1d26!important}
 #profile.np-dark .np-mic,#profile.np-dark .np-mval{color:#e4e4e7!important}
+
+/* VIP Profile layout adapted from the supplied HTML design */
+#profile,#profile.np-dark{
+  background:#090a12!important;
+  color:#fff!important;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;
+}
+#profile>.body{padding:0 0 90px!important}
+#npRoot,#npRoot.pbg-silver{min-height:100%;background:#090a12!important;color:#fff!important}
+.vp-profile{position:relative;max-width:520px;margin:0 auto;padding:20px 18px 28px;background:radial-gradient(ellipse at 50% 0%,#24163c 0,transparent 42%),#090a12}
+.vp-top{position:relative;padding-top:10px}
+.vp-edit{position:absolute;right:0;top:0;z-index:4;width:40px;height:40px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;display:grid;place-items:center;cursor:pointer}
+.vp-identity{text-align:center;padding:12px 4px 20px}
+.vp-avatar-wrap{position:relative;width:124px;height:124px;margin:0 auto 15px;padding:4px;border-radius:50%;background:conic-gradient(from 20deg,#ffcf70,#ed4db2,#7658ff,#26d6d1,#ffcf70);box-shadow:0 0 28px #a855f755}
+.vp-avatar.np-av{width:100%;height:100%;border:4px solid #11121c;border-radius:50%;background-color:#242438;background-size:cover;background-position:center;font-size:48px;box-shadow:none}
+.vp-avatar .sv,.vp-avatar .sv-anim{width:112%!important;height:112%!important}
+.vp-online-dot{position:absolute;right:5px;bottom:7px;width:19px;height:19px;border:3px solid #11121c;background:#20d477;border-radius:50%;z-index:3}
+.vp-identity .np-name{justify-content:center;color:#fff!important;font-size:29px;line-height:1.2;margin:0 0 9px;letter-spacing:.2px}
+.vp-identity .np-idrow{justify-content:center;color:#a6a7b8;margin:0 0 15px}
+.vp-identity .np-id{color:#a6a7b8!important}
+.vp-identity .np-copy{background:#25263a!important;color:#fff!important}
+.vp-identity .np-chips{justify-content:center;gap:8px;margin:0 auto 20px}
+.vp-identity .np-flag{padding:7px 11px;background:#25263a;border:1px solid #393a51;border-radius:99px}
+.vp-identity .np-gchip,.vp-identity .np-lvchip,.vp-identity .np-gdchip{padding:7px 11px;border:1px solid #393a51;border-radius:99px;font-size:12px}
+.vp-identity .np-gchip{background:#123b50;color:#6bdcff}
+.vp-identity .np-gchip.f{background:#50304b;color:#ffc1e0}
+.vp-identity .np-lvchip{background:linear-gradient(90deg,#a45c12,#e63b79);color:#fff}
+.vp-identity .np-gdchip{background:#4220a6;color:#e7d9ff}
+.vp-identity .np-stats{justify-content:center;gap:20px;margin:0;color:#a6a7b8}
+.vp-identity .np-stats button{color:#fff!important}
+.vp-identity .np-stats b{font-size:19px;color:#fff!important}
+.vp-identity .np-stats span{font-size:13px;color:#a6a7b8!important}
+.vp-wallet{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:20px 16px;border-radius:23px;background:linear-gradient(115deg,#4b247e,#7937b2 55%,#c24d9b);border:1px solid #b87aff66;box-shadow:0 12px 30px #0003}
+.vp-wallet:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff22;border-radius:50%;right:-45px;top:-75px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06;pointer-events:none}
+.vp-coin{width:58px;height:58px;flex:0 0 58px;border-radius:18px;background:#ffffff20;display:grid;place-items:center;font-size:32px;border:1px solid #ffffff45}
+.vp-wallet-copy{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.vp-wallet-copy small{text-transform:uppercase;letter-spacing:1px;font-size:9px;font-weight:800;opacity:.8}
+.vp-wallet-copy>b{font-size:21px;margin:3px 0}
+.vp-wallet-copy>span{font-size:11px;color:#f2e5ff}
+.vp-wallet-open{margin-top:10px;border:0;border-radius:11px;background:#fff;color:#56258a;padding:9px 12px;font-size:12px;font-weight:850}
+.vp-amount{position:relative;z-index:1;font-size:15px;white-space:nowrap}
+.np-rel{margin:0 0 16px;padding:18px 16px;border-radius:23px;background:linear-gradient(145deg,#25153b,#171629)!important;border:1px solid #50316a!important;color:#fff}
+.np-rel-hd{margin-bottom:15px}
+.np-rel-hd b,.np-rel-hd span{color:#fff!important}
+.np-rel-slots{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.np-rslot{min-width:0!important;padding:0 2px!important;background:transparent!important;border:0!important}
+.np-rcir,.np-couple-pair .np-rcir{width:54px!important;height:54px!important;border-color:#e88bd0!important;background-color:#ffffff08!important;color:#f4b6ec!important}
+.np-couple-pair .np-rcir{width:43px!important;height:43px!important}
+.np-rtag{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-groups{gap:10px;margin-top:0}
+.np-grp{background:linear-gradient(145deg,#191a29,#12131d)!important;border:1px solid #292a3b!important;border-radius:18px;box-shadow:0 12px 30px #0003}
+.np-mrow{color:#fff!important;border-bottom:1px solid #292a3b!important;padding:15px 16px;font-size:15px}
+.np-mrow:active{background:#25263a!important}
+.np-mic,.np-mval{color:#e4e4e7!important}
+.np-marr{color:#a9a4bd!important}
+.vp-community{margin-top:18px}
+.vp-community>h3{font-size:16px;margin:0 0 10px;color:#fff}
+.vp-extras{display:grid;gap:10px}
+.vp-extras .np-roomcard,.vp-extras .np-scard{margin:0;min-width:0}
+.vp-extras .np-roomcard{background:linear-gradient(145deg,#191a29,#12131d)!important;color:#fff!important;border:1px solid #292a3b!important;box-shadow:none!important}
+.vp-extras .np-roomcard .np-rinfo b,.vp-extras .np-roomcard .np-rinfo span{color:#fff!important}
+.vp-extras .np-roomcard .np-rinfo small{background:#27283a!important;color:#d8c5ff!important}
+.vp-extras .np-twocards{margin:0}
+.vp-extras .np-scard{background:#151622!important;border-color:#292a3b!important;color:#fff!important}
+@media(max-width:370px){.vp-profile{padding-left:12px;padding-right:12px}.vp-wallet{gap:9px;padding:16px 11px}.vp-coin{width:48px;height:48px;flex-basis:48px}.vp-amount{font-size:13px}.vp-identity .np-stats{gap:12px}.vp-identity .np-stats span{font-size:11px}}

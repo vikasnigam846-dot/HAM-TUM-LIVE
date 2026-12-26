@@ -498,8 +498,31 @@ function render(){
   );
   groups.append(g1,g2,g3);
 
-  sheetEl.append(avRow,nameEl,idRow,chips,stats,myRoomCard,two,famCard,relBox,groups);
-  root.replaceChildren(cover,sheetEl);
+  const vipProfile=el('div','vp-profile');
+  const vpTop=el('div','vp-top');
+  pencil.className='vp-edit';
+  vpTop.append(pencil);
+  const avatarWrap=el('div','vp-avatar-wrap');
+  av.classList.add('vp-avatar');
+  avatarWrap.append(av,el('span','vp-online-dot'));
+  const identity=el('div','vp-identity');
+  identity.append(avatarWrap,nameEl,idRow,chips,stats);
+  vpTop.append(identity);
+
+  const walletCard=el('section','vp-wallet');
+  const walletCoin=el('div','vp-coin','👑');
+  const walletCopy=el('div','vp-wallet-copy');
+  walletCopy.append(el('small','','Exclusive member benefits'),el('b','','VIP Wallet'),el('span','','Manage coins, VIP benefits and rewards'));
+  const walletOpen=el('button','vp-wallet-open','Open VIP Wallet  →');walletOpen.type='button';walletOpen.onclick=()=>feature('Wallet');
+  walletCopy.append(walletOpen);
+  walletCard.append(walletCoin,walletCopy,el('b','vp-amount','🪙 '+(typeof coins=='number'?coins:0)));
+
+  const community=el('div','vp-community');
+  community.append(el('h3','','Room and Community'));
+  const extras=el('div','vp-extras');extras.append(myRoomCard,two,famCard);
+  community.append(extras);
+  vipProfile.append(vpTop,walletCard,relBox,groups,community);
+  root.replaceChildren(vipProfile);
   if(window.svgaFr?.sync)window.svgaFr.sync();
   const pbg=readLS('htPBG',{});
   if(pbg&&pbg.active=='silver_sword')root.classList.add('pbg-silver');else root.classList.remove('pbg-silver');
