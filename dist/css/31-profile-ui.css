@@ -894,3 +894,7 @@ textarea.pe-inp{resize:none;min-height:76px}
 .np-grp{border-radius:15px!important}
 .np-mrow{padding:12px 13px!important;font-size:13.5px!important}
 .vp-identity .np-chips{gap:6px!important}.vp-identity .np-gchip,.vp-identity .np-lvchip,.vp-identity .np-gdchip{padding:6px 9px!important;font-size:11px!important}
+/* Profile avatar follows the compact circular room-seat avatar scale */
+.vp-avatar-wrap{width:78px!important;height:78px!important;margin-bottom:14px!important}
+.vp-avatar.np-av{font-size:28px!important}
+.vp-avatar .sv,.vp-avatar .sv-anim{width:100%!important;height:100%!important}
