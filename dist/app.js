@@ -2322,7 +2322,10 @@ new MutationObserver(buildCards).observe($('shop'),{childList:true,subtree:true,
 (()=>{
 const FRAMES=[
   {id:'fr1',name:'VIP 1 · Sapphire Wings',price:80,vip:'VIP 1',url:'assets/svga/1.svga',order:2},
-  {id:'fr2',name:'VIP 2 · Emerald Feathers',price:140,vip:'VIP 2',url:'assets/svga/2.svga',order:3}
+  {id:'fr2',name:'VIP 2 · Emerald Feathers',price:140,vip:'VIP 2',url:'assets/svga/2.svga',order:3},
+  {id:'vip1',name:'VIP 1 · Royal Flame',price:0,vip:'VIP 1',url:'assets/svga/vip1.svga',hiddenStore:true},
+  {id:'vip2',name:'VIP 2 · Golden Wings',price:0,vip:'VIP 2',url:'assets/svga/vip2.svga',hiddenStore:true},
+  {id:'vip5',name:'VIP 5 · Heart Crown',price:0,vip:'VIP 5',url:'assets/svga/vip5.svga',hiddenStore:true}
 ];
 let S={own:{},active:''};
 try{const raw=JSON.parse(localStorage.getItem('htSvgaFr')||'{}');if(raw&&typeof raw=='object'){S.own=raw.own||{};S.active=raw.active||''}}catch(e){}
@@ -2385,7 +2388,7 @@ const d0=draw;draw=function(){d0();if(cur)putFr($('seats').children[cur.seats.in
 const h0=home;home=function(){h0();syncAll()};
 let pfTick=0;new MutationObserver(()=>{const pf=$('sheet');if(pf&&!pf.hidden&&pf.classList.contains('pf')&&!pfTick){pfTick=1;setTimeout(()=>{pfTick=0;syncAll()},0)}}).observe($('sheet'),{childList:true,attributes:true});
 
-window.svgaFr={sync:syncAll,off(){if(S.active){S.active='';keep();syncAll();const s=$('shop');if(s&&!s.hidden){const b=s.querySelector('.sbody');if(b){delete b.dataset.sfDone;b.querySelectorAll('.sf-card').forEach(x=>x.remove());buildCards()}}}}};
+window.svgaFr={sync:syncAll,preview(id,host){const it=FRAMES.find(x=>x.id==id);if(!it||!host)return false;host.replaceChildren(makeCanvas(it));kick();return true},apply(id){if(!FRAMES.some(x=>x.id==id))return false;S.active=id;keep();syncAll();return true},off(){if(S.active){S.active='';keep();syncAll();const s=$('shop');if(s&&!s.hidden){const b=s.querySelector('.sbody');if(b){delete b.dataset.sfDone;b.querySelectorAll('.sf-card').forEach(x=>x.remove());buildCards()}}}}};
 if(S.active){if(frame==-1)frame=0;setTimeout(syncAll,50)}
 
 const pvThumb=it=>()=>{
@@ -2401,6 +2404,7 @@ function buildCards(){
   checkExp();
   const view=shop.dataset.view||'shop';
   FRAMES.forEach(item=>{
+    if(item.hiddenStore)return;
     const own=S.own[item.id];
     if(view=='bag'&&!own)return;
     const on=S.active==item.id;
@@ -3086,9 +3090,12 @@ function openVIPPage(){
       const b=el('button','ps-vip-card'+(on?' on':''));b.type='button';
       b.style.setProperty('--vh',hue);
       b.innerHTML=`<span class="ps-vip-ic">${HT_ICONS.svg('crown',20)}</span><b>VIP ${lv}</b><small>${nm}</small><span class="ps-vip-tag">${on?'Active ✓':'Apply'}</span>`;
+      const vipFrameId=({1:'vip1',2:'vip2',5:'vip5'})[lv];
+      if(vipFrameId)window.svgaFr?.preview(vipFrameId,b.querySelector('.ps-vip-ic'));
       b.onclick=()=>{
         if(typeof htApplyVip=='function')htApplyVip(lv);
         else{vip=lv;vipOn=true;frame=0;profile()}
+        if(vipFrameId)window.svgaFr?.apply(vipFrameId);
         refresh();
       };
       grid.append(b);
