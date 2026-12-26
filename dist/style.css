@@ -3795,3 +3795,39 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 .vip-buy-btn{min-height:44px;border:0;border-radius:14px;padding:0 15px;background:linear-gradient(110deg,#ed5b9e,#9a55dc,#f09d4c);color:#fff;font:850 13px system-ui;box-shadow:0 5px 13px #a94e983d}.vip-buy-btn:disabled{background:linear-gradient(110deg,#51b99a,#e8ac39);box-shadow:none}
 .ps-dark .vip-level-tab{background:#1c1d2b;border-color:#353449;color:#ddd}.ps-dark .vip-level-tab.on{background:linear-gradient(125deg,var(--vip-bg),var(--vip-accent));color:#fff}.ps-dark .vip-benefit-card{background:linear-gradient(150deg,#1e2030,#171824);border-color:#303247;color:#f7f3ff}.ps-dark .vip-benefits-title{color:#dfc9e8}.ps-dark .vip-buybar{background:#171722ec;border-color:#353044}.ps-dark .vip-buy-balance b{color:#fff}.ps-dark .vip-buy-balance small{color:#c5b9cf}
 @media(max-width:360px){.vip-showcase{min-height:250px}.vip-showcase-art{width:106px;height:106px}.vip-benefit-grid{gap:6px}.vip-benefit-card{min-height:105px}.vip-buy-btn{padding:0 10px;font-size:12px}}
+
+/* VIP Center screenshot-inspired layout: tier summary, frame card and readable benefits */
+.vip-center-page{gap:13px;padding:0 0 8px}
+.vip-level-tabs{gap:9px;padding:3px 1px 7px}
+.vip-level-tab{padding:10px 17px;font-size:15px;border-width:1.5px;background:#faf8ff}
+.vip-showcase{min-height:162px;padding:20px 17px;border:0;border-radius:25px;display:grid;grid-template-columns:minmax(0,1fr) 115px;align-items:center;justify-content:stretch;gap:12px;background:linear-gradient(110deg,color-mix(in srgb,var(--vip-bg) 82%,#19151b),color-mix(in srgb,var(--vip-accent) 75%,#754413));box-shadow:0 8px 24px color-mix(in srgb,var(--vip-bg) 22%,transparent)}
+.vip-showcase:before,.vip-showcase:after{content:none}
+.vip-new-hero-copy{z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.vip-new-hero-copy small{font-size:12px;font-weight:800;letter-spacing:.4px;opacity:.8}
+.vip-new-hero-copy b{font-size:24px;line-height:1.2}
+.vip-new-hero-copy strong{margin-top:6px;color:#42d5e7;font-size:20px}
+.vip-new-hero-art,.vip-feature-art{position:relative;z-index:1;width:102px;height:102px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.vip-new-hero-art canvas.sv-anim,.vip-feature-art canvas.sv-anim{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;transform:none!important;object-fit:contain!important}
+.vip-stage-mark{font-size:52px}
+.vip-feature-frame{min-height:108px;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e8e0ed;border-radius:20px;background:#fff;color:#211a2d;box-shadow:0 5px 16px #3220400d}
+.vip-feature-art{flex:0 0 92px;width:92px;height:92px;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--vip-bg,#126348) 18%,#fff),#f8f5fb)}
+.vip-feature-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.vip-feature-copy>b{font-size:16px}.vip-feature-copy>strong{font-size:14px;color:#d63883}.vip-feature-copy>small{font-size:12px;line-height:1.35;color:#777080}
+.vip-benefits-title{margin:2px 2px 0;font-size:20px;letter-spacing:0;color:#211a2d}
+.vip-benefit-list{display:grid;gap:13px;padding:16px;border:1px solid #e8e0ed;border-radius:20px;background:#fff;color:#251d30}
+.vip-benefit-row{display:flex;align-items:center;gap:11px;font-size:15px;line-height:1.35}
+.vip-benefit-row>i{flex:0 0 23px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#d62f85;color:#fff;font-style:normal;font-size:14px;font-weight:900}
+.vip-new-buybar{justify-content:center;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border:0;border-radius:0;background:linear-gradient(180deg,#fff0,#fff 16%);box-shadow:none}
+.vip-new-buybar .vip-buy-btn{width:100%;min-height:54px;border-radius:18px;background:linear-gradient(105deg,#8555ee,#e13a99,#fb6c1e);font-size:16px}
+.ps-dark .vip-feature-frame,.ps-dark .vip-benefit-list{background:#171824;border-color:#353044;color:#f7f3ff}
+.ps-dark .vip-feature-copy>small{color:#bdb2c8}.ps-dark .vip-benefits-title{color:#f7f3ff}
+/* Profile VIP and Wallet now use distinct emerald and clear blue accents */
+.vp-vip{background:linear-gradient(135deg,#e3fff2,#c5f6df)!important;border-color:#91dec0!important;color:#124b39!important}
+.vp-vip>span{color:#397e67!important}
+.vp-diamond{background:linear-gradient(135deg,#e5f7ff,#d8e9ff)!important;border-color:#a8d7f2!important;color:#124268!important}
+.vp-diamond>span{color:#487b9e!important}
+#profile.np-dark .vp-vip{background:linear-gradient(135deg,#153c32,#173128)!important;border-color:#286d55!important;color:#e1fff1!important}
+#profile.np-dark .vp-vip>span{color:#9ee7c5!important}
+#profile.np-dark .vp-diamond{background:linear-gradient(135deg,#162d49,#1c2843)!important;border-color:#345a85!important;color:#e5f5ff!important}
+#profile.np-dark .vp-diamond>span{color:#a8d8ff!important}
+@media(max-width:380px){.vip-showcase{grid-template-columns:minmax(0,1fr) 88px;min-height:145px;padding:16px 13px}.vip-new-hero-copy b{font-size:20px}.vip-new-hero-copy strong{font-size:17px}.vip-new-hero-art{width:82px;height:82px}.vip-feature-frame{gap:10px;padding:12px}.vip-feature-art{flex-basis:72px;width:72px;height:72px}.vip-benefit-row{font-size:14px}}
