@@ -20,7 +20,7 @@ if(savedAuth.signedIn||savedMe.name){
   return;
 }
 const box=el('div');box.id='auth';
-box.innerHTML=`<div class="logo2"><img src="assets/logo.jpg" alt="Ham Tum Live" style="width:58px;height:58px;border-radius:16px;object-fit:cover;box-shadow:0 6px 18px rgba(155,77,255,.35)"><div class="eq">${[0,.3,.6,.15,.45,.75].map(d=>`<i style="animation-delay:-${d}s"></i>`).join('')}</div></div><h1>Ham Tum Live</h1><div>Live Voice Chat, Meet New Friends</div>
+box.innerHTML=`<div class="logo2"><img src="assets/logo.png" alt="Ham Tum Live" style="width:58px;height:58px;border-radius:16px;object-fit:cover;box-shadow:0 6px 18px rgba(155,77,255,.35)"><div class="eq">${[0,.3,.6,.15,.45,.75].map(d=>`<i style="animation-delay:-${d}s"></i>`).join('')}</div></div><h1>Ham Tum Live</h1><div>Live Voice Chat, Meet New Friends</div>
 <div class="card2"><div class="tabs2"><button id="tl" class="sel">Log In</button><button id="ts">Sign Up</button></div><h2 id="ah">Sign In with Email</h2>
 <label for="ae">EMAIL ADDRESS</label><div class="field"><input id="ae" type="email" placeholder="you@example.com" autocomplete="email"></div>
 <label for="ap">PASSWORD</label><div class="field"><input id="ap" type="password" placeholder="••••••••"><button id="eye" aria-label="Password dekhein">👁</button></div>

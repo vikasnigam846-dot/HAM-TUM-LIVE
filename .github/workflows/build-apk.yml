@@ -44,7 +44,7 @@ jobs:
           import os
           from PIL import Image, ImageDraw
 
-          src = Image.open("dist/assets/logo.jpg").convert("RGBA")
+          src = Image.open("dist/assets/logo.png").convert("RGBA")
           w, h = src.size
           s = min(w, h)
           src = src.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))

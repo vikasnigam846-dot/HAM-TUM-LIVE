@@ -56,7 +56,7 @@ window.HT_ICONS=(()=>{
   const html=(k,txt,sz=16,cls='')=>svg(k,sz,cls)+(txt!=null?' '+txt:'');
   return{P,svg,html};
 })();
-const logo='assets/logo.jpg';document.querySelectorAll('.logo').forEach(i=>i.src=logo);
+const logo='assets/logo.png';document.querySelectorAll('.logo').forEach(i=>i.src=logo);
 let me='Aap',tab='Live',land='Trend',cur;
 const rooms=[['Priya','India','Live',17],['Sham ki chai','India','Voice',14],['Dosti adda','Egypt','Live',12],['Gaane sunao','India','PK',8],['Night talks','Russia','Call',8],['Antakshari','India','Voice',5]].map(([n,l,t,v])=>({n,l,t,v,pin:'',seats:[n,'Ravi',null,null,null,null,null,null],chat:[['Ravi','Namaste sabko 👋']]}));
 rooms[4].pin='1234';rooms[4].n='Night talks (PIN 1234)';
