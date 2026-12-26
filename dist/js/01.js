@@ -107,10 +107,62 @@ const dms={'Ham Tum Team':['Ham Tum Live mein aapka swagat hai 🎉'],'Priya':['
 let onlyOn=false;const online=['Ham Tum Team','Priya','Neha','Simran'];
 $('mq').placeholder='User search karein';$('on').innerHTML='<span class="ht-dot on"></span> Online';$('mback').innerHTML=HT_ICONS.svg('back',18);
 $('mq').oninput=()=>inbox();for(const id of ['all','on'])$(id).onclick=()=>{onlyOn=id=='on';$('all').className=onlyOn?'':'sel';$('on').className=onlyOn?'sel':'';inbox()};
-function inbox(){$('dm').hidden=!open;$('find').hidden=!!open;$('mh').textContent=open||'Messages';
-if(open)$('mbody').replaceChildren(...dms[open].map(t=>el('div','box',t)));else{const g=el('div','users');g.append(...Object.keys(dms).filter(n=>n.toLowerCase().includes($('mq').value.toLowerCase())&&(!onlyOn||online.includes(n))).map(n=>{const i=Object.keys(dms).indexOf(n),up=online.includes(n);const b=el('button'),a=el('i','',n[0]),st=el('small');a.style.background=`hsl(${i*61+260} 60% 48%)`;st.innerHTML=`<span class="ht-dot ${up?'on':'off'}"></span> `+(up?'Online':'Offline');b.append(a,el('b','',n),st,el('div','',dms[n].at(-1).slice(0,28)));b.onclick=()=>{open=n;inbox()};return b}));if(!g.children.length)g.append(el('p','','Koi user nahi mila'));$('mbody').replaceChildren(g)}}
-$('mback').onclick=()=>{open=null;inbox()};
-$('dm').onsubmit=e=>{e.preventDefault();const t=$('dmt').value.trim();if(t){dms[open].push(me+': '+t);$('dmt').value='';inbox()}};
+const dmSendBtn=$('dm')?.querySelector('.go');
+if(dmSendBtn)dmSendBtn.innerHTML=HT_ICONS.svg('send',18);
+function inbox(){
+  const hd=$('msgs')?.querySelector('header');
+  $('dm').hidden=!open;$('find').hidden=!!open;
+  if(open){
+    const list=dms[open]||[];
+    const idx=Math.max(0,Object.keys(dms).indexOf(open));
+    const up=online.includes(open);
+    if(hd){
+      const bk=el('button','ps-back msg-hd-back');bk.type='button';bk.innerHTML=HT_ICONS.svg('back',18);bk.setAttribute('aria-label','Wapas');
+      bk.onclick=()=>{if(window.HT_NAV&&window.HT_NAV._state?.().stack.includes('msgs-dm'))window.HT_NAV.back();else{open=null;inbox()}};
+      const av=el('span','msg-hd-av',open[0]);av.style.background=`hsl(${idx*61+260} 65% 52%)`;
+      const info=el('span','msg-hd-info');
+      info.append(el('b','',open),(() => {const s=el('small');s.innerHTML=`<span class="ht-dot ${up?'on':'off'}"></span> `+(up?'Online':'Offline');return s})());
+      hd.replaceChildren(bk,av,info);
+      hd.classList.add('in-dm');
+    }
+    const thread=el('div','msg-thread');
+    list.forEach(raw=>{
+      const isMe=raw.startsWith(me+': ');
+      const txt=isMe?raw.slice(me.length+2):raw;
+      const row=el('div','msg-row '+(isMe?'me':'them'));
+      if(!isMe){const a=el('i','msg-av-sm',open[0]);a.style.background=`hsl(${idx*61+260} 65% 52%)`;row.append(a)}
+      row.append(el('div','msg-bbl '+(isMe?'me':'them'),txt));
+      thread.append(row);
+    });
+    $('mbody').replaceChildren(thread);
+    $('mbody').scrollTop=$('mbody').scrollHeight;
+  }else{
+    if(hd){
+      const hTitle=el('b');hTitle.id='mh';hTitle.textContent='Messages';
+      const sub=el('span','msg-hd-sub',Object.keys(dms).length+' chats');
+      hd.replaceChildren(hTitle,sub);
+      hd.classList.remove('in-dm');
+    }
+    const g=el('div','users');
+    g.append(...Object.keys(dms).filter(n=>n.toLowerCase().includes($('mq').value.toLowerCase())&&(!onlyOn||online.includes(n))).map(n=>{
+      const i=Object.keys(dms).indexOf(n),up=online.includes(n),last=(dms[n]?.at(-1)||'');
+      const prevTxt=last.startsWith(me+': ')?'You: '+last.slice(me.length+2):last;
+      const b=el('button','msg-user-card'),a=el('i','',n[0]),st=el('small'),meta=el('span','msg-u-meta'),top=el('span','msg-u-top');
+      a.style.background=`hsl(${i*61+260} 65% 52%)`;
+      st.innerHTML=`<span class="ht-dot ${up?'on':'off'}"></span> `+(up?'Online':'Offline');
+      top.append(el('b','',n),st);
+      meta.append(top,el('div','msg-u-prev',prevTxt.slice(0,42)));
+      const arr=el('span','msg-u-arr');arr.innerHTML=HT_ICONS.svg('chevron',16);
+      b.append(a,meta,arr);
+      b.onclick=()=>{open=n;inbox();window.HT_NAV?.push?.('msgs-dm',{user:n})};
+      return b;
+    }));
+    if(!g.children.length)g.append(el('p','msg-empty','Koi user nahi mila'));
+    $('mbody').replaceChildren(g);
+  }
+}
+$('mback').onclick=()=>{if(window.HT_NAV&&window.HT_NAV._state?.().stack.includes('msgs-dm'))window.HT_NAV.back();else{open=null;inbox()}};
+$('dm').onsubmit=e=>{e.preventDefault();const t=$('dmt').value.trim();if(t&&open){dms[open].push(me+': '+t);$('dmt').value='';inbox()}};
 const posts=[{n:'Priya',t:'Aaj raat 9 baje gaane ki mehfil 🎵',l:5}];
 function feed(){$('feed').replaceChildren(...posts.map(p=>{const d=el('div','box'),b=el('button','pill',(p.mine?'❤️ ':'🤍 ')+p.l);b.onclick=()=>{p.mine=!p.mine;p.l+=p.mine?1:-1;feed()};d.append(el('b','',p.n),el('p','',p.t),b);return d}))}
 $('post').onsubmit=e=>{e.preventDefault();const t=$('pt').value.trim();if(t){posts.unshift({n:me,t,l:0});$('pt').value='';feed()}};
@@ -201,7 +253,7 @@ const depth=[8,7,6,5,4,3,2,1].map(d=>`<path transform="translate(0 ${d})" d="M60
 const logo3d=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ccb"/><stop offset=".5" stop-color="#f0267f"/><stop offset="1" stop-color="#8b2be2"/></linearGradient></defs>${depth}<path d="M60 100C25 78 8 62 8 40 8 24 20 12 35 12c11 0 20 6 25 15 5-9 14-15 25-15 15 0 27 12 27 28 0 22-17 38-52 60z" fill="url(#a)"/><ellipse cx="32" cy="27" rx="16" ry="8" fill="#fff" opacity=".45" transform="rotate(-25 32 27)"/><g font-family="Brush Script MT,Segoe Script,cursive" font-style="italic" font-weight="900" text-anchor="middle"><g fill="#6b0a3d"><text x="60" y="58" font-size="28">Ham Tum</text><text x="60" y="79" font-size="19">Live</text></g><g fill="#fff"><text x="60" y="55" font-size="28">Ham Tum</text><text x="60" y="76" font-size="19" fill="#ffe27a">Live</text></g></g></svg>`;
 document.querySelectorAll('.logo').forEach(i=>i.src='data:image/svg+xml,'+encodeURIComponent(logo3d));
 const mh=document.querySelector('#moment header'),st=el('div'),discRooms=el('div');st.id='story';discRooms.id='discRooms';mh.after(discRooms,st);
-let mtab='All',att=null,storyMedia=null;
+let mtab='Moments',att=null,storyMedia=null;
 let logoUrl='url("data:image/svg+xml,'+encodeURIComponent(logo3d)+'")';
 Object.assign(posts[0],{views:165,tag:''});
 posts.push({n:'Ham Tum Live',t:'Ham Tum Live mein aapka swagat hai! Apna pehla moment dalein.',l:1,views:169,tag:'',official:true});
@@ -209,49 +261,17 @@ function media(m,cls){const e=el(m.video?'video':'img',cls);e.src=m.src;if(m.vid
 function readFile(f,done){if(!f)return;if(f.size>25e6)return sheet('File badi hai',[el('p','','25 MB se chhoti photo ya video chunein.')]);const r=new FileReader();r.onload=()=>done({src:r.result,video:f.type.startsWith('video')});r.readAsDataURL(f)}
 function picker(label,done){const l=el('label','att'),s=el('span'),i=el('input');if(label)s.innerHTML=label;i.type='file';i.accept='image/*,video/*';i.hidden=true;i.onchange=()=>{readFile(i.files[0],done);i.value=''};l.append(s,i);return l}
 const clip=picker(HT_ICONS.svg('camera',19),m=>{att=m;clip.firstChild.innerHTML=HT_ICONS.svg('check',19);$('pt').placeholder=m.video?'Video jud gaya':'Photo jud gayi'});$('post').prepend(clip);
-$('post').onsubmit=e=>{e.preventDefault();const t=$('pt').value.trim();if(!t&&!att)return;posts.unshift({n:me,t,l:0,views:0,tag:'',m:att,own:true});att=null;clip.firstChild.innerHTML=HT_ICONS.svg('camera',19);$('pt').value='';$('pt').placeholder='Aaj kya chal raha hai?';mtab='All';feed()};
-const enterDiscRoom=r=>{r.pin&&!r.mine?ask('Room locked hai. PIN daalein',p=>p==r.pin?enter(r):ask('Galat PIN. Dobara daalein',p=>p==r.pin&&enter(r))):enter(r)};
-function renderDiscRooms(){
-  const showRooms=(mtab=='All'||mtab=='Rooms');
-  discRooms.hidden=!showRooms;
-  if(!showRooms){discRooms.replaceChildren();return}
-  discRooms.className=mtab=='Rooms'?'disc-grid':'disc-strip';
-  const head=el('div','disc-hd');
-  const ttl=el('b');ttl.innerHTML=HT_ICONS.svg('compass',16)+' Discover Rooms';
-  const more=el('button','',mtab=='Rooms'?'Moments dekhein ›':'Sabhi rooms ›');more.type='button';
-  more.onclick=()=>{mtab=mtab=='Rooms'?'All':'Rooms';feed()};
-  head.append(ttl,more);
-  const wrap=el('div','disc-cards');
-  const list=[...rooms].sort((a,b)=>b.seats.filter(Boolean).length-a.seats.filter(Boolean).length);
-  list.forEach((r,idx)=>{
-    const cnt=r.seats.filter(Boolean).length,pic=typeof covers!=='undefined'&&covers[r.n];
-    const c=el('button','disc-rc');c.type='button';
-    const cv=el('div','disc-cv');
-    cv.style.background=pic?`url(${pic}) center/cover`:`linear-gradient(135deg,hsl(${((r.id||idx)*67)%360} 65% 48%),#e8336d)`;
-    const lv=el('span','disc-live');lv.innerHTML=`<span class="ht-dot ${cnt?'on':'off'}"></span> `+(cnt?'LIVE':'OPEN');
-    const cn=el('span','disc-cnt');cn.innerHTML=HT_ICONS.svg('headphones',12)+' '+cnt;
-    cv.append(lv,cn);
-    if(!pic){const nt=el('span','disc-note');nt.innerHTML=HT_ICONS.svg('music',22);cv.append(nt)}
-    const meta=el('div','disc-meta');
-    const nm=el('b');if(r.pin)nm.innerHTML=HT_ICONS.svg('lock',12)+' ';nm.append(r.n);
-    meta.append(nm,el('small','',r.host||(r.mine?me:'Ham Tum')));
-    c.append(cv,meta);
-    c.onclick=()=>enterDiscRoom(r);
-    wrap.append(c);
-  });
-  discRooms.replaceChildren(head,wrap);
-}
+$('post').onsubmit=e=>{e.preventDefault();const t=$('pt').value.trim();if(!t&&!att)return;posts.unshift({n:me,t,l:0,views:0,tag:'',m:att,own:true});att=null;clip.firstChild.innerHTML=HT_ICONS.svg('camera',19);$('pt').value='';$('pt').placeholder='Aaj kya chal raha hai?';mtab='Moments';feed()};
 feed=function(){
   const bellBtn=el('button','bell');bellBtn.type='button';bellBtn.innerHTML=HT_ICONS.svg('bell',20);bellBtn.setAttribute('aria-label','Notifications');
   bellBtn.onclick=()=>sheet('Notifications',[el('p','','Abhi koi nayi notification nahi.')]);
-  mh.replaceChildren(...['All','Moments','Rooms','Video','Follow'].map(t=>btn(t,()=>{mtab=t;feed()},t==mtab?'sel':'')),bellBtn);
-  renderDiscRooms();
-  const showMoments=mtab!='Rooms';
-  st.hidden=!showMoments;$('post').hidden=!showMoments;$('feed').hidden=!showMoments;
-  if(!showMoments)return;
+  const titlePill=btn('Moment',()=>{mtab='Moments';feed()},'sel');
+  mh.replaceChildren(titlePill,bellBtn);
+  discRooms.hidden=true;discRooms.replaceChildren();
+  st.hidden=false;$('post').hidden=false;$('feed').hidden=false;
   const add=picker('',m=>{storyMedia=m;feed()});add.className='story-add';const plus=el('i');plus.innerHTML=HT_ICONS.svg('plus',20);add.prepend(plus,el('span','','Aapki story'));st.replaceChildren(add);
   if(storyMedia){const b=btn('Dekhein',()=>sheet(me+' ki story',[media(storyMedia,'media')]));const i=el('i');if(!storyMedia.video)i.style.backgroundImage=`url(${storyMedia.src})`;else i.innerHTML=HT_ICONS.svg('play',18);b.prepend(i);st.append(b)}
-  let list=posts.filter(p=>mtab=='All'||mtab=='Moments'||(mtab=='Video'?p.m?.video:mtab=='Follow'?p.follow:true));if(mtab=='Trend')list=[...list].sort((a,b)=>b.l-a.l);
+  const list=posts;
   $('feed').replaceChildren(...list.map(p=>{
     const d=el('div','mc'),top=el('div','top'),pf=el('div','pf'),who=el('div'),nm=el('b','',p.n);
     pf.style.backgroundImage=p.official?logoUrl:p.own&&photo?`url(${photo})`:toon(p.n);
