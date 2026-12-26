@@ -284,7 +284,7 @@ function openFollowedRooms(){
 
 /* Profile Sub-Pages (#profSubPage) for Relationship, Guardian, Settings, Feedback, VIP */
 const subPage=el('div');subPage.id='profSubPage';subPage.hidden=true;$('app').append(subPage);
-const closeSub=()=>{subPage.hidden=true;subPage.replaceChildren();render()};
+const closeSub=()=>{if(window.HT_NAV)window.HT_NAV.back();else{subPage.hidden=true;subPage.replaceChildren();render()}};
 const openSub=(title,buildBody)=>{
   const isDark=localStorage.getItem('htProfMode')=='dark';
   subPage.classList.toggle('ps-dark',isDark);
@@ -297,6 +297,7 @@ const openSub=(title,buildBody)=>{
   wrap.append(hd,bd);
   subPage.replaceChildren(wrap);
   subPage.hidden=false;
+  window.HT_NAV?.push('subpage',{title});
 };
 
 function openRelPage(focusSlot){
@@ -426,7 +427,10 @@ function openSettingsPage(){
       if(typeof window.htLogout=='function')window.htLogout();
       else{try{localStorage.removeItem('htAuth')}catch(e){}location.reload()}
     };
-    aboutBox.append(outBtn);
+    const exitAppBtn=el('button','ps-row-btn danger');exitAppBtn.type='button';
+    exitAppBtn.innerHTML=`<span class="ps-set-ic" style="background:transparent;color:inherit">${HT_ICONS.svg('exit',18)}</span><span class="ps-row-tx"><b>Exit App</b><small>App band karein</small></span>`;
+    exitAppBtn.onclick=()=>window.HT_NAV?.requestExit();
+    aboutBox.append(outBtn,exitAppBtn);
     bd.append(appBox,cntBox,aboutBox);
   });
 }
@@ -644,7 +648,7 @@ function render(){
   if(info.cover)coverHero.style.backgroundImage=`linear-gradient(180deg,#0002,#0004),url("${info.cover}")`;
   else coverHero.style.backgroundImage='linear-gradient(135deg,#351547,#e85b9d 52%,#ffb978)';
   const coverTools=el('div','vp-cover-tools');
-  const backBtn=el('button','vp-cover-btn');backBtn.type='button';backBtn.innerHTML=BACK_SVG;backBtn.setAttribute('aria-label','Home par wapas jaayein');backBtn.onclick=()=>{show('home');home()};
+  const backBtn=el('button','vp-cover-btn');backBtn.type='button';backBtn.innerHTML=BACK_SVG;backBtn.setAttribute('aria-label','Home par wapas jaayein');backBtn.onclick=()=>{if(window.HT_NAV)window.HT_NAV.goHome();else{show('home');home()}};
   const coverRight=el('div','vp-cover-right');
   modeBtn.className='vp-cover-btn vp-mode-btn';
   pencil.className='vp-cover-btn vp-edit';

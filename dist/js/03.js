@@ -43,13 +43,14 @@ window.shopPick=function(opts){
   const meta=el('div','dm-meta');
   meta.append(el('b','',opts.name),el('span','','Balance: 🪙 '+coins));
   const close=()=>{durModal.hidden=true;durModal.replaceChildren()};
-  const x=el('button','dm-x','×');x.type='button';x.onclick=close;
+  const closeNav=()=>{if(window.HT_NAV&&!durModal.hidden)window.HT_NAV.back();else close()};
+  const x=el('button','dm-x','×');x.type='button';x.onclick=closeNav;
   head.append(pv,meta,x);
   const lbl=el('div','dm-lbl',opts.extend?'Extend Duration':'Select Duration');
   const grid=el('div','dm-grid');
   const warn=el('div','dm-warn');warn.hidden=true;
   const actions=el('div','dm-actions');
-  const cancel=el('button','dm-cancel','Cancel');cancel.type='button';cancel.onclick=close;
+  const cancel=el('button','dm-cancel','Cancel');cancel.type='button';cancel.onclick=closeNav;
   const go=el('button','dm-go');go.type='button';
   const optEls=plans.map((p,idx)=>{
     const o=el('button','dm-opt'+(idx==sel?' sel':''));o.type='button';
@@ -79,7 +80,7 @@ window.shopPick=function(opts){
       /* Fresh Store render after purchase so every card shows its new state (keeps notice pill) */
       if(!shop.hidden){
         const noteEl=shop.querySelector('.note-pill');
-        open_(curView,noteEl?noteEl.textContent:undefined);
+        open_(curView,noteEl?noteEl.textContent:undefined,true);
       }
     }catch(err){
       console.error('shop buy',err);
@@ -91,8 +92,9 @@ window.shopPick=function(opts){
   actions.append(cancel,go);
   card.append(head,lbl,grid,warn,actions);
   durModal.replaceChildren(card);
-  durModal.onclick=e=>{if(e.target==durModal)close()};
+  durModal.onclick=e=>{if(e.target==durModal)closeNav()};
   durModal.hidden=false;
+  window.HT_NAV?.push('durModal');
 };
 
 const emptyCard=(ic,title,desc,cls)=>{
@@ -104,13 +106,14 @@ const emptyCard=(ic,title,desc,cls)=>{
 const syncBal=()=>shop.querySelectorAll('.shead button.sbal').forEach(b=>{b.textContent='🪙 '+coins});
 window.shopSyncBal=syncBal;
 
-function open_(view,note){
+function open_(view,note,fromNav,nextTab){
   cleanExp();
+  if(nextTab)activeTab=nextTab;
   curView=view;
   shop.dataset.view=view;
   shop.dataset.tab=activeTab;
   const head=el('div','shead');
-  const bk=btn('',()=>{shop.hidden=true;profile()},'sicon');bk.innerHTML=BACK_SVG;bk.setAttribute('aria-label','Back');
+  const bk=btn('',()=>{if(window.HT_NAV)window.HT_NAV.back();else{shop.hidden=true;profile()}},'sicon');bk.innerHTML=BACK_SVG;bk.setAttribute('aria-label','Back');
   head.append(bk,el('b','',{shop:'Shop',bag:'My Bag',wallet:'Wallet'}[view]));
   if(view!='bag'){const bg=btn('',()=>open_('bag'),'sicon sbag');bg.innerHTML=BAG_SVG;bg.setAttribute('aria-label','My Bag');head.append(bg)}
   head.append(btn('🪙 '+coins,()=>open_('wallet'),'sbal'));
@@ -120,7 +123,7 @@ function open_(view,note){
   if(view=='shop'){
     const tabs=el('div','stabs');
     TABS.forEach(([id,label])=>{
-      const b=btn(label,()=>{activeTab=id;open_('shop')},activeTab==id?'on':'');
+      const b=btn(label,()=>{activeTab=id;open_('shop',undefined,true,id)},activeTab==id?'on':'');
       tabs.append(b);
     });
     nodes.push(tabs);
@@ -165,6 +168,11 @@ function open_(view,note){
   nodes.push(body);
   shop.replaceChildren(...nodes);
   shop.hidden=false;
+  if(!fromNav)window.HT_NAV?.onShopOpen(view,activeTab);
 }
+window.htShopNav={
+  show:(view,tab)=>open_(view,undefined,true,tab),
+  hide:()=>{shop.hidden=true;if(typeof profile=='function')profile()}
+};
 const f0=feature;feature=function(t){if(t=='Store'||t=='Mall')return open_('shop');if(t=='Wallet')return open_('wallet');if(t=='My Bag'||t=='My Items')return open_('bag');return f0(t)};
 addEventListener('pagehide',save);profile()})();

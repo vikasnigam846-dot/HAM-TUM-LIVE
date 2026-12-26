@@ -581,93 +581,358 @@ mpUpdate();
 }
 
 
-/* Unified Navigation System: Android/WebView Back, popstate, Escape, and UI back */
+/* Unified Stack Navigation System: Shop/Wallet -> Profile -> Home + Double-Back Exit (2000ms) + Explicit Exit */
 (()=>{
   const q=id=>document.getElementById(id);
-  const vis=el=>!!(el&&!el.hidden);
-  const needsGuard=()=>{
-    if(q('auth'))return false;
-    if(q('modal')?.style.display==='grid')return true;
-    if(vis(q('durModal'))||vis(q('pbgPrev'))||vis(q('profEditModal'))||vis(q('profSubPage'))||vis(q('cr'))||vis(q('sheet'))||vis(q('shop')))return true;
-    const on=document.querySelector('.s.on')?.id;
-    if(!on||on==='home'||on==='splash')return false;
-    return true;
-  };
-  let ignoringPop=false,suppressObs=false;
-  const ensureGuard=()=>{
-    ignoringPop=false;
-    try{
-      if(!history.state||!history.state.htGuard)history.pushState({htGuard:1},'');
-    }catch(e){}
-  };
-  const syncHistory=fromPop=>{
-    suppressObs=true;
-    Promise.resolve().then(()=>{suppressObs=false});
-    if(needsGuard()){
-      ensureGuard();
-    }else if(!fromPop&&history.state&&history.state.htGuard){
-      ignoringPop=true;
-      try{history.back()}catch(e){ignoringPop=false}
+  const vis=node=>!!(node&&!node.hidden);
+  const appEl=q('app');
+
+  /* Exit prompt toast/snackbar on Home */
+  const toast=el('div');toast.id='htExitToast';toast.hidden=true;
+  toast.setAttribute('role','status');
+  toast.textContent='Are you sure you want to exit? Press back again to exit';
+  if(appEl)appEl.append(toast);
+
+  const EXIT_MS=2000;
+  let lastHomeBackAt=0,exitTimer=null;
+  let stack=[{key:'home'}];
+  let ignoringPop=0,suppressSync=false,allowNativeExit=false;
+
+  const clearExitPrompt=()=>{
+    if(exitTimer){clearTimeout(exitTimer);exitTimer=null}
+    toast.hidden=true;
+    if(lastHomeBackAt){
+      lastHomeBackAt=0;
+      try{if(history.state&&history.state.htExitRoot)history.pushState({htIdx:0,key:'home'},'')}catch(e){}
     }
   };
-  const back=()=>{
+  const showExitPrompt=()=>{
+    lastHomeBackAt=Date.now();
+    toast.hidden=false;
+    if(exitTimer)clearTimeout(exitTimer);
+    exitTimer=setTimeout(clearExitPrompt,EXIT_MS);
+  };
+  const isCapNativeNoApp=()=>!!(window.Capacitor?.isNativePlatform?.()&&!window.Capacitor?.Plugins?.App?.exitApp);
+  const performExit=()=>{
+    clearExitPrompt();
+    if(window.Capacitor?.Plugins?.App?.exitApp){
+      try{window.Capacitor.Plugins.App.exitApp();return}catch(e){}
+    }
+    allowNativeExit=true;
+    try{history.go(-(history.length||1))}catch(e){
+      try{window.close()}catch(er){}
+    }
+  };
+
+  /* Explicit UI Exit confirmation flow (completely separate from system Back handler) */
+  const requestExit=()=>{
+    clearExitPrompt();
+    const askEl=q('modal'),qText=q('qtext'),ansEl=q('ans'),form=q('ask'),noBtn=q('no');
+    if(!askEl||!form){performExit();return}
+    const prevType=ansEl.style.display;
+    const prevSubmit=form.onsubmit;
+    const prevNo=noBtn.onclick;
+    const okBtn=form.querySelector('.go');
+    const prevOkTxt=okBtn?okBtn.textContent:'';
+    const restore=()=>{
+      ansEl.style.display=prevType;
+      if(okBtn)okBtn.textContent=prevOkTxt;
+      form.onsubmit=prevSubmit;
+      noBtn.onclick=prevNo;
+      askEl._htRestore=null;
+    };
+    askEl._htRestore=()=>{askEl.style.display='none';restore()};
+    qText.textContent='Are you sure you want to exit Ham Tum Live?';
+    ansEl.style.display='none';
+    if(okBtn)okBtn.textContent='Exit';
+    askEl.style.display='grid';
+    form.onsubmit=e=>{e.preventDefault();askEl.style.display='none';restore();performExit()};
+    noBtn.onclick=()=>{if(askEl._htRestore)askEl._htRestore()};
+  };
+
+  const replaceHist=()=>{
+    const top=stack.length-1;
+    try{history.replaceState({htIdx:top,key:stack[top].key},'')}catch(e){}
+  };
+  const pushHist=()=>{
+    const top=stack.length-1;
+    try{history.pushState({htIdx:top,key:stack[top].key},'')}catch(e){}
+  };
+
+  const activeScreen=()=>{
+    const on=document.querySelector('.s.on')?.id;
+    return on||'home';
+  };
+  const hideOverlaysBelow=(keepKeys)=>{
+    const keep=new Set(keepKeys||[]);
+    if(!keep.has('modal')){const m=q('modal');if(m&&m.style.display==='grid')m.style.display='none'}
+    if(!keep.has('durModal')){const dm=q('durModal');if(vis(dm)){dm.hidden=true;try{dm.replaceChildren()}catch(e){}}}
+    if(!keep.has('pbgPrev')){const p=q('pbgPrev');if(vis(p)){p.hidden=true;try{p.replaceChildren()}catch(e){}}}
+    if(!keep.has('profEdit')){const pe=q('profEditModal');if(vis(pe)){pe.hidden=true;try{pe.replaceChildren()}catch(e){}}}
+    if(!keep.has('subpage')){const ps=q('profSubPage');if(vis(ps)){ps.hidden=true;try{ps.replaceChildren()}catch(e){}}}
+    if(!keep.has('cr')){const cr=q('cr');if(vis(cr))cr.hidden=true}
+    if(!keep.has('sheet')){const sh=q('sheet');if(vis(sh))sh.hidden=true}
+    if(!keep.has('shop')){const sp=q('shop');if(vis(sp)){if(window.htShopNav)window.htShopNav.hide();else sp.hidden=true}}
+  };
+
+  const applyItem=(item)=>{
+    suppressSync=true;
+    Promise.resolve().then(()=>{suppressSync=false});
+    const k=item.key;
+    if(k==='home'){
+      hideOverlaysBelow();
+      if(activeScreen()==='room'){try{q('back')?.click()}catch(e){show('home');home()}}
+      else if(activeScreen()!=='home'&&activeScreen()!=='splash'){show('home');home()}
+      return;
+    }
+    if(k.startsWith('screen:')){
+      const id=k.slice(7);
+      hideOverlaysBelow();
+      if(id==='msgs'){open=null;show('msgs');inbox()}
+      else if(id==='moment'){show('moment')}
+      else if(id==='profile'){show('profile');profile()}
+      else if(id==='room'){show('room');draw()}
+      else{show(id)}
+      return;
+    }
+    if(k==='msgs-dm'){
+      hideOverlaysBelow();
+      show('msgs');inbox();
+      return;
+    }
+    if(k.startsWith('shop:')){
+      const view=k.slice(5);
+      hideOverlaysBelow(['shop']);
+      if(window.htShopNav)window.htShopNav.show(view,item.meta?.tab);
+      return;
+    }
+  };
+
+  const popTopUI=(popped)=>{
+    suppressSync=true;
+    Promise.resolve().then(()=>{suppressSync=false});
+    const k=popped.key;
+    const target=stack[stack.length-1];
+    if(k==='modal'){const m=q('modal');if(m){if(m._htRestore)m._htRestore();else m.style.display='none'}return true}
+    if(k==='durModal'){const dm=q('durModal');if(vis(dm)){dm.hidden=true;try{dm.replaceChildren()}catch(e){}}return true}
+    if(k==='pbgPrev'){const p=q('pbgPrev');if(vis(p)){p.hidden=true;try{p.replaceChildren()}catch(e){}}return true}
+    if(k==='profEdit'){const pe=q('profEditModal');if(vis(pe)){pe.hidden=true;try{pe.replaceChildren()}catch(e){}}return true}
+    if(k==='subpage'){const ps=q('profSubPage');if(vis(ps)){ps.hidden=true;try{ps.replaceChildren()}catch(e){}if(typeof profile==='function')profile()}return true}
+    if(k==='cr'){const cr=q('cr');if(vis(cr))cr.hidden=true;return true}
+    if(k==='sheet'){const sh=q('sheet');if(vis(sh))sh.hidden=true;return true}
+    if(k.startsWith('shop:')){
+      if(target&&target.key.startsWith('shop:')){
+        if(window.htShopNav)window.htShopNav.show(target.key.slice(5),target.meta?.tab);
+        return true;
+      }
+      if(window.htShopNav)window.htShopNav.hide();
+      else{const sp=q('shop');if(sp)sp.hidden=true;try{typeof profile==='function'&&profile()}catch(e){}}
+      return true;
+    }
+    if(k==='msgs-dm'){
+      open=null;try{typeof inbox==='function'&&inbox()}catch(e){}
+      return true;
+    }
+    if(k==='screen:room'){
+      try{q('back')?.click()}catch(e){if(typeof show==='function')show('home');if(typeof home==='function')home()}
+      if(target&&target.key.startsWith('screen:')&&target.key!=='screen:room')applyItem(target);
+      return true;
+    }
+    if(k.startsWith('screen:')){
+      applyItem(target||{key:'home'});
+      return true;
+    }
+    return false;
+  };
+
+  /* Fallback close if stack was out of sync with an unmanaged DOM modal */
+  const closeVisibleFallback=()=>{
     if(q('auth'))return false;
-    const modal=q('modal');if(modal&&modal.style.display==='grid'){modal.style.display='none';return true}
+    const modal=q('modal');if(modal&&modal.style.display==='grid'){if(modal._htRestore)modal._htRestore();else modal.style.display='none';return true}
     const dm=q('durModal');if(vis(dm)){dm.hidden=true;try{dm.replaceChildren()}catch(e){}return true}
     const pbg=q('pbgPrev');if(vis(pbg)){pbg.hidden=true;try{pbg.replaceChildren()}catch(e){}return true}
     const pe=q('profEditModal');if(vis(pe)){pe.hidden=true;try{pe.replaceChildren()}catch(e){}return true}
     const ps=q('profSubPage');if(vis(ps)){ps.hidden=true;try{ps.replaceChildren()}catch(e){}return true}
     const cr=q('cr');if(vis(cr)){cr.hidden=true;return true}
     const sh=q('sheet');if(vis(sh)){sh.hidden=true;return true}
-    const sp=q('shop');if(vis(sp)){sp.hidden=true;try{typeof profile==='function'&&profile()}catch(e){}return true}
-    const on=document.querySelector('.s.on')?.id;
-    if(on==='room'){
-      try{q('back')?.click()}catch(e){if(typeof show==='function')show('home');if(typeof home==='function')home()}
-      return true;
-    }
-    if(on==='msgs'&&typeof open!=='undefined'&&open){
-      open=null;try{typeof inbox==='function'&&inbox()}catch(e){}
-      return true;
-    }
-    if(on&&on!=='home'&&on!=='splash'){
-      try{typeof show==='function'&&show('home');typeof home==='function'&&home()}catch(e){}
-      return true;
-    }
+    const sp=q('shop');if(vis(sp)){if(window.htShopNav)window.htShopNav.hide();else sp.hidden=true;return true}
+    const on=activeScreen();
+    if(on==='room'){try{q('back')?.click()}catch(e){show('home');home()}return true}
+    if(on==='msgs'&&typeof open!=='undefined'&&open){open=null;try{inbox()}catch(e){}return true}
+    if(on&&on!=='home'&&on!=='splash'){show('home');home();return true}
     return false;
   };
-  window.htBack=()=>{
-    const handled=back();
-    syncHistory(false);
-    return handled;
-  };
-  try{
-    history.replaceState({htRoot:1},'');
-    if(needsGuard())ensureGuard();
-  }catch(e){}
-  addEventListener('popstate',()=>{
-    if(ignoringPop){ignoringPop=false;return}
-    const handled=back();
-    if(handled){
-      syncHistory(true);
-    }else if(needsGuard()){
-      ensureGuard();
-    }else if(window.Capacitor?.Plugins?.App?.exitApp){
-      try{window.Capacitor.Plugins.App.exitApp()}catch(e){}
+
+  const push=(key,meta)=>{
+    if(suppressSync||q('auth'))return;
+    clearExitPrompt();
+    try{if(history.state&&history.state.htExitRoot)history.pushState({htIdx:0,key:'home'},'')}catch(e){}
+    const top=stack[stack.length-1];
+    if(top&&top.key===key){top.meta=meta;replaceHist();return}
+    /* If opening a new shop view directly from durModal (insufficient coins -> wallet), replace durModal */
+    if(key.startsWith('shop:')&&top&&top.key==='durModal'){
+      stack[stack.length-1]={key,meta};
+      replaceHist();
+      return;
     }
+    stack.push({key,meta});
+    pushHist();
+  };
+
+  const currentTopKey=()=>{
+    if(q('modal')?.style.display==='grid')return'modal';
+    if(vis(q('durModal')))return'durModal';
+    if(vis(q('pbgPrev')))return'pbgPrev';
+    if(vis(q('profEditModal')))return'profEdit';
+    if(vis(q('profSubPage')))return'subpage';
+    if(vis(q('cr')))return'cr';
+    if(vis(q('sheet')))return'sheet';
+    if(vis(q('shop')))return'shop:'+(q('shop').dataset.view||'shop');
+    const on=activeScreen();
+    if(on==='msgs'&&typeof open!=='undefined'&&open)return'msgs-dm';
+    if(on==='home'||on==='splash')return'home';
+    return'screen:'+on;
+  };
+
+  const syncFromUI=()=>{
+    if(suppressSync||q('auth'))return;
+    const key=currentTopKey();
+    const top=stack[stack.length-1];
+    if(top&&top.key===key)return;
+    if(key==='home'&&stack.length>1){
+      /* UI navigated directly back to Home (e.g. Room back/exit or Home tab) */
+      const delta=stack.length-1;
+      stack=[{key:'home'}];
+      ignoringPop++;
+      try{history.go(-delta)}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
+      return;
+    }
+    /* An overlay was closed directly via UI while underlying view stayed active */
+    const idx=stack.findLastIndex?stack.findLastIndex(x=>x.key===key):-1;
+    if(idx>-1&&idx<stack.length-1){
+      const delta=stack.length-1-idx;
+      stack.length=idx+1;
+      ignoringPop++;
+      try{history.go(-delta)}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
+      return;
+    }
+    if(key!=='home')push(key);
+  };
+
+  const goHome=()=>{
+    clearExitPrompt();
+    if(stack.length<=1){applyItem({key:'home'});return}
+    const delta=stack.length-1;
+    stack=[{key:'home'}];
+    applyItem({key:'home'});
+    ignoringPop++;
+    try{history.go(-delta)}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
+  };
+
+  /* Handle a Back action from UI button or system Back */
+  const handleBack=(fromSystem)=>{
+    if(q('auth'))return false;
+    if(stack.length>1){
+      const popped=stack.pop();
+      popTopUI(popped);
+      if(!fromSystem){
+        ignoringPop++;
+        try{history.back()}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
+      }
+      return true;
+    }
+    if(closeVisibleFallback()){
+      replaceHist();
+      return true;
+    }
+    if(!fromSystem)return false;
+    /* On Home only: 2-step exit within 2000ms */
+    const now=Date.now();
+    if(lastHomeBackAt&&(now-lastHomeBackAt)<=EXIT_MS){
+      performExit();
+      return true;
+    }
+    showExitPrompt();
+    return false;
+  };
+
+  window.HT_NAV={
+    push,
+    onShopOpen:(view,tab)=>push('shop:'+view,{tab}),
+    back:()=>handleBack(false),
+    goHome,
+    requestExit,
+    clearExitPrompt,
+    _state:()=>({stack:stack.map(x=>x.key),lastHomeBackAt})
+  };
+  window.htBack=()=>handleBack(true);
+
+  try{
+    history.replaceState({htExitRoot:1,idx:-1},'');
+    history.pushState({htIdx:0,key:'home'},'');
+  }catch(e){}
+
+  addEventListener('popstate',e=>{
+    if(allowNativeExit)return;
+    if(ignoringPop>0){ignoringPop--;return}
+    const st=e.state;
+    if(st&&st.htExitRoot){
+      /* Popped off Home (htIdx 0 -> htExitRoot -1) */
+      if(stack.length>1){
+        /* Fallback if browser jumped past stack items */
+        const popped=stack.pop();
+        popTopUI(popped);
+        pushHist();
+        return;
+      }
+      if(closeVisibleFallback()){
+        pushHist();
+        return;
+      }
+      const now=Date.now();
+      if(lastHomeBackAt&&(now-lastHomeBackAt)<=EXIT_MS){
+        performExit();
+        return;
+      }
+      showExitPrompt();
+      /* Re-arm Home entry on browsers/App-plugin so 2nd back press hits popstate; on native WebView without App plugin, stay at root so 2nd back finishes Activity, and 2000ms timer re-arms Home */
+      if(!isCapNativeNoApp()){
+        try{history.pushState({htIdx:0,key:'home'},'')}catch(err){}
+      }
+      return;
+    }
+    if(stack.length>1){
+      const targetIdx=(st&&typeof st.htIdx==='number')?Math.max(0,Math.min(st.htIdx,stack.length-1)):stack.length-2;
+      while(stack.length-1>targetIdx){
+        const popped=stack.pop();
+        popTopUI(popped);
+      }
+      return;
+    }
+    handleBack(true);
   });
+
+  if(window.Capacitor?.Plugins?.App?.addListener){
+    try{
+      window.Capacitor.Plugins.App.addListener('backButton',()=>{handleBack(true)});
+    }catch(e){}
+  }
   document.addEventListener('backbutton',e=>{
-    if(window.htBack())e.preventDefault();
+    e.preventDefault();
+    handleBack(true);
   });
   document.addEventListener('keydown',e=>{
-    if((e.key==='Escape'||e.key==='BrowserBack')&&window.htBack())e.preventDefault();
+    if(e.key==='Escape'||e.key==='BrowserBack'){
+      if(handleBack(true))e.preventDefault();
+    }
   });
-  const appEl=q('app');
+
   if(appEl){
-    const obs=new MutationObserver(()=>{if(!suppressObs)syncHistory(false)});
+    const obs=new MutationObserver(()=>{if(!suppressSync)syncFromUI()});
     const watch=(node,attrs)=>{if(node)obs.observe(node,{attributes:true,attributeFilter:attrs})};
     obs.observe(appEl,{childList:true});
     document.querySelectorAll('.s').forEach(s=>watch(s,['class']));
-    ['modal'].forEach(id=>watch(q(id),['style']));
+    watch(q('modal'),['style']);
     ['sheet','shop','durModal','profEditModal','profSubPage','pbgPrev','cr','dm'].forEach(id=>watch(q(id),['hidden']));
     addEventListener('DOMContentLoaded',()=>watch(q('cr'),['hidden']));
     new MutationObserver(muts=>{
