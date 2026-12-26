@@ -901,3 +901,5 @@ textarea.pe-inp{resize:none;min-height:76px}
 /* Bring profile name closer to the avatar and reduce it slightly */
 .vp-avatar-wrap{margin-bottom:6px!important}
 .vp-identity .np-name{font-size:24px!important;letter-spacing:3px!important;margin:0 0 6px!important}
+/* VIP card: narrower and taller */
+.vp-diamond{width:56%!important;max-width:270px!important;height:142px!important;min-height:142px!important}
