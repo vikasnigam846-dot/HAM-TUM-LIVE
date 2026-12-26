@@ -110,9 +110,9 @@ function buildCards(){
       profile();window.shopSyncBal?.();refresh();
     };
     const act=own
-      ?btn(on?'Active':'Lagayein',()=>{S.active=on?'':item.id;if(S.active)window.vapWolf?.off();refresh()},'buy'+(on?' on':''))
+      ?btn(on?'Hatayein':'Lagayein',()=>{S.active=on?'':item.id;if(S.active)window.vapWolf?.off();refresh()},'buy'+(on?' on':''))
       :btn('Buy',()=>window.shopPick({name:item.name,basePrice:item.price,preview:pvThumb(item),onBuy:onPick(false)}),'buy');
-    c.append(pv,el('b','',item.name),el('small','',own?(on?'Lagi hui hai ✓':'Owned ✓'):'💎 '+item.price+' Diamonds'));
+    c.append(pv,el('b','',item.name),el('small','',own?(on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+item.price+' coins'));
     if(own&&own.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(own.exp):'')));
     c.append(btn('▶ Dekhein',()=>play(item),'buy prev'),act);
     if(own)c.append(btn('+ Days',()=>window.shopPick({name:item.name,basePrice:item.price,extend:true,preview:pvThumb(item),onBuy:onPick(true)}),'buy ext'));

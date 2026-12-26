@@ -20,10 +20,10 @@ let live,run=0;function stop(){run++;live?.remove();live=null}
 async function play(){stop();const id=run;try{const m=await load();if(id!=run)return;const c=canvas(m),g=c.getContext('2d');live=c;
 c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:40';$('app').append(c);const t0=performance.now();
 const step=t=>{if(id!=run)return;const n=Math.floor(Math.max(0,t-t0)*m.fps/1000);if(n>=m.n)return stop();paint(g,m,n);requestAnimationFrame(step)};requestAnimationFrame(step)}catch(e){say('System','Entry animation is phone par nahi chal payi')}}
-const e0=enter;enter=function(r){checkExp();e0(r);if(S.on){window.vip9?.stop();window.vapLambo?.stop();window.goddessEntry?.stop();play()}else stop()};
+const e0=enter;enter=function(r){checkExp();e0(r);if(S.on){window.vip9?.stop();window.vapLambo?.stop();window.goddessEntry?.stop();window.entryNew?.stop();play()}else stop()};
 window.lv2={stop,off(){S.on=false;keep();$('shop')?.querySelector('.lv2')?.remove()}};
 $('back').addEventListener('click',stop);
-const otherOff=()=>{window.vip9?.off();window.vapLambo?.off();window.goddessEntry?.off()};
+const otherOff=()=>{window.vip9?.off();window.vapLambo?.off();window.goddessEntry?.off();window.entryNew?.off?.()};
 const pvThumb=()=>{const d=el('div');d.style.cssText='width:100%;height:100%;display:grid;place-items:center';load().then(m=>{const k=canvas(m);k.style.cssText='max-width:100%;max-height:100%;object-fit:contain';paint(k.getContext('2d'),m,45);d.append(k)}).catch(()=>d.textContent='🎬');return d};
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.lv2')||body.querySelector('.bal'))return;
 checkExp();const view=shop.dataset.view||'shop';if(view=='bag'&&!S.own)return;
@@ -32,9 +32,9 @@ const pv=el('div','epv');load().then(m=>{const k=canvas(m);k.style.cssText='heig
 const redo=()=>{keep();c.remove();card()};
 const onPick=(extend)=>(days,cost)=>{if(coins<cost)return;coins-=cost;S.own=true;if(!extend){S.on=true;otherOff()}const base=extend?Math.max(Date.now(),S.exp||0):Date.now();S.exp=base+days*864e5;profile();window.shopSyncBal?.();redo()};
 const act=S.own
-  ?btn(S.on?'Active':'Lagayein',()=>{S.on=!S.on;if(S.on)otherOff();redo()},'buy'+(S.on?' on':''))
+  ?btn(S.on?'Hatayein':'Lagayein',()=>{S.on=!S.on;if(S.on)otherOff();redo()},'buy'+(S.on?' on':''))
   :btn('Buy',()=>window.shopPick({name:NAME,basePrice:PRICE,preview:pvThumb,onBuy:onPick(false)}),'buy');
-c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'💎 '+PRICE+' Diamonds'));
+c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+PRICE+' coins'));
 if(S.own&&S.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(S.exp):'')));
 c.append(btn('▶ Dekhein',play,'buy prev'),act);
 if(S.own)c.append(btn('+ Days',()=>window.shopPick({name:NAME,basePrice:PRICE,extend:true,preview:pvThumb,onBuy:onPick(true)}),'buy ext'));

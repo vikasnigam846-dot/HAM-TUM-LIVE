@@ -137,6 +137,15 @@ function mountVAP(spec){
   const e0=enter;
   enter=function(r){
     checkExp();stop();e0(r);
+    // Apply theme on room entry
+    const isDark=localStorage.getItem('htProfMode')=='dark';
+    if(isDark){ 
+      const profSec=document.querySelector('#profile'); 
+      if(profSec) profSec.classList.add('np-dark'); 
+    }else{
+      const profSec=document.querySelector('#profile'); 
+      if(profSec) profSec.classList.remove('np-dark'); 
+    }
     if(S.on){spec.stopOthers?.();play()}
   };
   $('back').addEventListener('click',stop);
@@ -170,9 +179,9 @@ function mountVAP(spec){
       profile();window.shopSyncBal?.();redo();
     };
     const act=S.own
-      ?btn(S.on?'Active':'Lagayein',()=>{S.on=!S.on;if(S.on)spec.offOthers?.();redo()},'buy'+(S.on?' on':''))
+      ?btn(S.on?'Hatayein':'Lagayein',()=>{S.on=!S.on;if(S.on)spec.offOthers?.();redo()},'buy'+(S.on?' on':''))
       :btn('Buy',()=>window.shopPick({name:spec.name,basePrice:spec.price,preview:pvThumb,onBuy:onPick(false)}),'buy');
-    c.append(pv,el('b','',spec.name),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'💎 '+spec.price+' Diamonds'));
+    c.append(pv,el('b','',spec.name),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+spec.price+' coins'));
     if(S.own&&S.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(S.exp):'')));
     c.append(btn('▶ Dekhein',play,'buy prev'),act);
     if(S.own)c.append(btn('+ Days',()=>window.shopPick({name:spec.name,basePrice:spec.price,extend:true,preview:pvThumb,onBuy:onPick(true)}),'buy ext'));
@@ -195,8 +204,8 @@ mountVAP({
   fallbackEmoji:'🏎️',
   seekSec:1.5,
   cfg:{url:'assets/vap/emerald-lambo.mp4',videoW:1136,videoH:1632,w:750,h:1624,rgb:[0,0,750,1624],alpha:[754,0,375,812]},
-  stopOthers:()=>{window.lv2?.stop();window.vip9?.stop();window.goddessEntry?.stop()},
-  offOthers:()=>{window.lv2?.off();window.vip9?.off();window.goddessEntry?.off()}
+  stopOthers:()=>{window.lv2?.stop();window.vip9?.stop();window.goddessEntry?.stop();window.entryNew?.stop()},
+  offOthers:()=>{window.lv2?.off();window.vip9?.off();window.goddessEntry?.off();window.entryNew?.off?.()}
 });
 
 /* 2. Ice Wolf VIP2 Join (Horizontal FloatingJoin tab — independent from Entry!) */

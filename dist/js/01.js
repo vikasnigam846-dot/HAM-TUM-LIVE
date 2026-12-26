@@ -361,8 +361,8 @@ function stopMusic(){clearInterval(mus.tm);if(mus.au)mus.au.pause();mus={tm:null
 function playTrack(k){stopMusic();const [n,notes,base]=TR[k];mus.name=n;let i=0;const step=()=>{try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=base*Math.pow(2,notes[i++%notes.length]/12);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.1,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.7)}catch(e){}};step();mus.tm=setInterval(step,450);say('System','🎵 '+n+' chal raha hai')}
 function musicSheet(){const f=el('input');f.type='file';f.accept='audio/*';f.onchange=()=>{const x=f.files[0];if(!x)return;stopMusic();const au=new Audio(URL.createObjectURL(x));au.loop=true;au.play().catch(()=>{});mus={tm:null,au,name:x.name};hide();say('System','🎵 '+x.name.slice(0,30)+' chal raha hai')};sheet('🎵 Music',[P(mus.name?'Abhi: '+mus.name:'Abhi koi music nahi'),...TR.map(([n],k)=>btn(n,()=>{hide();playTrack(k)},'rb')),P('Apna gaana chunein:'),f,btn('⏹ Music band',()=>{stopMusic();hide();say('System','Music band kar diya')},'rb')])}
 function themeSheet(){const g=el('div','thg');
-const pick=i=>{cur.theme=i;try{window.htRoomBgClear?.()}catch(e){}if(cur.mine)try{localStorage.setItem('htTheme',i)}catch(e){}hide();say('System','Theme: '+THEMES[i][0])};
-THEMES.forEach((t,i)=>{if(!t[2])return;const c=el('button','tht'+(cur.theme==i?' on':'')),p=el('i');p.style.background=t[2]?`url("${t[2]}") center/cover`:t[1]||'#170826';c.append(p,el('span','',(cur.theme==i?'✓ ':'')+t[0]));c.onclick=()=>pick(i);g.append(c)});
+const pick=i=>{cur.theme=i;try{window.htRoomBgClear?.()}catch(e){}if(cur.mine)try{localStorage.setItem('htTheme',i)}catch(e){}hide();try{draw()}catch(e){}say('System','Theme: '+THEMES[i][0])};
+THEMES.forEach((t,i)=>{if(!t[1]&&!t[2])return;const c=el('button','tht'+(cur.theme==i?' on':'')),p=el('i');p.style.background=t[2]?`url("${t[2]}") center/cover`:t[1]||'#170826';c.append(p,el('span','',(cur.theme==i?'✓ ':'')+t[0]));c.onclick=()=>pick(i);g.append(c)});
 const add=el('label','tht'),f=el('input');f.type='file';f.accept='image/*';f.hidden=true;add.append(el('i','','＋'),el('span','','Gallery se add'),f);g.append(add);
 f.onchange=()=>{const x=f.files[0];if(!x)return;const img=new Image(),u=URL.createObjectURL(x);img.onload=()=>{const k=Math.min(1,1920/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
 const d=c.toDataURL('image/jpeg',.9),n=THEMES.filter(t=>t[0].startsWith('Meri photo')).length+1;THEMES.push(['Meri photo '+n,fullBg(d),d]);
@@ -488,6 +488,7 @@ mpUpdate();
     if(on && on!=='home' && on!=='splash'){ try{typeof show==='function'&&show('home'); typeof home==='function'&&home();}catch(e){} return true; }
     return false;
   };
+  window.htBack=back;
   try{history.replaceState({ht:1},''); push();}catch(e){}
   let allowExit=false;
   addEventListener('popstate',()=>{

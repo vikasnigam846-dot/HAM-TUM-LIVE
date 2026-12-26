@@ -85,4 +85,39 @@ app.addEventListener('touchend',()=>{
 },{passive:true});
 
 app.addEventListener('touchcancel',reset,{passive:true});
+
+// Right-side edge: swipe left OR tap = Back (works on room, shop, sheets, modals, pages)
+let edgeStart=null;
+const inEdge=x=>x>=app.clientWidth-32;
+const backNow=()=>{
+  try{
+    if(typeof window.htBack==='function')return window.htBack();
+    if(history.length>1){history.back();return true}
+  }catch(e){}
+  return false;
+};
+app.addEventListener('touchstart',e=>{
+  if(e.touches.length!=1)return;
+  const t=e.touches[0];
+  edgeStart=inEdge(t.clientX)?{x:t.clientX,y:t.clientY,moved:false}:null;
+},{passive:true});
+app.addEventListener('touchmove',e=>{
+  if(!edgeStart||e.touches.length!=1)return;
+  const t=e.touches[0],dx=edgeStart.x-t.clientX,dy=Math.abs(t.clientY-edgeStart.y);
+  if(Math.abs(dx)>10||dy>10)edgeStart.moved=true;
+  if(dx>48&&dy<80){
+    e.preventDefault();
+    edgeStart=null;
+    backNow();
+  }
+},{passive:false});
+app.addEventListener('touchend',e=>{
+  const s=edgeStart;edgeStart=null;
+  if(!s||s.moved)return;
+  // Plain tap on the right edge: go back only if it did not land on a control
+  const tgt=e.target instanceof Element?e.target:null;
+  if(tgt&&tgt.closest('button,a,input,textarea,select,label,.seat,.buy,.sicon,#mini'))return;
+  backNow();
+},{passive:true});
+app.addEventListener('touchcancel',()=>{edgeStart=null},{passive:true});
 })();

@@ -6,9 +6,12 @@ const idOf=n=>{if(n==me)return String(uidNo);let h=7;for(const c of String(n))h=
 
 const compressImg=(file,maxSide,square,q,cb,onErr)=>{
   if(!file)return;
+  // Validate file type and size to prevent "Nila Nila" error
+  if(!file.type.startsWith('image/')){ onErr?.(); return; }
+  if(file.size > 10 * 1024 * 1024){ onErr?.(); return; } // 10MB limit
   const img=new Image(),r=new FileReader();
-  r.onerror=()=>onErr?.();
-  img.onerror=()=>onErr?.();
+  r.onerror=()=>{ console.error('Image load error'); onErr?.(); };
+  img.onerror=()=>{ console.error('Image decode error'); onErr?.(); };
   r.onload=()=>img.src=r.result;
   img.onload=()=>{
     try{
