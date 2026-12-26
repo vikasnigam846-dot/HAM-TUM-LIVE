@@ -898,3 +898,6 @@ textarea.pe-inp{resize:none;min-height:76px}
 .vp-avatar-wrap{width:78px!important;height:78px!important;margin-bottom:14px!important}
 .vp-avatar.np-av{font-size:28px!important}
 .vp-avatar .sv,.vp-avatar .sv-anim{width:100%!important;height:100%!important}
+/* Bring profile name closer to the avatar and reduce it slightly */
+.vp-avatar-wrap{margin-bottom:6px!important}
+.vp-identity .np-name{font-size:24px!important;letter-spacing:3px!important;margin:0 0 6px!important}
