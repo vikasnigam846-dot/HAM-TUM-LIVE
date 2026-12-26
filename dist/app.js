@@ -101,7 +101,7 @@ window.htAdult=d=>{
   return a>=18&&a<120;
 };
 const icons={Live:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-3v8l-5-3"/>','Audio Live':'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',Message:'<path d="M4 5h16v11H9l-5 4z"/>',Moment:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M5 18l6-6 8 7"/>',Profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-10 15-10 16 0"/>'};
-function navDraw(){const on=document.querySelector('.s.on').id,now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];
+function navDraw(){const on=document.querySelector('.s.on')?.id||'splash',now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];
 $('nav').replaceChildren(...Object.keys(icons).map(k=>{const b=el('button',k==now?'sel':'');b.innerHTML=`<svg viewBox="0 0 24 24">${icons[k]}</svg>${k}`;b.onclick=()=>go(k);return b}))}
 function go(k){if(k=='Live'||k=='Audio Live'){tab=k=='Live'?'Live':'Voice';show('home');home()}else if(k=='Message'){open=null;show('msgs');inbox()}else if(k=='Moment'){show('moment');feed()}else{show('profile');profile()}}
 const dms={'Ham Tum Team':['Ham Tum Live mein aapka swagat hai 🎉'],'Priya':['Namaste! Room mein aana 😊'],'Ravi':['Aaj mehfil hai?'],'Neha':['Hello 👋'],'Aman':['Room join karo'],'Simran':['Gaana sunaoge? 🎵']};
@@ -187,7 +187,7 @@ if(t=='Mall')return sheet(t,[p(`Demo coins: ${coins}. Har frame 40 coins`),choos
 if(t=='Wallet')return sheet(t,[p(`Aapke demo coins: ${coins}`)]);
 if(t=='Sign-in')return sheet('Daily Sign-in',[p(signed?'Aaj ka sign-in ho gaya ✓':'20 demo coins lijiye'),...(signed?[]:[btn('Sign in',()=>{signed=true;coins+=20;feature(t)},'go')])]);
 if(t=='Switch language'){lang=lang=='Hindi'?'Hinglish':'Hindi';return profile()}
-if(t=='Logout'){show('splash');return}
+if(t=='Logout'){if(typeof window.htLogout=='function')window.htLogout();else show('splash');return}
 if(t=='Invite')return sheet(t,[p('Aapka invite code: HT'+uidNo)]);
 if(t=='Feedback'||t=='Contact us'){const i=el('input','pill');i.placeholder='Message likhein';i.style.background='#eee';i.style.color='#24103a';return sheet(t,[i,btn('Bhejein',()=>{if(i.value.trim())sheet(t,[p('Demo: message note ho gaya, asli mein bheja nahi gaya.')])},'go')])}
 sheet(t,[p({'Fan Club':'Abhi aap kisi fan club mein nahi hain.','Family':'Abhi aapki koi family nahi hai.','Distributors':'Abhi koi distributor nahi hai.','Account verification':'Demo app mein verification nahi hoti.','My settings':'Naam aur photo upar se badlein.','About us':'Ham Tum Live: baatein, mehfil aur dosti.'}[t])])}
@@ -221,14 +221,14 @@ const icon=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${art[k]}<
 const hi={Wallet:'वॉलेट','Coin Seller':'कॉइन विक्रेता',Invite:'दोस्त बुलाएँ',Medal:'मेडल',VIP:'वीआईपी',Level:'लेवल',Store:'स्टोर','My Items':'मेरा सामान',CP:'रिश्ते',Family:'परिवार','Custom ID':'कस्टम आईडी',Language:'भाषा',Feedback:'सुझाव',Settings:'सेटिंग',Live:'लाइव','Audio Live':'ऑडियो लाइव',Message:'संदेश',Moment:'पल',Profile:'प्रोफ़ाइल'};
 const tr=k=>lang=='Hindi'?hi[k]:k;
 let cid='',phone='',mail='';
-navDraw=function(){const on=document.querySelector('.s.on').id,now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];$('nav').replaceChildren(...['Live','Audio Live','Message','Moment','Profile'].map(k=>{const b=el('button',k==now?'sel':'');b.innerHTML=icon(k)+tr(k);b.onclick=()=>go(k);return b}))};
+navDraw=function(){const on=document.querySelector('.s.on')?.id||'splash',now=on=='home'?(tab=='Live'?'Live':tab=='Voice'?'Audio Live':''):{msgs:'Message',moment:'Moment',profile:'Profile'}[on];$('nav').replaceChildren(...['Live','Audio Live','Message','Moment','Profile'].map(k=>{const b=el('button',k==now?'sel':'');b.innerHTML=icon(k)+tr(k);b.onclick=()=>go(k);return b}))};
 const oldProfile=profile,oldFeature=feature;
 profile=function(){oldProfile();$('pid').replaceChildren('ID: '+(cid||uidNo)+' 🇮🇳 ',el('span','vipchip',vipOn?('👑 VIP '+vip):'VIP Off'));
 $('stats').replaceChildren(...[[rooms.filter(r=>r.f).length,'Following'],[0,'Followers'],[0,'Visitors']].map(([n,t])=>{const d=el('div');d.append(el('b','',n),t);return d}));
 $('tiles').replaceChildren(...Object.keys(art).slice(0,14).map(k=>{const b=el('button');b.innerHTML=icon(k)+tr(k);b.onclick=()=>feature(k);return b}));navDraw()};
 function field(type,hint,val){const i=el('input','pill');i.type=type;i.placeholder=hint;i.value=val;return i}
 feature=function(t){const p=x=>el('p','',x);
-if(t=='Settings'){const m=field('tel','Mobile number (10 ank)',phone),g=field('email','Gmail address',mail),note=p('Demo: yeh verify nahi hota aur save sirf is baar ke liye hai.');return sheet(tr(t),[m,g,btn('Save karein',()=>{const a=m.value.trim(),b=g.value.trim();if(a&&!/^\d{10}$/.test(a))note.textContent='Mobile number 10 ank ka likhein';else if(b&&!/^\S+@gmail\.com$/i.test(b))note.textContent='Sahi Gmail address likhein';else{phone=a;mail=b;note.textContent='Save ho gaya ✓'}},'go'),note,btn('Logout',()=>{$('sheet').hidden=true;show('splash')},'pill')])}
+if(t=='Settings'){const m=field('tel','Mobile number (10 ank)',phone),g=field('email','Gmail address',mail),note=p('Demo: yeh verify nahi hota aur save sirf is baar ke liye hai.');return sheet(tr(t),[m,g,btn('Save karein',()=>{const a=m.value.trim(),b=g.value.trim();if(a&&!/^\d{10}$/.test(a))note.textContent='Mobile number 10 ank ka likhein';else if(b&&!/^\S+@gmail\.com$/i.test(b))note.textContent='Sahi Gmail address likhein';else{phone=a;mail=b;note.textContent='Save ho gaya ✓'}},'go'),note,btn('Logout',()=>{$('sheet').hidden=true;if(typeof window.htLogout=='function')window.htLogout();else show('splash')},'pill')])}
 if(t=='Custom ID'){const d=el('div','pick');d.append(...['0001','0002','0003','0007','0786','1111'].map(v=>btn(v,()=>{cid=v;profile();feature(t)},v==cid?'sel':'')));return sheet(tr(t),[p('Apni pasand ki ID chunein (demo)'),d])}
 if(t=='Language'){const d=el('div','pick');d.append(...['Hindi','English'].map(v=>btn(v,()=>{lang=v;profile();feature(t)},(lang=='Hindi')==(v=='Hindi')?'sel':'')));return sheet(tr(t),[d])}
 if(t=='VIP')return oldFeature('VIP');
@@ -511,7 +511,7 @@ $('back').addEventListener('click',stopMusic);
 Object.assign(window,{giftSheet,privSheet,gameSheet,themeSheet,seatSheet,adminSheet,clearChat,toggleMute,pm,kick,toggleAdmin,userMenu,gfx,rmInit});
 }
 {
-const hideS=()=>{$('sheet').hidden=true},T=x=>el('p','',x),adm2=()=>cur.mine||(cur.admins||[]).includes(me),curId=()=>document.querySelector('.s.on').id;
+const hideS=()=>{$('sheet').hidden=true},T=x=>el('p','',x),adm2=()=>cur.mine||(cur.admins||[]).includes(me),curId=()=>document.querySelector('.s.on')?.id||'splash';
 Object.assign(art,{Game:box(3,14,42,24,P)+box(10,24,14,4,W)+box(15,19,4,14,W)+dot(33,24,3,W)+dot(38,29,3,M),
 Music:box(17,9,4,29,P)+box(38,4,4,28,P)+path('M17 9l25-5v8l-25 5z',P)+dot(14,38,7,M)+dot(35,33,7,M),
 YouTube:box(3,10,42,28,P)+path('M20 17l12 7-12 7z',W)});
@@ -968,8 +968,14 @@ mpUpdate();
 
   /* Handle a Back action from UI button, right-edge gesture, or Capacitor/system Back */
   const handleBack=(fromSystem,meta)=>{
-    if(q('auth'))return false;
     const source=meta?.source||(fromSystem?'system':'ui');
+    if(q('auth')){
+      const m=q('modal');if(m&&m.style.display==='grid'){if(m._htRestore)m._htRestore();else m.style.display='none';return true}
+      const sh=q('sheet');if(vis(sh)){sh.hidden=true;return true}
+      if(!fromSystem)return false;
+      logBack('auth',stack.length,false);
+      return handleHomeBack(meta);
+    }
     const route=stack[stack.length-1]?.key||currentTopKey();
     const canGoBack=typeof meta?.canGoBack==='boolean'?meta.canGoBack:(stack.length>1||history.length>1);
     logBack(route,stack.length,canGoBack);
@@ -1425,9 +1431,9 @@ const restoreUser=()=>{
   if(n&&n!=me){rooms.forEach(r=>r.seats=r.seats.map(x=>x==me?n:x));me=n}
   if(p&&!photo)photo=p;
 };
-window.htLogout=()=>{try{localStorage.removeItem('htAuth')}catch(e){}location.reload()};
+window.htLogout=()=>{try{localStorage.setItem('htAuth',JSON.stringify({loggedOut:true}));localStorage.removeItem('htNavState')}catch(e){}location.reload()};
 /* Agar ID pehle se bani hai ya user login hai, to seedha app kholein */
-if(savedAuth.signedIn||savedMe.name){
+if(savedAuth.signedIn||(savedMe.name&&!savedAuth.loggedOut)){
   restoreUser();
   show('home');
   setTimeout(()=>{restoreUser();enterApp();if(typeof profile=='function')profile();window.HT_NAV?.restoreRoute?.()},0);
@@ -1524,8 +1530,8 @@ if(r.n!=room&&covers[r.n]){covers[room]=covers[r.n];delete covers[r.n]}r.n=room;
 $('sheet').hidden=true;if(go)enter(r);else home()};
 const L=t=>el('b','',t);
 openCR({nm,rn,gd,dob,err,save,pic,setPic:v=>pic=v})}
-const saveMe=()=>{try{localStorage.setItem('htMe',JSON.stringify(info))}catch(e){}try{const a=JSON.parse(localStorage.getItem('htAuth')||'{}');if(info.name)a.name=info.name;if(info.photo)a.photo=info.photo;a.signedIn=true;localStorage.setItem('htAuth',JSON.stringify(a))}catch(e){}};
-const syncMe=()=>{let ch=false;if(me&&me!='Aap'&&info.name!=me){info.name=me;ch=true}if(photo&&info.photo!=photo){info.photo=photo;ch=true}if(ch)saveMe()};
+const saveMe=()=>{try{localStorage.setItem('htMe',JSON.stringify(info))}catch(e){}try{const a=JSON.parse(localStorage.getItem('htAuth')||'{}');if(a.loggedOut)return;if(info.name)a.name=info.name;if(info.photo)a.photo=info.photo;a.signedIn=true;localStorage.setItem('htAuth',JSON.stringify(a))}catch(e){}};
+const syncMe=()=>{if($('auth'))return;try{if(JSON.parse(localStorage.getItem('htAuth')||'{}').loggedOut)return}catch(e){}let ch=false;if(me&&me!='Aap'&&info.name!=me){info.name=me;ch=true}if(photo&&info.photo!=photo){info.photo=photo;ch=true}if(ch)saveMe()};
 const p7=profile;profile=function(){p7();syncMe()};
 addEventListener('pagehide',syncMe);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncMe()});
@@ -2118,7 +2124,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('htEntryVIP9'))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem('htEntryVIP9',JSON.stringify(S))}catch(e){}};
 const checkExp=()=>{if(S.exp&&Date.now()>S.exp){S.own=false;S.on=false;S.exp=0;keep()}};
 checkExp();
-let live;function stop(){if(live){live.querySelector('video').pause();live.remove();live=null}}
+let live;function stop(){if(live){live.querySelector('video')?.pause();live.remove();live=null}}
 function dp(){const c=el('canvas'),g=c.getContext('2d');c.width=c.height=364;
 const show=img=>{g.save();g.beginPath();g.arc(182,182,182,0,7);g.clip();g.fillStyle='#e8336d';g.fillRect(0,0,364,364);
 if(img){const m=Math.min(img.width,img.height);g.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,364,364)}
@@ -3608,7 +3614,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('htEntryGoddess'))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem('htEntryGoddess',JSON.stringify(S))}catch(e){}};
 const checkExp=()=>{if(S.exp&&Date.now()>S.exp){S.own=false;S.on=false;S.exp=0;keep()}};
 checkExp();
-let live,timer;function stop(){clearTimeout(timer);if(live){live.querySelector('video').pause();live.remove();live=null}}
+let live,timer;function stop(){clearTimeout(timer);if(live){live.querySelector('video')?.pause();live.remove();live=null}}
 function play(){stop();const w=el('div'),v=el('video'),a=$('app');live=w;
 w.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:40';
 v.src='assets/goddess-entry.mp4';v.poster='assets/goddess-entry.jpg';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:cover';
@@ -3643,7 +3649,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('htEntryNew'))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem('htEntryNew',JSON.stringify(S))}catch(e){}};
 const checkExp=()=>{if(S.exp&&Date.now()>S.exp){S.own=false;S.on=false;S.exp=0;keep()}};
 checkExp();
-let live,timer;function stop(){clearTimeout(timer);if(live){live.querySelector('video').pause();live.remove();live=null}}
+let live,timer;function stop(){clearTimeout(timer);if(live){live.querySelector('video')?.pause();live.remove();live=null}}
 function play(){stop();const w=el('div'),v=el('video'),a=$('app');live=w;
 w.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:40';
 v.src='assets/goddess-new-entry.mp4';v.poster='assets/goddess-new-entry.jpg';v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:cover';
