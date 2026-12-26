@@ -880,3 +880,5 @@ textarea.pe-inp{resize:none;min-height:76px}
 .vp-avatar .sv,.vp-avatar .sv-anim{width:100%!important;height:100%!important;inset:0!important;object-fit:fill!important;clip-path:circle(50% at 50% 50%)}
 #shop .sf-card .pv{position:relative!important;overflow:hidden!important;border-radius:50%!important;background-size:cover!important;background-position:center!important}
 #shop .sf-card .pv canvas.sv,#shop .sf-card .pv .sv-anim{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:fill!important;border-radius:50%!important;pointer-events:none;z-index:2}
+/* Single tall, narrower VIP card in place of the Wallet card */
+.vp-balances{display:flex;justify-content:center;margin:0 0 14px}.vp-diamond{width:70%;max-width:320px;height:126px!important;min-height:126px!important;margin:0 auto;padding:18px 20px;align-items:center;text-align:center;justify-content:center;border-radius:20px;font-size:18px}.vp-diamond>b{font-size:20px!important}.vp-diamond>span{font-size:14px}.vp-diamond>i{top:50%;right:14px;transform:translateY(-50%)}

@@ -515,16 +515,9 @@ function render(){
   identity.append(avatarWrap,nameEl,idRow,chips,stats);
   vpTop.append(identity);
 
-  const walletCard=el('section','vp-wallet');
-  const walletCoin=el('div','vp-coin','👑');
-  const walletCopy=el('div','vp-wallet-copy');
-  walletCopy.append(el('small','','Balance'),el('b','','Wallet'));
-  const walletOpen=el('button','vp-wallet-open','Open Wallet  →');walletOpen.type='button';walletOpen.onclick=()=>feature('Wallet');
-  walletCopy.append(walletOpen);
-  walletCard.append(walletCoin,walletCopy,el('b','vp-amount','🪙 '+(typeof coins=='number'?coins:0)));
   const diamondCard=el('button','vp-diamond');diamondCard.type='button';diamondCard.onclick=()=>feature('Wallet');
   diamondCard.append(el('b','','👑 VIP'),el('span','','VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1))),el('i','','›'));
-  const balances=el('div','vp-balances');balances.append(walletCard,diamondCard);
+  const balances=el('div','vp-balances');balances.append(diamondCard);
   const community=el('div','vp-community');
   community.append(el('h3','','Room and Community'));
   const extras=el('div','vp-extras');extras.append(myRoomCard,two,famCard);
