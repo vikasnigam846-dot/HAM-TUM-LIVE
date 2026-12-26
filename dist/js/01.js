@@ -594,10 +594,25 @@ mpUpdate();
   if(appEl)appEl.append(toast);
 
   const EXIT_MS=2000;
-  let lastHomeBackAt=0,exitTimer=null;
+  const BACK_TOGGLE_KEY='htBackConfirm';
+  const readBackToggle=()=>{try{return localStorage.getItem(BACK_TOGGLE_KEY)!=='false'}catch(e){return true}};
+  const isDevBuild=()=>{
+    try{
+      if(window.HT_DEV||window.HT_DEBUG_BACK)return true;
+      if(typeof location!=='undefined')return/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname||'')||location.protocol==='file:';
+    }catch(e){}
+    return false;
+  };
+  let backToggle=readBackToggle();
+  let lastHomeBackAt=0,exitTimer=null,exitLocked=false;
   let stack=[{key:'home'}];
   let ignoringPop=0,suppressSync=false,allowNativeExit=false;
 
+  const logBack=(route,stackLen,canGoBack)=>{
+    if(isDevBuild()){
+      try{console.log('[back]',route,stackLen,!!canGoBack,!!backToggle)}catch(e){}
+    }
+  };
   const clearExitPrompt=()=>{
     if(exitTimer){clearTimeout(exitTimer);exitTimer=null}
     toast.hidden=true;
@@ -614,6 +629,9 @@ mpUpdate();
   };
   const isCapNativeNoApp=()=>!!(window.Capacitor?.isNativePlatform?.()&&!window.Capacitor?.Plugins?.App?.exitApp);
   const performExit=()=>{
+    if(exitLocked)return;
+    exitLocked=true;
+    setTimeout(()=>{exitLocked=false},1000);
     clearExitPrompt();
     if(window.Capacitor?.Plugins?.App?.exitApp){
       try{window.Capacitor.Plugins.App.exitApp();return}catch(e){}
@@ -829,103 +847,165 @@ mpUpdate();
     try{history.go(-delta)}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
   };
 
-  /* Handle a Back action from UI button or system Back */
-  const handleBack=(fromSystem)=>{
-    if(q('auth'))return false;
-    if(stack.length>1){
-      const popped=stack.pop();
-      popTopUI(popped);
-      if(!fromSystem){
-        ignoringPop++;
-        try{history.back()}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
-      }
+  const handleHomeBack=(meta)=>{
+    const fromPop=meta?.source==='popstate';
+    if(!backToggle){
+      /* Toggle OFF: direct fallback exit cleanly without prompt or double-fire */
+      performExit();
       return true;
     }
-    if(closeVisibleFallback()){
-      replaceHist();
-      return true;
-    }
-    if(!fromSystem)return false;
-    /* On Home only: 2-step exit within 2000ms */
+    /* Toggle ON: 2-step Home exit within 2000ms */
     const now=Date.now();
     if(lastHomeBackAt&&(now-lastHomeBackAt)<=EXIT_MS){
       performExit();
       return true;
     }
     showExitPrompt();
+    if(fromPop&&!isCapNativeNoApp()){
+      try{history.pushState({htIdx:0,key:'home'},'')}catch(err){}
+    }
     return false;
   };
+
+  /* Handle a Back action from UI button, right-edge gesture, or Capacitor/system Back */
+  const handleBack=(fromSystem,meta)=>{
+    if(q('auth'))return false;
+    const source=meta?.source||(fromSystem?'system':'ui');
+    const route=stack[stack.length-1]?.key||currentTopKey();
+    const canGoBack=typeof meta?.canGoBack==='boolean'?meta.canGoBack:(stack.length>1||history.length>1);
+    logBack(route,stack.length,canGoBack);
+    if(stack.length>1){
+      const popped=stack.pop();
+      popTopUI(popped);
+      if(source!=='popstate'){
+        ignoringPop++;
+        try{history.back()}catch(e){ignoringPop=Math.max(0,ignoringPop-1)}
+      }
+      return true;
+    }
+    if(closeVisibleFallback()){
+      if(source==='popstate')pushHist();
+      else replaceHist();
+      return true;
+    }
+    if(!fromSystem)return false;
+    return handleHomeBack(meta);
+  };
+
+  let bound={capHandle:null,popFn:null,docBackFn:null,keyFn:null};
+  const unbindListeners=()=>{
+    if(bound.capHandle){
+      try{
+        if(typeof bound.capHandle.remove==='function')bound.capHandle.remove();
+        else if(typeof bound.capHandle.then==='function')bound.capHandle.then(h=>h?.remove?.(),()=>{});
+      }catch(e){}
+      bound.capHandle=null;
+    }
+    if(bound.popFn){removeEventListener('popstate',bound.popFn);bound.popFn=null}
+    if(bound.docBackFn){document.removeEventListener('backbutton',bound.docBackFn);bound.docBackFn=null}
+    if(bound.keyFn){document.removeEventListener('keydown',bound.keyFn);bound.keyFn=null}
+  };
+  const bindListeners=()=>{
+    unbindListeners();
+    bound.popFn=e=>{
+      if(allowNativeExit)return;
+      if(ignoringPop>0){ignoringPop--;return}
+      const st=e.state;
+      if(st&&st.htExitRoot){
+        /* Popped off Home (htIdx 0 -> htExitRoot -1) */
+        if(stack.length>1){
+          const popped=stack.pop();
+          popTopUI(popped);
+          pushHist();
+          return;
+        }
+        if(closeVisibleFallback()){
+          pushHist();
+          return;
+        }
+        logBack('home',stack.length,false);
+        handleHomeBack({source:'popstate',canGoBack:false});
+        return;
+      }
+      if(stack.length>1){
+        logBack(stack[stack.length-1]?.key||'home',stack.length,true);
+        const targetIdx=(st&&typeof st.htIdx==='number')?Math.max(0,Math.min(st.htIdx,stack.length-1)):stack.length-2;
+        while(stack.length-1>targetIdx){
+          const popped=stack.pop();
+          popTopUI(popped);
+        }
+        return;
+      }
+      handleBack(true,{source:'popstate',canGoBack:false});
+    };
+    addEventListener('popstate',bound.popFn);
+
+    if(window.Capacitor?.Plugins?.App?.addListener){
+      try{
+        bound.capHandle=window.Capacitor.Plugins.App.addListener('backButton',info=>{
+          handleBack(true,{source:'capacitor',canGoBack:info?.canGoBack});
+        });
+      }catch(e){}
+    }
+    bound.docBackFn=e=>{
+      e.preventDefault();
+      handleBack(true,{source:'cordova',canGoBack:stack.length>1});
+    };
+    document.addEventListener('backbutton',bound.docBackFn);
+
+    bound.keyFn=e=>{
+      if(e.key==='Escape'||e.key==='BrowserBack'){
+        if(handleBack(true,{source:'key',canGoBack:stack.length>1}))e.preventDefault();
+      }
+    };
+    document.addEventListener('keydown',bound.keyFn);
+  };
+
+  const setBackToggle=(next,skipRebind)=>{
+    backToggle=!!next;
+    clearExitPrompt();
+    try{localStorage.setItem(BACK_TOGGLE_KEY,backToggle?'true':'false')}catch(e){}
+    try{window.Capacitor?.Plugins?.Preferences?.set?.({key:BACK_TOGGLE_KEY,value:backToggle?'true':'false'})}catch(e){}
+    const sw=q('htBackToggle');
+    if(sw){
+      sw.setAttribute('aria-checked',String(backToggle));
+      sw.querySelector('.ps-switch')?.classList.toggle('on',backToggle);
+      const subTx=sw.querySelector('.ps-row-tx small');
+      if(subTx)subTx.textContent=backToggle?'Home par back dabane par exit confirmation puchhega':'Home par seedhe fallback exit hoga';
+    }
+    if(!skipRebind)bindListeners();
+    return backToggle;
+  };
+
+  /* Hydrate persisted Preferences toggle if Capacitor Preferences plugin exists */
+  if(window.Capacitor?.Plugins?.Preferences?.get){
+    try{
+      window.Capacitor.Plugins.Preferences.get({key:BACK_TOGGLE_KEY}).then(res=>{
+        if(res&&(res.value==='true'||res.value==='false'))setBackToggle(res.value==='true',true);
+      },()=>{});
+    }catch(e){}
+  }
 
   window.HT_NAV={
     push,
     onShopOpen:(view,tab)=>push('shop:'+view,{tab}),
-    back:()=>handleBack(false),
+    back:()=>handleBack(false,{source:'ui'}),
     goHome,
     requestExit,
     clearExitPrompt,
-    _state:()=>({stack:stack.map(x=>x.key),lastHomeBackAt})
+    getBackToggle:()=>backToggle,
+    setBackToggle:next=>setBackToggle(next,false),
+    rebindListeners:bindListeners,
+    _state:()=>({stack:stack.map(x=>x.key),lastHomeBackAt,backToggle,boundListeners:!!bound.popFn})
   };
-  window.htBack=()=>handleBack(true);
+  window.htBack=()=>handleBack(true,{source:'gesture'});
 
   try{
     history.replaceState({htExitRoot:1,idx:-1},'');
     history.pushState({htIdx:0,key:'home'},'');
   }catch(e){}
 
-  addEventListener('popstate',e=>{
-    if(allowNativeExit)return;
-    if(ignoringPop>0){ignoringPop--;return}
-    const st=e.state;
-    if(st&&st.htExitRoot){
-      /* Popped off Home (htIdx 0 -> htExitRoot -1) */
-      if(stack.length>1){
-        /* Fallback if browser jumped past stack items */
-        const popped=stack.pop();
-        popTopUI(popped);
-        pushHist();
-        return;
-      }
-      if(closeVisibleFallback()){
-        pushHist();
-        return;
-      }
-      const now=Date.now();
-      if(lastHomeBackAt&&(now-lastHomeBackAt)<=EXIT_MS){
-        performExit();
-        return;
-      }
-      showExitPrompt();
-      /* Re-arm Home entry on browsers/App-plugin so 2nd back press hits popstate; on native WebView without App plugin, stay at root so 2nd back finishes Activity, and 2000ms timer re-arms Home */
-      if(!isCapNativeNoApp()){
-        try{history.pushState({htIdx:0,key:'home'},'')}catch(err){}
-      }
-      return;
-    }
-    if(stack.length>1){
-      const targetIdx=(st&&typeof st.htIdx==='number')?Math.max(0,Math.min(st.htIdx,stack.length-1)):stack.length-2;
-      while(stack.length-1>targetIdx){
-        const popped=stack.pop();
-        popTopUI(popped);
-      }
-      return;
-    }
-    handleBack(true);
-  });
-
-  if(window.Capacitor?.Plugins?.App?.addListener){
-    try{
-      window.Capacitor.Plugins.App.addListener('backButton',()=>{handleBack(true)});
-    }catch(e){}
-  }
-  document.addEventListener('backbutton',e=>{
-    e.preventDefault();
-    handleBack(true);
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'||e.key==='BrowserBack'){
-      if(handleBack(true))e.preventDefault();
-    }
-  });
+  bindListeners();
 
   if(appEl){
     const obs=new MutationObserver(()=>{if(!suppressSync)syncFromUI()});

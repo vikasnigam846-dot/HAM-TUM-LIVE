@@ -390,6 +390,20 @@ function openSettingsPage(){
     const themePill=el('span','ps-badge-pill',isDark?'Dark':'Light');
     const langPill=el('span','ps-badge-pill',lang=='Hindi'?'Hindi':'Hinglish');
 
+    const backEnabled=window.HT_NAV?.getBackToggle?window.HT_NAV.getBackToggle():localStorage.getItem('htBackConfirm')!=='false';
+    const backSw=el('span','ps-switch'+(backEnabled?' on':''));
+    const backRow=mkOpt('back','Double-Back to Exit',backEnabled?'Home par back dabane par exit confirmation puchhega':'Home par seedhe fallback exit hoga',backSw,()=>{
+      const curState=window.HT_NAV?.getBackToggle?window.HT_NAV.getBackToggle():localStorage.getItem('htBackConfirm')!=='false';
+      const next=window.HT_NAV?.setBackToggle?window.HT_NAV.setBackToggle(!curState):!curState;
+      backSw.classList.toggle('on',next);
+      backRow.setAttribute('aria-checked',String(next));
+      const subTx=backRow.querySelector('.ps-row-tx small');
+      if(subTx)subTx.textContent=next?'Home par back dabane par exit confirmation puchhega':'Home par seedhe fallback exit hoga';
+    });
+    backRow.id='htBackToggle';
+    backRow.setAttribute('role','switch');
+    backRow.setAttribute('aria-checked',String(backEnabled));
+
     appBox.append(
       mkOpt('pencil','Edit Profile','Photo, cover, naam aur bio badlein',editArr,()=>{closeSub();openEdit()}),
       mkOpt(isDark?'moon':'sun','Theme Mode',isDark?'Dark mode chalu hai':'Light mode chalu hai',themePill,()=>{
@@ -401,7 +415,8 @@ function openSettingsPage(){
       mkOpt('compass','App Language','Abhi: '+(lang=='Hindi'?'Hindi':'Hinglish'),langPill,()=>{
         lang=lang=='Hindi'?'Hinglish':'Hindi';
         refresh();
-      })
+      }),
+      backRow
     );
 
     const cntBox=el('div','ps-card-box');

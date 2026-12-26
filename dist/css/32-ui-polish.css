@@ -478,3 +478,14 @@
   pointer-events:none;
 }
 #htExitToast[hidden]{display:none}
+.ps-switch{
+  position:relative;width:44px;height:26px;border-radius:999px;flex-shrink:0;
+  background:#d4d0e2;transition:background .18s ease;
+}
+.ps-dark .ps-switch{background:#343854}
+.ps-switch::after{
+  content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .18s ease;
+}
+.ps-switch.on{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.ps-switch.on::after{transform:translateX(18px)}
