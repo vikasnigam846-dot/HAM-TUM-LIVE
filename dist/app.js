@@ -483,7 +483,7 @@ const GIFTS=[['🌹','Gulab',10],['🍫','Chocolate',20],['💍','Ring',50],['�
 const TR=[['🎵 Romantic',[0,4,7,12,11,7,9,4],220],['🎶 Party',[0,0,7,7,9,9,7,5],262],['🌙 Chill',[0,3,7,10,7,3,5,0],196]];
 const adm=()=>cur.mine||(cur.admins||[]).includes(me),only=()=>say('System','Yeh option sirf admin ke liye hai'),hide=()=>$('sheet').hidden=true,P=x=>el('p','',x);
 let mus={tm:null,au:null,name:''};
-function savedTheme(){try{const u=localStorage.getItem('htThemeWallpaper');if(u){const i=THEMES.findIndex(t=>t[2]===u);if(i>=0)return i}const n=Number(localStorage.getItem('htTheme')||0);return n>=8?Math.max(0,Math.min(THEMES.length-1,n-8)):0}catch(e){return 0}}
+function savedTheme(){try{const u=localStorage.getItem('htThemeWallpaper');if(u){const i=THEMES.findIndex(t=>t[2]===u);if(i>=0)return i}const n=Number(localStorage.getItem('htTheme')||0);return n>=7?Math.max(0,Math.min(THEMES.length-1,n-7)):0}catch(e){return 0}}
 function rmInit(){cur.admins=cur.admins||[];cur.locked=cur.locked||[];if(!Number.isInteger(cur.theme)||cur.theme<0||cur.theme>=THEMES.length)cur.theme=savedTheme()}
 function kick(n){cur.seats=cur.seats.map(s=>s==n?null:s);cur.admins=cur.admins.filter(x=>x!=n);say('System',n+' ko seat se hata diya')}
 function toggleAdmin(n){if(cur.admins.includes(n))cur.admins=cur.admins.filter(x=>x!=n);else cur.admins.push(n);say('System',n+(cur.admins.includes(n)?' ab admin hai 👮':' ab admin nahi hai'))}
