@@ -874,3 +874,9 @@ textarea.pe-inp{resize:none;min-height:76px}
 .vp-avatar.np-av{border:0!important;box-shadow:none!important;border-radius:50%;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;overflow:hidden}
 .vp-avatar .sv,.vp-avatar .sv-anim{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important;z-index:3!important;pointer-events:none}
 .vp-online-dot{display:none!important}
+/* Match avatar photo area to the equipped frame in Profile and Store */
+.vp-avatar-wrap{width:144px!important;height:144px!important;overflow:hidden!important}
+.vp-avatar.np-av{position:relative!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;background-size:cover!important;background-position:center!important;clip-path:circle(50% at 50% 50%)}
+.vp-avatar .sv,.vp-avatar .sv-anim{width:100%!important;height:100%!important;inset:0!important;object-fit:fill!important;clip-path:circle(50% at 50% 50%)}
+#shop .sf-card .pv{position:relative!important;overflow:hidden!important;border-radius:50%!important;background-size:cover!important;background-position:center!important}
+#shop .sf-card .pv canvas.sv,#shop .sf-card .pv .sv-anim{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:fill!important;border-radius:50%!important;pointer-events:none;z-index:2}
