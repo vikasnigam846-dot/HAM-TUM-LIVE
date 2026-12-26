@@ -3756,3 +3756,7 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 /* Replace the previous CP fill with a layered multicolor love finish */
 #sheet.pf .c3.r{background:linear-gradient(115deg,#ff4f91 0%,#ff7f83 28%,#d75de8 58%,#8a69ff 82%,#ffb263 100%)!important;border-color:#ffd2e6!important;box-shadow:0 5px 18px #c84d9d55,inset 0 1px 2px #ffffff9c!important}
 #sheet.pf .c3.r::before{content:"";position:absolute;inset:3px;border-radius:inherit;background:linear-gradient(135deg,#ffffff28,transparent 48%,#ffecf422);pointer-events:none}
+/* Direct YouTube search in the room video picker */
+#sheet .yt-search{width:100%;min-height:44px;margin:8px 0;padding:10px 13px;border:1px solid #444052;border-radius:14px;background:#1c1b27;color:#fff;font:600 14px system-ui;outline:none}
+#sheet .yt-search:focus{border-color:#ec4899;box-shadow:0 0 0 3px #ec489933}
+#sheet .yt-search-open{display:block;width:100%;margin:5px 0 10px;padding:11px 14px;border:1px solid #ffb5d6;border-radius:14px;background:linear-gradient(110deg,#ff4f91,#c65cff,#ff8068);color:#fff;text-align:center;font-weight:800;text-decoration:none}
