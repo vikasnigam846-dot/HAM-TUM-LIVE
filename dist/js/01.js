@@ -588,7 +588,7 @@ mpUpdate();
   const needsGuard=()=>{
     if(q('auth'))return false;
     if(q('modal')?.style.display==='grid')return true;
-    if(vis(q('durModal'))||vis(q('pbgPrev'))||vis(q('profEditModal'))||vis(q('cr'))||vis(q('sheet'))||vis(q('shop')))return true;
+    if(vis(q('durModal'))||vis(q('pbgPrev'))||vis(q('profEditModal'))||vis(q('profSubPage'))||vis(q('cr'))||vis(q('sheet'))||vis(q('shop')))return true;
     const on=document.querySelector('.s.on')?.id;
     if(!on||on==='home'||on==='splash')return false;
     return true;
@@ -616,6 +616,7 @@ mpUpdate();
     const dm=q('durModal');if(vis(dm)){dm.hidden=true;try{dm.replaceChildren()}catch(e){}return true}
     const pbg=q('pbgPrev');if(vis(pbg)){pbg.hidden=true;try{pbg.replaceChildren()}catch(e){}return true}
     const pe=q('profEditModal');if(vis(pe)){pe.hidden=true;try{pe.replaceChildren()}catch(e){}return true}
+    const ps=q('profSubPage');if(vis(ps)){ps.hidden=true;try{ps.replaceChildren()}catch(e){}return true}
     const cr=q('cr');if(vis(cr)){cr.hidden=true;return true}
     const sh=q('sheet');if(vis(sh)){sh.hidden=true;return true}
     const sp=q('shop');if(vis(sp)){sp.hidden=true;try{typeof profile==='function'&&profile()}catch(e){}return true}
@@ -667,11 +668,11 @@ mpUpdate();
     obs.observe(appEl,{childList:true});
     document.querySelectorAll('.s').forEach(s=>watch(s,['class']));
     ['modal'].forEach(id=>watch(q(id),['style']));
-    ['sheet','shop','durModal','profEditModal','pbgPrev','cr','dm'].forEach(id=>watch(q(id),['hidden']));
+    ['sheet','shop','durModal','profEditModal','profSubPage','pbgPrev','cr','dm'].forEach(id=>watch(q(id),['hidden']));
     addEventListener('DOMContentLoaded',()=>watch(q('cr'),['hidden']));
     new MutationObserver(muts=>{
       for(const m of muts)for(const n of m.addedNodes){
-        if(n instanceof Element&&['shop','durModal','profEditModal','pbgPrev','cr'].includes(n.id))watch(n,['hidden']);
+        if(n instanceof Element&&['shop','durModal','profEditModal','profSubPage','pbgPrev','cr'].includes(n.id))watch(n,['hidden']);
       }
     }).observe(appEl,{childList:true});
   }

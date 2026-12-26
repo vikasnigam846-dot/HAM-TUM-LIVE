@@ -282,23 +282,224 @@ function openFollowedRooms(){
   sheet('Followed Rooms ('+list.length+')',rows);
 }
 
-function pickRel(slot,label){
-  const rel=readLS('htRel',{});
-  const cp=readLS('htCP',{});
-  const curName=slot=='couple'?(cp['@me']||rel.couple||''):(rel[slot]||'');
-  const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
-  const btns=pool.map(n=>btn(n,()=>{
-    if(slot=='couple'){cp['@me']=n;cp[n]='@me';saveLS('htCP',cp)}
-    rel[slot]=n;saveLS('htRel',rel);
-    $('sheet').hidden=true;render();
-  },'rb'));
-  if(curName)btns.unshift(btn('✕ '+curName+' ko hatayein',()=>{
-    if(slot=='couple'){if(cp['@me'])delete cp[cp['@me']];delete cp['@me'];saveLS('htCP',cp)}
-    delete rel[slot];saveLS('htRel',rel);
-    $('sheet').hidden=true;render();
-  },'rb'));
-  sheet(label+' chunein',btns);
+/* Profile Sub-Pages (#profSubPage) for Relationship, Guardian, Settings, Feedback, VIP */
+const subPage=el('div');subPage.id='profSubPage';subPage.hidden=true;$('app').append(subPage);
+const closeSub=()=>{subPage.hidden=true;subPage.replaceChildren();render()};
+const openSub=(title,buildBody)=>{
+  const isDark=localStorage.getItem('htProfMode')=='dark';
+  subPage.classList.toggle('ps-dark',isDark);
+  const wrap=el('div','ps-wrap');
+  const hd=el('div','ps-head');
+  const bk=el('button','ps-back');bk.type='button';bk.innerHTML=HT_ICONS.svg('back',20);bk.setAttribute('aria-label','Wapas');bk.onclick=closeSub;
+  hd.append(bk,el('b','',title));
+  const bd=el('div','ps-body');
+  buildBody(bd,()=>openSub(title,buildBody));
+  wrap.append(hd,bd);
+  subPage.replaceChildren(wrap);
+  subPage.hidden=false;
+};
+
+function openRelPage(focusSlot){
+  openSub('Relationship',(bd,refresh)=>{
+    const rel=readLS('htRel',{}),cp=readLS('htCP',{});
+    const slots=[
+      {k:'couple',lbl:'Couple',cur:cp['@me']||rel.couple||'',tone:'couple'},
+      {k:'friend',lbl:'Friend',cur:rel.friend||'',tone:'friend'},
+      {k:'sister',lbl:'Sister',cur:rel.sister||'',tone:'sister'},
+      {k:'bro',lbl:'Bro',cur:rel.bro||'',tone:'bro'}
+    ];
+    let active=focusSlot||'couple';
+    const cards=el('div','ps-rel-grid');
+    const picker=el('div','ps-card-box');
+    const drawPicker=()=>{
+      const s=slots.find(x=>x.k==active)||slots[0];
+      const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
+      const rows=[el('h4','','Select '+s.lbl+' Partner')];
+      if(s.cur){
+        const rem=el('button','ps-row-btn danger');rem.type='button';
+        rem.innerHTML=HT_ICONS.svg('ban',17)+' <span>'+s.cur+' ko hatayein</span>';
+        rem.onclick=()=>{
+          if(s.k=='couple'){if(cp['@me'])delete cp[cp['@me']];delete cp['@me'];saveLS('htCP',cp)}
+          delete rel[s.k];saveLS('htRel',rel);refresh();
+        };
+        rows.push(rem);
+      }
+      pool.forEach(n=>{
+        const on=s.cur==n;
+        const b=el('button','ps-row-btn'+(on?' on':''));b.type='button';
+        b.innerHTML=`<span class="ps-mini-av">${n[0]}</span><span class="ps-row-tx"><b>${n}</b><small>ID: ${idOf(n)}</small></span><span class="ps-row-act">${on?HT_ICONS.svg('check',16):HT_ICONS.svg('plus',16)}</span>`;
+        b.onclick=()=>{
+          if(s.k=='couple'){cp['@me']=n;cp[n]='@me';saveLS('htCP',cp)}
+          rel[s.k]=n;saveLS('htRel',rel);refresh();
+        };
+        rows.push(b);
+      });
+      picker.replaceChildren(...rows);
+    };
+    slots.forEach(s=>{
+      const c=el('button','ps-rel-tile'+(active==s.k?' on':''));c.type='button';
+      c.innerHTML=`<span class="ps-rel-ic ${s.tone}">${s.cur?s.cur[0]:HT_ICONS.svg('plus',18)}</span><b>${s.lbl}</b><small>${s.cur||'Tap to add'}</small>`;
+      c.onclick=()=>{active=s.k;cards.querySelectorAll('.ps-rel-tile').forEach((el_,idx)=>el_.classList.toggle('on',slots[idx].k==active));drawPicker()};
+      cards.append(c);
+    });
+    drawPicker();
+    bd.append(cards,picker);
+  });
 }
+
+function openGuardPage(){
+  openSub('Guardian Knight',(bd,refresh)=>{
+    const g=readLS('htGuard',{name:''});
+    const hero=el('div','ps-hero-card');
+    hero.innerHTML=`<div class="ps-hero-ic">${HT_ICONS.svg('shield',28)}</div><div><b>${g.name?('Guardian: '+g.name):'No Guardian Selected'}</b><small>${g.name?('ID: '+idOf(g.name)+' · Active protection'):'Niche list se apna Guardian Knight chunein'}</small></div>`;
+    if(g.name){
+      const rm=el('button','ps-pill-btn danger','Remove');rm.type='button';
+      rm.onclick=()=>{saveLS('htGuard',{name:''});refresh()};
+      hero.append(rm);
+    }
+    const listBox=el('div','ps-card-box');
+    listBox.append(el('h4','','Choose Guardian Knight'));
+    const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
+    pool.forEach(n=>{
+      const on=g.name==n;
+      const b=el('button','ps-row-btn'+(on?' on':''));b.type='button';
+      b.innerHTML=`<span class="ps-mini-av">${n[0]}</span><span class="ps-row-tx"><b>${n}</b><small>ID: ${idOf(n)}</small></span><span class="ps-row-act">${on?HT_ICONS.svg('check',16):HT_ICONS.svg('shield',16)}</span>`;
+      b.onclick=()=>{saveLS('htGuard',{name:n});refresh()};
+      listBox.append(b);
+    });
+    bd.append(hero,listBox);
+  });
+}
+
+function openSettingsPage(){
+  openSub('Settings',(bd,refresh)=>{
+    const isDark=localStorage.getItem('htProfMode')=='dark';
+    const contact=readLS('htContact',{phone:typeof phone=='string'?phone:'',mail:typeof mail=='string'?mail:''});
+    const appBox=el('div','ps-card-box');
+    appBox.append(el('h4','','Account & Appearance'));
+
+    const mkOpt=(ic,title,sub,rightEl,onClick)=>{
+      const b=el('button','ps-set-row');b.type='button';
+      b.innerHTML=`<span class="ps-set-ic">${HT_ICONS.svg(ic,18)}</span><span class="ps-row-tx"><b>${title}</b><small>${sub}</small></span>`;
+      if(rightEl)b.append(rightEl);
+      if(onClick)b.onclick=onClick;
+      return b;
+    };
+    const editArr=el('span','ps-row-act');editArr.innerHTML=HT_ICONS.svg('chevron',17);
+    const themePill=el('span','ps-badge-pill',isDark?'Dark':'Light');
+    const langPill=el('span','ps-badge-pill',lang=='Hindi'?'Hindi':'Hinglish');
+
+    appBox.append(
+      mkOpt('pencil','Edit Profile','Photo, cover, naam aur bio badlein',editArr,()=>{closeSub();openEdit()}),
+      mkOpt(isDark?'moon':'sun','Theme Mode',isDark?'Dark mode chalu hai':'Light mode chalu hai',themePill,()=>{
+        const next=!subPage.classList.contains('ps-dark');
+        try{localStorage.setItem('htProfMode',next?'dark':'light')}catch(e){}
+        const profSec=$('profile');if(profSec)profSec.classList.toggle('np-dark',next);
+        refresh();
+      }),
+      mkOpt('compass','App Language','Abhi: '+(lang=='Hindi'?'Hindi':'Hinglish'),langPill,()=>{
+        lang=lang=='Hindi'?'Hinglish':'Hindi';
+        refresh();
+      })
+    );
+
+    const cntBox=el('div','ps-card-box');
+    cntBox.append(el('h4','','Contact Details'));
+    const phInp=el('input','pe-inp');phInp.type='tel';phInp.placeholder='Mobile number (10 digits)';phInp.maxLength=10;phInp.value=contact.phone||'';
+    const mlInp=el('input','pe-inp');mlInp.type='email';mlInp.placeholder='Gmail address';mlInp.value=contact.mail||'';
+    const msgEl=el('p','ps-note','');
+    const saveBtn=el('button','pe-save','Save Contact');saveBtn.type='button';
+    saveBtn.onclick=()=>{
+      const a=phInp.value.trim(),b=mlInp.value.trim();
+      if(a&&!/^\d{10}$/.test(a)){msgEl.textContent='Mobile number 10 ank ka likhein.';return}
+      if(b&&!/^\S+@gmail\.com$/i.test(b)){msgEl.textContent='Sahi Gmail address likhein.';return}
+      phone=a;mail=b;saveLS('htContact',{phone:a,mail:b});
+      msgEl.textContent='Contact save ho gaya ✓';
+    };
+    cntBox.append(phInp,mlInp,msgEl,saveBtn);
+
+    const aboutBox=el('div','ps-card-box');
+    aboutBox.append(el('h4','','About & Account'),el('p','ps-note','Ham Tum Live · Voice Chat & Social Rooms (ID: '+uidNo+')'));
+    const outBtn=el('button','ps-logout-btn');outBtn.type='button';
+    outBtn.innerHTML=HT_ICONS.svg('exit',18)+' Logout';
+    outBtn.onclick=()=>{
+      if(typeof window.htLogout=='function')window.htLogout();
+      else{try{localStorage.removeItem('htAuth')}catch(e){}location.reload()}
+    };
+    aboutBox.append(outBtn);
+    bd.append(appBox,cntBox,aboutBox);
+  });
+}
+
+function openFeedbackPage(){
+  openSub('Feedback',(bd,refresh)=>{
+    const cats=['Feature','Bug','Design','Other'];
+    let selCat='Feature';
+    const saved=readLS('htFeedback',[]);
+    const box=el('div','ps-card-box');
+    box.append(el('h4','','Send Feedback'));
+    const chips=el('div','pe-chips');
+    cats.forEach(c=>{
+      const b=el('button','pe-chip'+(selCat==c?' on':''),c);b.type='button';
+      b.onclick=()=>{selCat=c;chips.querySelectorAll('.pe-chip').forEach((x,i)=>x.classList.toggle('on',cats[i]==selCat))};
+      chips.append(b);
+    });
+    const inp=el('textarea','pe-inp');inp.rows=4;inp.maxLength=200;inp.placeholder='Apna sujhav ya samasya yahan likhein...';
+    const note=el('p','ps-note','');
+    const sub=el('button','pe-save','Submit Feedback');sub.type='button';
+    sub.onclick=()=>{
+      const t=inp.value.trim();if(!t){note.textContent='Pehle feedback likhein.';return}
+      const arr=Array.isArray(saved)?saved:[];
+      arr.unshift({cat:selCat,t,at:Date.now()});
+      saveLS('htFeedback',arr.slice(0,20));
+      refresh();
+    };
+    box.append(chips,inp,note,sub);
+    bd.append(box);
+    if(Array.isArray(saved)&&saved.length){
+      const hist=el('div','ps-card-box');
+      hist.append(el('h4','','Submitted Feedback ('+saved.length+')'));
+      saved.slice(0,8).forEach(it=>{
+        const row=el('div','ps-fb-item');
+        row.append(el('small','',it.cat||'Feedback'),el('p','',it.t));
+        hist.append(row);
+      });
+      bd.append(hist);
+    }
+  });
+}
+
+function openVIPPage(){
+  openSub('VIP Center',(bd,refresh)=>{
+    const list=[
+      ['Ankur',140],['Sitara',45],['Heera',195],['Shola',12],['Titli',285],
+      ['Sher',30],['Dragon',165],['Samrat',260],['Rocket King',335]
+    ];
+    const hero=el('div','ps-hero-card');
+    hero.innerHTML=`<div class="ps-hero-ic">${HT_ICONS.svg('crown',28)}</div><div><b>${vipOn?('VIP Level '+vip+' Active'):'VIP Normal'}</b><small>${vipOn?'Entry & profile VIP badge active hai':'Neeche se VIP level select karke try karein'}</small></div>`;
+    if(vipOn){
+      const off=el('button','ps-pill-btn danger','Turn Off');off.type='button';
+      off.onclick=()=>{if(typeof htRemoveVip=='function')htRemoveVip();else{vipOn=false;profile()}refresh()};
+      hero.append(off);
+    }
+    const grid=el('div','ps-vip-grid');
+    list.forEach(([nm,hue],i)=>{
+      const lv=i+1,on=vipOn&&vip==lv;
+      const b=el('button','ps-vip-card'+(on?' on':''));b.type='button';
+      b.style.setProperty('--vh',hue);
+      b.innerHTML=`<span class="ps-vip-ic">${HT_ICONS.svg('crown',20)}</span><b>VIP ${lv}</b><small>${nm}</small><span class="ps-vip-tag">${on?'Active ✓':'Apply'}</span>`;
+      b.onclick=()=>{
+        if(typeof htApplyVip=='function')htApplyVip(lv);
+        else{vip=lv;vipOn=true;frame=0;profile()}
+        refresh();
+      };
+      grid.append(b);
+    });
+    bd.append(hero,grid);
+  });
+}
+
+function pickRel(slot){openRelPage(slot)}
 
 function render(){
   const info=readLS('htMe',{});
@@ -372,7 +573,7 @@ function render(){
   const guard=readLS('htGuard',{});
   const gdChip=el('button','np-gdchip');gdChip.innerHTML=HT_ICONS.svg('shield',13)+' '+(guard.name?('Guardian: '+guard.name):'Guardian Knight');
   gdChip.type='button';
-  gdChip.onclick=()=>openGuard();
+  gdChip.onclick=openGuardPage;
   chips.append(gdChip);
 
   const stats=el('div','np-stats');
@@ -414,27 +615,7 @@ function render(){
   relBox.append(rhd,slots);
 
   const ic=(k)=>HT_ICONS.svg(k,20);
-  const openGuard=()=>{
-    const g=readLS('htGuard',{name:''});
-    const pool=[...new Set(['Priya','Neha','Simran','Ravi','Aman',...rooms.flatMap(r=>r.seats).filter(Boolean).filter(x=>x!=me)])];
-    const items=[el('p','',g.name?('Aapka Guardian: '+g.name):'Apna Guardian Knight chunein!')];
-    if(g.name)items.push(btn('✕ '+g.name+' hatayein',()=>{saveLS('htGuard',{name:''});$('sheet').hidden=true;render()},'rb'));
-    pool.forEach(n=>items.push(btn((g.name==n?'✓ ':'')+n+'  (ID: '+idOf(n)+')',()=>{saveLS('htGuard',{name:n});$('sheet').hidden=true;render();sheet('Guardian Knight',[el('p','',n+' ab aapke Guardian Knight hain!')])},'rb')));
-    sheet('Guardian Knight',items);
-  };
-  const openFB=()=>{
-    const inp=el('input','pe-inp');inp.placeholder='Apna sujhav ya feedback likhein...';inp.maxLength=200;
-    const saved=readLS('htFeedback',[]);
-    const rows=[el('p','','Hamein batayein app kaisi lagi ya kya naya chahiye!'),inp,btn('Feedback Bhejein',()=>{
-      const t=inp.value.trim();if(!t)return;
-      const arr=Array.isArray(saved)?saved:[];arr.unshift({t,at:Date.now()});saveLS('htFeedback',arr.slice(0,20));
-      sheet('Thank You!',[el('p','','Aapka feedback save ho gaya hai ✓')]);
-    },'rb')];
-    if(Array.isArray(saved)&&saved.length)rows.push(el('p','','Pichla feedback: "'+saved[0].t+'"'));
-    sheet('Feedback',rows);
-  };
-
-  /* Menu Grid (4x2) with crisp SVG icons */
+  /* Menu Grid (4x2) with crisp SVG icons — each opens a dedicated full page */
   const menuGrid=el('div','vp-menu-grid');
   const mkTile=(k,lbl,onClick,opts={})=>{
     const b=el('button','vp-gbtn'+(opts.tone?' '+opts.tone:''));b.type='button';
@@ -449,11 +630,11 @@ function render(){
     mkTile('wallet','Wallet',()=>feature('Wallet'),{tone:'t-amber',badge:String(typeof coins=='number'?coins:0)}),
     mkTile('bag','Bag',()=>feature('My Bag'),{tone:'t-violet'}),
     mkTile('store','Store',()=>feature('Store'),{tone:'t-pink',dot:true}),
-    mkTile('heart','Relationship',()=>pickRel('couple','Couple'),{tone:'t-rose'}),
+    mkTile('heart','Relationship',()=>openRelPage('couple'),{tone:'t-rose'}),
     mkTile('image','Moment',()=>show('moment'),{tone:'t-cyan'}),
-    mkTile('shield','Guardian',openGuard,{tone:'t-indigo'}),
-    mkTile('settings','Setting',()=>feature('Settings'),{tone:'t-slate'}),
-    mkTile('feedback','Feedback',openFB,{tone:'t-emerald'})
+    mkTile('shield','Guardian',openGuardPage,{tone:'t-indigo'}),
+    mkTile('settings','Setting',openSettingsPage,{tone:'t-slate'}),
+    mkTile('feedback','Feedback',openFeedbackPage,{tone:'t-emerald'})
   );
 
   const vipProfile=el('div','vp-profile');
@@ -482,7 +663,7 @@ function render(){
   const dArr=el('i');dArr.innerHTML=HT_ICONS.svg('chevron',16);
   diamondCard.append(dTit,dSub,dArr);
 
-  const vipCard=el('button','vp-vip');vipCard.type='button';vipCard.onclick=()=>feature('VIP');
+  const vipCard=el('button','vp-vip');vipCard.type='button';vipCard.onclick=openVIPPage;
   const vTit=el('b');vTit.innerHTML=HT_ICONS.svg('crown',15)+' VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1));
   const vSub=el('span','','VIP benefits');
   const vArr=el('i');vArr.innerHTML=HT_ICONS.svg('chevron',16);
@@ -498,6 +679,14 @@ function render(){
 }
 
 window.renderNewProfile=render;
+const f31=feature;
+feature=function(t){
+  if(t=='Settings')return openSettingsPage();
+  if(t=='VIP')return openVIPPage();
+  if(t=='Feedback')return openFeedbackPage();
+  if(t=='CP')return openRelPage('couple');
+  return f31(t);
+};
 const p0=profile;profile=function(){p0();render()};
 if($('shop'))new MutationObserver(()=>{if($('shop').hidden)render()}).observe($('shop'),{attributes:true,attributeFilter:['hidden']});
 render();
