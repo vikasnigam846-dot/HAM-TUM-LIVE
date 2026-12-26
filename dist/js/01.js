@@ -5,6 +5,18 @@ let me='Aap',tab='Live',land='Trend',cur;
 const rooms=[['Priya','India','Live',17],['Sham ki chai','India','Voice',14],['Dosti adda','Egypt','Live',12],['Gaane sunao','India','PK',8],['Night talks','Russia','Call',8],['Antakshari','India','Voice',5]].map(([n,l,t,v])=>({n,l,t,v,pin:'',seats:[n,'Ravi',null,null,null,null,null,null],chat:[['Ravi','Namaste sabko 👋']]}));
 rooms[4].pin='1234';rooms[4].n='Night talks (PIN 1234)';
 function show(id){document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id==id));$('nav').hidden=id=='splash'||id=='room';navDraw()}
+function appBack(){
+  if($('modal').style.display=='grid'){$('modal').style.display='none';return true}
+  if(!$('sheet').hidden){$('sheet').hidden=true;return true}
+  if($('room').classList.contains('on')){show('home');home();return true}
+  if($('msgs').classList.contains('on')&&open){open=null;inbox();return true}
+  if(!$('home').classList.contains('on')){show('home');home();return true}
+  return false;
+}
+window.htBack=appBack;
+document.addEventListener('backbutton',e=>{if(appBack())e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'||e.key=='BrowserBack'){if(appBack())e.preventDefault()}});
+window.addEventListener('popstate',()=>appBack());
 function ask(text,done){$('qtext').textContent=text;$('ans').value='';$('modal').style.display='grid';$('ans').focus();$('ask').onsubmit=e=>{e.preventDefault();$('modal').style.display='none';done($('ans').value.trim())}}
 $('no').onclick=()=>$('modal').style.display='none';
 function chips(id,list,sel,pick){$(id).replaceChildren(...list.map(x=>{const b=el('button',x==sel?'sel':'',x);b.onclick=()=>pick(x);return b}))}
