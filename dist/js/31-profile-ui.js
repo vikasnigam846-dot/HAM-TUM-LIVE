@@ -500,8 +500,14 @@ function render(){
 
   const vipProfile=el('div','vp-profile');
   const vpTop=el('div','vp-top');
+  const coverHero=el('div','vp-cover');
+  if(info.cover)coverHero.style.backgroundImage=`linear-gradient(180deg,#0002,#0004),url("${info.cover}")`;
+  else coverHero.style.backgroundImage='linear-gradient(135deg,#351547,#e85b9d 52%,#ffb978)';
+  const coverTools=el('div','vp-cover-tools');
+  const backBtn=el('button','vp-cover-btn','‹');backBtn.type='button';backBtn.onclick=()=>show('home');
+  const coverEdit=el('button','vp-cover-btn','📷 Edit Cover');coverEdit.type='button';coverEdit.onclick=openEdit;
+  coverTools.append(backBtn,coverEdit,pencil);coverHero.append(coverTools);
   pencil.className='vp-edit';
-  vpTop.append(pencil);
   const avatarWrap=el('div','vp-avatar-wrap');
   av.classList.add('vp-avatar');
   avatarWrap.append(av,el('span','vp-online-dot'));
@@ -516,12 +522,17 @@ function render(){
   const walletOpen=el('button','vp-wallet-open','Open VIP Wallet  →');walletOpen.type='button';walletOpen.onclick=()=>feature('Wallet');
   walletCopy.append(walletOpen);
   walletCard.append(walletCoin,walletCopy,el('b','vp-amount','🪙 '+(typeof coins=='number'?coins:0)));
+  const diamondCard=el('button','vp-diamond');diamondCard.type='button';diamondCard.onclick=()=>feature('Wallet');
+  diamondCard.append(el('b','','💎 Diamond'),el('span','','0'),el('i','','›'));
+  const balances=el('div','vp-balances');balances.append(walletCard,diamondCard);
+  const familyBand=el('button','vp-family');familyBand.type='button';familyBand.onclick=openFamily;
+  familyBand.append(el('span','vp-family-icon','👑'),el('span','vp-family-copy',fam.name||'Family · Sweet Home'),el('span','vp-family-view','View ›'));
 
   const community=el('div','vp-community');
   community.append(el('h3','','Room and Community'));
   const extras=el('div','vp-extras');extras.append(myRoomCard,two,famCard);
   community.append(extras);
-  vipProfile.append(vpTop,walletCard,relBox,groups,community);
+  vipProfile.append(coverHero,vpTop,balances,familyBand,relBox,groups,community);
   root.replaceChildren(vipProfile);
   if(window.svgaFr?.sync)window.svgaFr.sync();
   const pbg=readLS('htPBG',{});
