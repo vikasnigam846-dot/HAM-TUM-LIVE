@@ -48,11 +48,11 @@ const mkAvatar=()=>new Promise(res=>{const c=el('canvas');c.width=c.height=48;co
 const drawBase=()=>{const gr=g.createLinearGradient(0,0,48,48);gr.addColorStop(0,'#00d4ff');gr.addColorStop(1,'#e8336d');g.fillStyle=gr;g.fillRect(0,0,48,48);
 g.fillStyle='#fff';g.font='800 22px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(((typeof me=='string'&&me)||'A')[0].toUpperCase(),24,25)};
 if(typeof photo=='string'&&photo){const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,48,48);res(c)};im.onerror=()=>{drawBase();res(c)};im.src=photo}else{drawBase();res(c)}});
-const mkText=()=>{const c=el('canvas');c.width=356;c.height=27;const g=c.getContext('2d');
-g.font='800 18px system-ui,sans-serif';g.textBaseline='middle';g.textAlign='left';
+const mkText=()=>{const c=el('canvas');c.width=520;c.height=46;const g=c.getContext('2d');
+g.font='800 36px system-ui,sans-serif';g.textBaseline='middle';g.textAlign='left';
 const label=((typeof me=='string'&&me)||'Aap')+' room mein aaye ✨';
-g.shadowColor='rgba(0,20,30,0.88)';g.shadowBlur=4;g.shadowOffsetY=1;g.fillStyle='#ffffff';
-g.strokeStyle='rgba(8,22,32,0.92)';g.lineWidth=3.5;g.lineJoin='round';g.strokeText(label,6,14,344);g.fillText(label,6,14,344);return c};
+g.shadowColor='rgba(0,20,30,0.88)';g.shadowBlur=6;g.shadowOffsetY=2;g.fillStyle='#ffffff';
+g.strokeStyle='rgba(8,22,32,1)';g.lineWidth=5.5;g.lineJoin='round';g.strokeText(label,8,24,500);g.fillText(label,8,24,500);return c};
 const dyn=async()=>({Avatar:await mkAvatar(),test:mkText()});
 
 let live,run=0;

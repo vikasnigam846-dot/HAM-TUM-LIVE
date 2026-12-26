@@ -16,7 +16,7 @@ $('grid').replaceChildren(...list.map((r,i)=>{const c=el('button','c');c.style.b
 if(!list.length)$('grid').append(el('p','','Yahan abhi koi room nahi. + Room se banayein.'))}
 function say(n,t){cur.chat.push([n,t]);draw()}
 function draw(){$('title').textContent=cur.n;$('lock').textContent=cur.pin?'🔒 Locked':'🔓 Lock room';
-$('seats').replaceChildren(...cur.seats.map((s,i)=>{const b=el('button','seat'+(s?' full':''));b.append(el('b',s==me&&frame?'f'+frame:'',s?s[0]:'+'),el('span','',s?(s==me&&vipOn?'VIP'+vip+' ':'')+s:'Seat '+(i+1)));if(s==me&&photo){const a=b.firstChild;a.textContent='';paint(a);a.style.backgroundSize='cover'}b.onclick=()=>{if(s&&s!=me)return;const at=cur.seats.indexOf(me);if(at>-1)cur.seats[at]=null;if(!s)cur.seats[i]=me;say(me,s?'seat chhod di':`seat ${i+1} par baith gaye`)};return b}));
+$('seats').replaceChildren(...cur.seats.map((s,i)=>{const b=el('button','seat'+(s?' full':''));b.append(el('b',s==me&&frame?'f'+frame:'',s?s[0]:'+'),el('span','',s?(s==me&&vipOn?'VIP'+vip+' ':'')+s:'Seat '+(i+1)));if(s==me&&photo){const a=b.firstChild;a.textContent='';paint(a);a.style.backgroundSize='cover'}b.onclick=()=>{if(s&&s!=me)return;if(s==me)return;const at=cur.seats.indexOf(me);if(at>-1)cur.seats[at]=null;cur.seats[i]=me;draw();say(me,`seat ${i+1} par baith gaye`)};return b}));
 $('chat').replaceChildren(...cur.chat.map(([n,t])=>{const p=el('p');p.append(el('span','',n+': '),t);return p}));$('chat').scrollTop=1e9}
 function enter(r){cur=r;show('room');draw()}
 $('bf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>$('banner').style.backgroundImage=`url(${r.result})`;r.readAsDataURL(f)};
@@ -409,8 +409,14 @@ const ctl=el('div','vc'),sk=el('input'),tm=el('span','vt','0:00 / 0:00'),r1=el('
 sk.type='range';sk.min=0;sk.max=1000;sk.value=0;sk.setAttribute('aria-label','Video timing');vv.type='range';vv.min=0;vv.max=100;vv.value=80;vv.setAttribute('aria-label','Video volume');
 const bBack=btn('⏪ 10',()=>vSeekBy(-10),'mpb'),bPlay=btn('⏸',()=>vToggle(),'mpb'),bFwd=btn('10 ⏩',()=>vSeekBy(10),'mpb'),bMute=btn('🔊',()=>vMute(),'mpb'),bSpd=btn('1x',()=>vSpeed(),'mpb'),bHd=btn('HD',()=>vHd(),'mpb'),bFs=btn('⛶',()=>vFull(),'mpb');
 r1.append(bBack,bPlay,bFwd,tm);r2.append(bMute,vv,bSpd,bHd,bFs);ctl.append(sk,r1,r2);ctl.hidden=true;ytWrap.append(ytBar,yfr,warn,ctl);med.append(mpRow,ytWrap);$('chat').before(med);
-const mini=el('div'),miniTxt=el('span','grow');mini.id='mini';mini.hidden=true;mini.append(miniTxt,btn('Wapas',()=>{show('room');draw()},'go'),btn('✕',()=>exitMini(),'pill'));$('app').insertBefore(mini,$('sheet'));
-function updateMini(id){mini.hidden=!(miniRoom&&id!='room'&&id!='splash');if(!mini.hidden)miniTxt.textContent='🎤 '+miniRoom.n.slice(0,18)+(mpl.mode&&mpl.playing?' · 🎵':'')+(yt.id?' · ▶️':'')}
+const mini=el('div'),miniTxt=el('span','grow');mini.id='mini';mini.hidden=true;
+const miniLive=el('span','mini-live','LIVE');
+const miniWave=el('span','mini-wave');
+for(let i=0;i<4;i++)miniWave.append(el('i'));
+mini.append(miniLive,miniWave,miniTxt,btn('Wapas',()=>{show('room');draw()},'go'),btn('✕',()=>exitMini(),'pill'));
+mini.onclick=(e)=>{if(miniRoom){e.preventDefault();show('room');draw()}};
+$('app').insertBefore(mini,$('sheet'));
+function updateMini(id){mini.hidden=!(miniRoom&&id!='room'&&id!='splash');if(!mini.hidden){const nm=(miniRoom&&miniRoom.n)||'Room';mini.dataset.letter=(nm.trim()[0]||'R').toUpperCase();miniTxt.textContent='🎤 '+nm.slice(0,18)+(mpl.mode&&mpl.playing?' · 🎵':'')+(yt.id?' · ▶️':'')}}
 function mpUpdate(){mpRow.hidden=!mpl.mode;mpName.textContent='🎵 '+mpl.name+(mpl.list.length>1?` (${mpl.i+1}/${mpl.list.length})`:'');mpPlay.textContent=mpl.playing?'⏸':'▶';mpNext.hidden=mpl.list.length<2;ytWrap.hidden=!yt.id;updateMini(curId())}
 function stopMusic2(){clearInterval(mpl.tm);if(mpl.au){mpl.au.onended=null;mpl.au.pause();URL.revokeObjectURL(mpl.au.src)}mpl={mode:'',name:'',au:null,list:[],i:0,tm:null,playing:false};mpUpdate()}
 let vk='',vState={t:0,d:0,vol:80,muted:false,playing:false,speed:1,hd:true},ytHeard=false,ytTimer=null,ytWarnT=null,seeking=false;
@@ -450,7 +456,8 @@ sheet('🎬 Video',[T('📁 Phone se video chunein (yeh hamesha chalti hai):'),f
 function musicSheet2(){const f=el('input');f.type='file';f.accept='audio/*';f.multiple=true;f.onchange=()=>{if(f.files.length){const fl=[...f.files];hideS();playFiles(fl)}};
 sheet('🎵 Music',[T(mpl.mode?'Abhi: '+mpl.name:'Abhi koi music nahi'),T('Phone se apne gaane chunein (mp3, m4a, wav). Kai gaane ek saath chun sakte hain:'),f,T('Ya built-in dhun chunein:'),...TRK.map((t,k)=>btn(t.n,()=>{hideS();startTrack(k)},'rb')),btn('🎬 Video / YouTube',ytSheet,'rb'),btn('⏹ Music band karein',()=>{stopMusic2();hideS();say('System','Music band kar diya')},'rb')])}
 function settings2(){const a=adm2(),row=(t,fn,ao)=>btn(t+(ao&&!a?' (sirf admin)':''),()=>ao&&!a?say('System','Yeh option sirf admin ke liye hai'):fn(),'rb');
-sheet('⚙️ Room settings',[row('🎮 Games',gameSheet),row('🎵 Music',musicSheet2),row('🎬 Video / YouTube',ytSheet),row('🎨 Themes',themeSheet,1),row('💺 Seats',seatSheet,1),row('👮 Admin',adminSheet,1),row('🧹 Chat clear',clearChat,1),row(cur.mute?'🔊 Room unmute':'🔇 Room mute',toggleMute,1),el('small','',a?'Aap is room ke admin hain.':'Admin options ke liye "+ Room" se apna room banayein.')])}
+const _gs=typeof gameSheet==='function'?gameSheet:window.gameSheet,_ms=typeof musicSheet2==='function'?musicSheet2:window.musicSheet2,_yt=typeof ytSheet==='function'?ytSheet:window.ytSheet,_th=typeof themeSheet==='function'?themeSheet:window.themeSheet,_ss=typeof seatSheet==='function'?seatSheet:window.seatSheet,_as=typeof adminSheet==='function'?adminSheet:window.adminSheet,_cc=typeof clearChat==='function'?clearChat:window.clearChat,_tm=typeof toggleMute==='function'?toggleMute:window.toggleMute;
+sheet('⚙️ Room settings',[row('🎮 Games',_gs),row('🎵 Music',_ms),row('🎬 Video / YouTube',_yt),row('🎨 Themes',_th,1),row('💺 Seats',_ss,1),row('👮 Admin',_as,1),row('🧹 Chat clear',_cc,1),row((cur&&cur.mute)?'🔊 Room unmute':'🔇 Room mute',_tm,1),el('small','',a?'Aap is room ke admin hain.':'Admin options ke liye "+ Room" se apna room banayein.')])}
 /* ---- message bar: options sit beside the (smaller) text box ---- */
 const fb=(k,label,fn)=>{const b=el('button','fb');b.type='button';b.innerHTML=icon(k);b.setAttribute('aria-label',label);b.title=label;b.onclick=()=>fn();return b};
 $('msg').after(fb('Gift','Gift',()=>giftSheet()),fb('Message','Private message',()=>privSheet()),fb('Game','Game',()=>gameSheet()),fb('Music','Music',musicSheet2),fb('YouTube','Video aur YouTube',ytSheet),fb('Settings','Room settings',settings2));
@@ -465,3 +472,28 @@ const sh40=show;show=function(id){if(id=='room'){if(miniRoom&&miniRoom!==cur)lea
 mpUpdate();
 }
 
+
+/* Mobile/Android back button: go back instead of exiting */
+(()=>{
+  const q=id=>document.getElementById(id);
+  const push=()=>{try{history.pushState({ht:1},'')}catch(e){}};
+  const back=()=>{
+    const modal=q('modal'); if(modal && modal.style.display==='grid'){ modal.style.display='none'; return true; }
+    const dm=q('durModal'); if(dm && !dm.hidden){ dm.hidden=true; try{dm.replaceChildren()}catch(e){} return true; }
+    const sheet=q('sheet'); if(sheet && !sheet.hidden){ sheet.hidden=true; return true; }
+    const shop=q('shop'); if(shop && !shop.hidden){ shop.hidden=true; try{typeof profile==='function'&&profile()}catch(e){} return true; }
+    const on=document.querySelector('.s.on')?.id;
+    if(on==='room'){ try{q('back')?.click()}catch(e){} return true; }
+    if(on==='msgs'){ if(typeof open!=='undefined' && open){ open=null; try{typeof inbox==='function'&&inbox()}catch(e){} return true; } }
+    if(on && on!=='home' && on!=='splash'){ try{typeof show==='function'&&show('home'); typeof home==='function'&&home();}catch(e){} return true; }
+    return false;
+  };
+  try{history.replaceState({ht:1},''); push();}catch(e){}
+  let allowExit=false;
+  addEventListener('popstate',()=>{
+    if(allowExit) return;
+    const handled=back();
+    if(handled){ push(); }
+    else { allowExit=true; try{history.back()}catch(e){allowExit=false; push();} }
+  });
+})();

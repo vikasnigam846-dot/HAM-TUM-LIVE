@@ -115,22 +115,25 @@
   overflow:hidden;
 }
 #shop .item .pv{
-  width:104px;
-  height:104px;
-  margin:14px auto 24px;
+  width:64px;
+  height:64px;
+  margin:10px 0 10px 8px;
   border-radius:50%;
   position:relative;
   background:#e8336d center/cover;
   color:#fff;
   display:grid;
   place-items:center;
-  font:800 40px system-ui;
+  font:800 24px system-ui;
   flex-shrink:0;
+  overflow:hidden;
 }
 #shop .item .pv .sv,
 #shop .item .pv .sv-anim{
-  width:142%!important;
-  height:142%!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:50%;
 }
 #shop .item .epv{
   width:100%;
@@ -142,6 +145,12 @@
   overflow:hidden;
   background:linear-gradient(135deg,#120d21,#251942);
   flex-shrink:0;
+}
+#shop .item .epv img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:18px;
 }
 #shop .vtag{
   position:absolute;
