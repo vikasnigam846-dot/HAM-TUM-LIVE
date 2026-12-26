@@ -12,7 +12,7 @@ v.play().catch(()=>{if(live!=w)return;v.muted=true;v.play().catch(done)})}
 window.goddessEntry={stop,off(){S.on=false;keep();$('shop')?.querySelector('.goddess-entry')?.remove()}};
 const e0=enter;enter=function(r){checkExp();stop();e0(r);if(S.on){window.lv2?.stop();window.vip9?.stop();window.vapLambo?.stop();window.entryNew?.stop();play()}};
 $('back').addEventListener('click',stop);
-const otherOff=()=>{window.lv2?.off();window.vip9?.off();window.vapLambo?.off();window.entryNew?.off?.()};
+const otherOff=()=>{window.lv2?.off();window.vip9?.off();window.vapLambo?.off();window.entryNew?.off?.();window.videoEntry?.off?.()};
 const pvThumb=()=>{const im=el('img');im.src='assets/goddess-entry.jpg';im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;object-position:center 25%';return im};
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.goddess-entry')||body.querySelector('.bal'))return;
 checkExp();const view=shop.dataset.view||'shop';if(view=='bag'&&!S.own)return;

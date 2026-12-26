@@ -205,7 +205,7 @@ mountVAP({
   seekSec:1.5,
   cfg:{url:'assets/vap/emerald-lambo.mp4',videoW:1136,videoH:1632,w:750,h:1624,rgb:[0,0,750,1624],alpha:[754,0,375,812]},
   stopOthers:()=>{window.lv2?.stop();window.vip9?.stop();window.goddessEntry?.stop();window.entryNew?.stop()},
-  offOthers:()=>{window.lv2?.off();window.vip9?.off();window.goddessEntry?.off();window.entryNew?.off?.()}
+  offOthers:()=>{window.lv2?.off();window.vip9?.off();window.goddessEntry?.off();window.entryNew?.off?.();window.videoEntry?.off?.()}
 });
 
 /* 2. Ice Wolf VIP2 Join (Horizontal FloatingJoin tab — independent from Entry!) */

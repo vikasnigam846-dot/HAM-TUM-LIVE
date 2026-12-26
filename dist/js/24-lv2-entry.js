@@ -23,7 +23,7 @@ const step=t=>{if(id!=run)return;const n=Math.floor(Math.max(0,t-t0)*m.fps/1000)
 const e0=enter;enter=function(r){checkExp();e0(r);if(S.on){window.vip9?.stop();window.vapLambo?.stop();window.goddessEntry?.stop();window.entryNew?.stop();play()}else stop()};
 window.lv2={stop,off(){S.on=false;keep();$('shop')?.querySelector('.lv2')?.remove()}};
 $('back').addEventListener('click',stop);
-const otherOff=()=>{window.vip9?.off();window.vapLambo?.off();window.goddessEntry?.off();window.entryNew?.off?.()};
+const otherOff=()=>{window.vip9?.off();window.vapLambo?.off();window.goddessEntry?.off();window.entryNew?.off?.();window.videoEntry?.off?.()};
 const pvThumb=()=>{const d=el('div');d.style.cssText='width:100%;height:100%;display:grid;place-items:center';load().then(m=>{const k=canvas(m);k.style.cssText='max-width:100%;max-height:100%;object-fit:contain';paint(k.getContext('2d'),m,45);d.append(k)}).catch(()=>d.textContent='🎬');return d};
 function card(){const shop=$('shop'),body=shop.querySelector('.sbody');if(!body||body.querySelector('.lv2')||body.querySelector('.bal'))return;
 checkExp();const view=shop.dataset.view||'shop';if(view=='bag'&&!S.own)return;
