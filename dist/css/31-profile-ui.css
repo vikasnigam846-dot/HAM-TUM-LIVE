@@ -882,3 +882,15 @@ textarea.pe-inp{resize:none;min-height:76px}
 #shop .sf-card .pv canvas.sv,#shop .sf-card .pv .sv-anim{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:fill!important;border-radius:50%!important;pointer-events:none;z-index:2}
 /* Single tall, narrower VIP card in place of the Wallet card */
 .vp-balances{display:flex;justify-content:center;margin:0 0 14px}.vp-diamond{width:70%;max-width:320px;height:126px!important;min-height:126px!important;margin:0 auto;padding:18px 20px;align-items:center;text-align:center;justify-content:center;border-radius:20px;font-size:18px}.vp-diamond>b{font-size:20px!important}.vp-diamond>span{font-size:14px}.vp-diamond>i{top:50%;right:14px;transform:translateY(-50%)}
+/* Slightly narrower cover and gently compact profile controls */
+.vp-cover{margin-left:8px!important;margin-right:8px!important;border-radius:0 0 24px 24px!important;height:270px!important}
+.vp-cover-tools{left:14px!important;right:14px!important}
+.vp-profile{padding-left:16px!important;padding-right:16px!important}
+.vp-diamond{width:66%!important;height:116px!important;min-height:116px!important}
+.vp-avatar-wrap{width:136px!important;height:136px!important}
+.np-rel{padding:13px 12px!important;margin-bottom:13px!important}
+.np-rcir{width:46px!important;height:46px!important}
+.np-couple-pair .np-rcir{width:37px!important;height:37px!important}
+.np-grp{border-radius:15px!important}
+.np-mrow{padding:12px 13px!important;font-size:13.5px!important}
+.vp-identity .np-chips{gap:6px!important}.vp-identity .np-gchip,.vp-identity .np-lvchip,.vp-identity .np-gdchip{padding:6px 9px!important;font-size:11px!important}
