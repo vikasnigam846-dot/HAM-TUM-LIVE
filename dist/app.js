@@ -2869,6 +2869,18 @@ const openSub=(title,buildBody)=>{
 function openRelPage(focusSlot){
   openSub('Relationship',(bd,refresh)=>{
     const rel=readLS('htRel',{}),cp=readLS('htCP',{});
+    const currentCp=cp['@me']||rel.couple||'';
+    let cpHero=null;
+    if(currentCp){
+      cpHero=el('div','ps-cp-hero');
+      const pair=el('div','ps-cp-pair');
+      const myPhoto=readLS('htMe',{}).photo||'';
+      const meAv=el('span','ps-cp-avatar',myPhoto?'':(me||'A')[0]);
+      const partnerAv=el('span','ps-cp-avatar',currentCp[0]||'?');
+      if(myPhoto)meAv.style.backgroundImage=`url("${myPhoto}")`;
+      pair.append(meAv,el('span','ps-cp-heart','♥'),partnerAv);
+      cpHero.append(el('small','','YOUR COUPLE'),pair,el('b','',me+'  ❤  '+currentCp),el('span','ps-cp-level','Couple · Connected'));
+    }
     const slots=[
       {k:'couple',lbl:'Couple',cur:cp['@me']||rel.couple||'',tone:'couple'},
       {k:'friend',lbl:'Friend',cur:rel.friend||'',tone:'friend'},
@@ -2910,6 +2922,7 @@ function openRelPage(focusSlot){
       cards.append(c);
     });
     drawPicker();
+    if(cpHero)bd.append(cpHero);
     bd.append(cards,picker);
   });
 }
@@ -3249,8 +3262,8 @@ function render(){
   diamondCard.append(dTit,dSub,dArr);
 
   const vipCard=el('button','vp-vip');vipCard.type='button';vipCard.onclick=openVIPPage;
-  const vTit=el('b');vTit.innerHTML=HT_ICONS.svg('crown',15)+' VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1));
-  const vSub=el('span','','VIP benefits');
+  const vTit=el('b');vTit.innerHTML=HT_ICONS.svg('crown',15)+' VIP Center';
+  const vSub=el('span','','Level '+(info.vipLevel||(typeof vip=='number'?vip:1))+' · View styles');
   const vArr=el('i');vArr.innerHTML=HT_ICONS.svg('chevron',16);
   vipCard.append(vTit,vSub,vArr);
 

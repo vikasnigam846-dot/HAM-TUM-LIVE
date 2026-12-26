@@ -3760,3 +3760,11 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 #sheet .yt-search{width:100%;min-height:44px;margin:8px 0;padding:10px 13px;border:1px solid #444052;border-radius:14px;background:#1c1b27;color:#fff;font:600 14px system-ui;outline:none}
 #sheet .yt-search:focus{border-color:#ec4899;box-shadow:0 0 0 3px #ec489933}
 #sheet .yt-search-open{display:block;width:100%;margin:5px 0 10px;padding:11px 14px;border:1px solid #ffb5d6;border-radius:14px;background:linear-gradient(110deg,#ff4f91,#c65cff,#ff8068);color:#fff;text-align:center;font-weight:800;text-decoration:none}
+/* Relationship subpage shows the couple dashboard only after a CP is active */
+.ps-cp-hero{position:relative;overflow:hidden;display:grid;justify-items:center;gap:9px;margin:0 0 14px;padding:16px 14px 18px;border:1px solid #f1c6e0;border-radius:24px;background:radial-gradient(circle at 50% 28%,#fff8ff 0,#ffe7f5 38%,transparent 68%),linear-gradient(135deg,#fae3ff,#ece6ff 55%,#ffe8f0);color:#38234d;text-align:center;box-shadow:0 8px 24px #c85bbb20}
+.ps-cp-hero>small{padding:5px 15px;border-radius:99px;background:linear-gradient(100deg,#ffd58b,#fff0bd);color:#774518;font-size:12px;font-weight:900;letter-spacing:.5px}
+.ps-cp-pair{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0}
+.ps-cp-avatar{width:68px;height:68px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ed7cca,#8d76f8) center/cover;color:#fff;font-size:24px;font-weight:850;box-shadow:0 0 0 3px #e8ad51,0 5px 14px #7a407d33}
+.ps-cp-heart{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff71b5,#bb54eb);color:white;font-size:23px;box-shadow:0 4px 12px #d84a994d}
+.ps-cp-hero>b{font-size:18px}.ps-cp-level{border-radius:99px;padding:6px 14px;background:#fff;color:#994b9c;font-size:12px;font-weight:800}
+.ps-dark .ps-cp-hero{border-color:#57345d;background:radial-gradient(circle at 50% 28%,#41234c 0,#2b1d3d 48%,transparent 75%),linear-gradient(135deg,#24162f,#211d3c 55%,#3b2038);color:#fff}.ps-dark .ps-cp-hero>small{background:linear-gradient(100deg,#e8aa58,#fff0bd);color:#54320e}.ps-dark .ps-cp-level{background:#392640;color:#f5c3ff}
