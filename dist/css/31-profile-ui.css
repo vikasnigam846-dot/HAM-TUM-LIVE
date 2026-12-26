@@ -919,3 +919,15 @@ textarea.pe-inp{resize:none;min-height:76px}
 .np-rcir{width:43px!important;height:43px!important}
 .np-couple-pair .np-rcir{width:35px!important;height:35px!important}
 .np-mrow{padding:11px 12px!important;font-size:13px!important}
+/* React reference layout: paired VIP and Wallet cards with live app balance */
+.vp-balances{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+.vp-vip,.vp-diamond{position:relative;width:100%!important;max-width:none!important;height:94px!important;min-height:94px!important;margin:0!important;padding:12px!important;border-radius:18px!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:4px!important;text-align:left!important}
+.vp-vip{border:1px solid #efc1e5;background:linear-gradient(135deg,#fff0fa,#f5e7ff);color:#30213b}
+.vp-vip>b,.vp-diamond>b{font-size:14px!important;white-space:nowrap}
+.vp-vip>span,.vp-diamond>span{font-size:12px}
+.vp-vip>i,.vp-diamond>i{top:50%!important;right:10px!important;transform:translateY(-50%)}
+#profile.np-dark,#profile.np-dark #npRoot,#profile.np-dark .vp-profile{background:#101018!important;color:#fff!important}
+#profile.np-dark .vp-identity .np-name,#profile.np-dark .vp-identity .np-id,#profile.np-dark .vp-identity .np-idrow,#profile.np-dark .vp-identity .np-stats button,#profile.np-dark .vp-identity .np-stats b,#profile.np-dark .vp-community>h3{color:#fff!important}
+#profile.np-dark .vp-identity .np-stats span{color:#aaa!important}
+#profile.np-dark .np-rel,#profile.np-dark .np-grp{background:#191923!important;border-color:#333!important;color:#fff!important}
+#profile.np-dark .np-rel-hd b,#profile.np-dark .np-rel-hd span,#profile.np-dark .np-mrow{color:#fff!important}

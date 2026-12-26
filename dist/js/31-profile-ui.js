@@ -506,7 +506,8 @@ function render(){
   const coverTools=el('div','vp-cover-tools');
   const backBtn=el('button','vp-cover-btn','‹');backBtn.type='button';backBtn.onclick=()=>show('home');
   const coverEdit=el('button','vp-cover-btn','📷 Edit Cover');coverEdit.type='button';coverEdit.onclick=openEdit;
-  coverTools.append(backBtn,coverEdit,pencil);coverHero.append(coverTools);
+  modeBtn.className='vp-cover-btn';
+  coverTools.append(backBtn,coverEdit,modeBtn,pencil);coverHero.append(coverTools);
   pencil.className='vp-edit';
   const avatarWrap=el('div','vp-avatar-wrap');
   av.classList.add('vp-avatar');
@@ -516,8 +517,10 @@ function render(){
   vpTop.append(identity);
 
   const diamondCard=el('button','vp-diamond');diamondCard.type='button';diamondCard.onclick=()=>feature('Wallet');
-  diamondCard.append(el('b','','👑 VIP'),el('span','','VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1))),el('i','','›'));
-  const balances=el('div','vp-balances');balances.append(diamondCard);
+  diamondCard.append(el('b','','💎 Wallet'),el('span','','🪙 '+(typeof coins=='number'?coins:0)),el('i','','›'));
+  const vipCard=el('button','vp-vip');vipCard.type='button';vipCard.onclick=()=>feature('VIP');
+  vipCard.append(el('b','','👑 VIP Level '+(info.vipLevel||(typeof vip=='number'?vip:1))),el('span','','VIP benefits'),el('i','','›'));
+  const balances=el('div','vp-balances');balances.append(vipCard,diamondCard);
   const community=el('div','vp-community');
   community.append(el('h3','','Room and Community'));
   const extras=el('div','vp-extras');extras.append(myRoomCard,two,famCard);
