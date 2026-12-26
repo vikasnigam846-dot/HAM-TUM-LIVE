@@ -38,6 +38,15 @@ const compressImg=(file,maxSide,square,q,cb,onErr)=>{
 const body=document.querySelector('#profile>.body');
 const root=el('div');root.id='npRoot';
 body.prepend(root);
+const applyTheme=dark=>{
+  const isD=!!dark;
+  $('app')?.classList.toggle('ht-dark',isD);
+  $('profile')?.classList.toggle('np-dark',isD);
+  $('profSubPage')?.classList.toggle('ps-dark',isD);
+  try{document.querySelector('meta[name="theme-color"]')?.setAttribute('content',isD?'#101018':'#f5f4f8')}catch(e){}
+};
+window.htApplyTheme=applyTheme;
+applyTheme(localStorage.getItem('htProfMode')=='dark');
 
 /* Migrate every name-keyed piece of state so VIP Level, Guardian Knight,
    rooms, relationships and profile details refresh instantly after a rename. */
@@ -409,7 +418,7 @@ function openSettingsPage(){
       mkOpt(isDark?'moon':'sun','Theme Mode',isDark?'Dark mode chalu hai':'Light mode chalu hai',themePill,()=>{
         const next=!subPage.classList.contains('ps-dark');
         try{localStorage.setItem('htProfMode',next?'dark':'light')}catch(e){}
-        const profSec=$('profile');if(profSec)profSec.classList.toggle('np-dark',next);
+        applyTheme(next);
         refresh();
       }),
       mkOpt('compass','App Language','Abhi: '+(lang=='Hindi'?'Hindi':'Hinglish'),langPill,()=>{
@@ -540,7 +549,7 @@ function render(){
 
   const isDark=localStorage.getItem('htProfMode')=='dark';
   const profSec=$('profile');
-  if(profSec)profSec.classList.toggle('np-dark',isDark);
+  applyTheme(isDark);
 
   const cover=el('div','np-cover');
   if(info.cover)cover.style.backgroundImage=`url("${info.cover}")`;
@@ -551,7 +560,7 @@ function render(){
   modeBtn.onclick=()=>{
     const next=!profSec.classList.contains('np-dark');
     try{localStorage.setItem('htProfMode',next?'dark':'light')}catch(e){}
-    profSec.classList.toggle('np-dark',next);
+    applyTheme(next);
     modeBtn.innerHTML=next?SUN_SVG:MOON_SVG;
     modeBtn.setAttribute('aria-label',next?'Light mode':'Dark mode');
   };
