@@ -3749,3 +3749,7 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
   display:grid;place-items:center;
 }
 #sheet .rm-set-note{display:block;text-align:center;margin-top:6px;opacity:.72;font-size:12px}
+/* Love themed CP action in the room profile sheet */
+#sheet.pf .c3.r{background:linear-gradient(120deg,#ff5b9d 0%,#c65cff 52%,#ff8068 100%)!important;border:1px solid #ffc5e3!important;color:#fff!important;box-shadow:0 5px 18px #e94c9d66,inset 0 1px #ffffff70!important;font-weight:850!important}
+#sheet.pf .c3.r:active{transform:scale(.96)}
+#sheet.pf .c3.r .mate{border:2px solid #ffe2f2!important;box-shadow:0 0 9px #ff9bcf!important}
