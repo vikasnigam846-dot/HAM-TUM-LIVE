@@ -10,6 +10,11 @@ window.HT_ICONS=(()=>{
     chevron:'<path d="m9 6 6 6-6 6"/>',
     search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    power:'<path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>',
+    minimize:'<path d="M4 14h6v6M10 14l-7 7M20 10h-6V4M14 10l7-7"/>',
+    gridMenu:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+    palette:'<circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9Z"/>',
+    trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
     mic:'<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>',
     micOff:'<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/><path d="m3 3 18 18"/>',
     users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -584,9 +589,11 @@ const go=()=>{const id=ytId(i.value.trim());if(!id){note.textContent='Sahi YouTu
 sheet('🎬 Video',[T('📁 Phone se video chunein (yeh hamesha chalti hai):'),f,note,i,btn('▶️ YouTube chalayein',go,'rb'),a,...(yt.id?[btn('⏹ Video band karein',()=>{stopYT();hideS();say('System','Video band kar di')},'rb')]:[]),el('small','','Video mein timing bar, ⏪10 ⏩10 se cut/skip, volume, mute (awaaz band), speed aur fullscreen hai. YouTube par HD ek request hai, final quality YouTube khud chunta hai.')])}
 function musicSheet2(){const f=el('input');f.type='file';f.accept='audio/*';f.multiple=true;f.onchange=()=>{if(f.files.length){const fl=[...f.files];hideS();playFiles(fl)}};
 sheet('🎵 Music',[T(mpl.mode?'Abhi: '+mpl.name:'Abhi koi music nahi'),T('Phone se apne gaane chunein (mp3, m4a, wav). Kai gaane ek saath chun sakte hain:'),f,T('Ya built-in dhun chunein:'),...TRK.map((t,k)=>btn(t.n,()=>{hideS();startTrack(k)},'rb')),btn('🎬 Video / YouTube',ytSheet,'rb'),btn('⏹ Music band karein',()=>{stopMusic2();hideS();say('System','Music band kar diya')},'rb')])}
-function settings2(){const a=adm2(),row=(t,fn,ao)=>btn(t+(ao&&!a?' (sirf admin)':''),()=>ao&&!a?say('System','Yeh option sirf admin ke liye hai'):fn(),'rb');
+function settings2(){const a=adm2(),g=el('div','rm-set-grid');
 const _gs=typeof gameSheet==='function'?gameSheet:window.gameSheet,_ms=typeof musicSheet2==='function'?musicSheet2:window.musicSheet2,_yt=typeof ytSheet==='function'?ytSheet:window.ytSheet,_th=typeof themeSheet==='function'?themeSheet:window.themeSheet,_ss=typeof seatSheet==='function'?seatSheet:window.seatSheet,_as=typeof adminSheet==='function'?adminSheet:window.adminSheet,_cc=typeof clearChat==='function'?clearChat:window.clearChat,_tm=typeof toggleMute==='function'?toggleMute:window.toggleMute;
-sheet('⚙️ Room settings',[row('🎮 Games',_gs),row('🎵 Music',_ms),row('🎬 Video / YouTube',_yt),row('🎨 Themes',_th,1),row('💺 Seats',_ss,1),row('👮 Admin',_as,1),row('🧹 Chat clear',_cc,1),row((cur&&cur.mute)?'🔊 Room unmute':'🔇 Room mute',_tm,1),el('small','',a?'Aap is room ke admin hain.':'Admin options ke liye "+ Room" se apna room banayein.')])}
+const tile=(ic,t,fn,ao,tone)=>{const b=el('button','rm-set-btn'+(ao&&!a?' locked':''));b.type='button';const box=el('span','rm-set-ic '+(tone||'t-violet'));box.innerHTML=HT_ICONS.svg(ic,20);const lb=el('span','rm-set-lbl',t);b.append(box,lb);if(ao&&!a){const lk=el('span','rm-set-lk');lk.innerHTML=HT_ICONS.svg('lock',11);b.append(lk)}b.onclick=()=>ao&&!a?say('System','Yeh option sirf admin ke liye hai'):fn();g.append(b)};
+tile('game','Games',_gs,0,'t-amber');tile('music','Music',_ms,0,'t-pink');tile('video','YouTube',_yt,0,'t-rose');tile('palette','Themes',_th,1,'t-indigo');tile('sofa','Seats',_ss,1,'t-blue');tile('shield','Admin',_as,1,'t-violet');tile('trash','Clear Chat',_cc,1,'t-rose');tile((cur&&cur.mute)?'micOff':'mic',(cur&&cur.mute)?'Unmute Room':'Mute Room',_tm,1,(cur&&cur.mute)?'t-amber':'t-teal');
+sheet('Room Settings',[g,el('small','rm-set-note',a?'Aap is room ke admin hain.':'Admin options ke liye "+ Room" se apna room banayein.')])}
 /* ---- message bar: options sit beside the (smaller) text box ---- */
 const fb=(k,label,fn)=>{const b=el('button','fb');b.type='button';b.innerHTML=icon(k);b.setAttribute('aria-label',label);b.title=label;b.onclick=()=>fn();return b};
 $('msg').after(fb('Gift','Gift',()=>giftSheet()),fb('Message','Private message',()=>privSheet()),fb('Game','Game',()=>gameSheet()),fb('Music','Music',musicSheet2),fb('YouTube','Video aur YouTube',ytSheet),fb('Settings','Room settings',settings2));
@@ -1675,13 +1682,17 @@ const f=$('send'),m=$('msg'),sync=()=>f.classList.toggle('typing',document.activ
 f.querySelector('.go').addEventListener('pointerdown',e=>e.preventDefault());
 f.addEventListener('submit',()=>setTimeout(sync));
 const pw=el('button','pill');pw.type='button';pw.id='pw';pw.setAttribute('aria-label','Room band ya minimize');
-pw.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1010 0"/></svg>';
+pw.innerHTML=HT_ICONS.svg('power',18);
 const menu=el('div');menu.id='pwm';menu.hidden=true;
-const item=(icon,label,id)=>{const b=el('button');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24">'+icon+'</svg>';b.append(label);b.onclick=()=>{menu.hidden=true;$(id).click()};menu.append(b)};
-item('<path d="M4 14h6v6M10 14l-7 7M20 10h-6V4M14 10l7-7"/>','Minimize','rmin');
-item('<path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/>','Room se bahar','rexit');
+const pwHd=el('div','pwm-hd');pwHd.innerHTML=HT_ICONS.svg('power',14)+'<span>Room Options</span>';menu.append(pwHd);
+const item=(icon,label,sub,id,tone)=>{const b=el('button','pwm-btn '+tone);b.type='button';
+const ic=el('span','pwm-ic');ic.innerHTML=HT_ICONS.svg(icon,17);
+const tx=el('span','pwm-tx');tx.append(el('b','',label),el('small','',sub));
+b.append(ic,tx);b.onclick=()=>{menu.hidden=true;$(id).click()};menu.append(b)};
+item('minimize','Minimize Room','Mini player mein chalayein','rmin','t-min');
+item('exit','Room se Bahar','Room chhod kar home jaayein','rexit','t-exit');
 $('rexit').after(pw);$('room').append(menu);
-pw.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};
+pw.onclick=e=>{e.stopPropagation();if($('morem'))$('morem').hidden=true;if($('emom'))$('emom').hidden=true;menu.hidden=!menu.hidden};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.hidden=true});
 const mini=$('mini'),paint=()=>{if(mini.hidden)return;const t=mini.firstElementChild.textContent.replace('🎤 ','').split(' · ')[0],r=rooms.find(x=>x.n.slice(0,18)==t);if(!r)return;const c=covers[r.n];mini.style.backgroundImage=c?`url("${c}")`:'';mini.dataset.letter=c?'':r.n[0]};
 new MutationObserver(paint).observe(mini,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
@@ -1702,8 +1713,24 @@ go.innerHTML=L('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>');
 say.append(m,emo,go);m.placeholder='Say hi...';
 const pop=id=>{const d=el('div','pop');d.id=id;d.hidden=true;$('room').append(d);return d};
 const emom=pop('emom'),morem=pop('morem');
+const rmmHd=el('div','rmm-hd');
+const rmmTtl=el('span','rmm-ttl');rmmTtl.innerHTML=HT_ICONS.svg('gridMenu',15)+'<span>Room Menu</span>';
+const rmmX=el('button','rmm-x');rmmX.type='button';rmmX.setAttribute('aria-label','Close room menu');rmmX.innerHTML='<svg class="ht-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+rmmX.onclick=()=>{morem.hidden=true};
+rmmHd.append(rmmTtl,rmmX);
+const rmmGrid=el('div','rmm-grid');
+morem.append(rmmHd,rmmGrid);
+window.htRoomMenuAdd=(ic,t,fn,tone='t-v')=>{
+  const b=el('button','rmm-btn');b.type='button';
+  const badge=el('span','rmm-ic '+tone);badge.innerHTML=HT_ICONS.svg(ic,20);
+  const lbl=el('span','rmm-lbl',t);
+  b.append(badge,lbl);
+  b.onclick=()=>{morem.hidden=true;fn()};
+  rmmGrid.append(b);
+  return b;
+};
 ['😀','😂','😍','🥰','😎','😢','👍','❤️'].forEach(x=>{const b=el('button','',x);b.type='button';b.onclick=()=>{if(m.value.length+x.length<=200)m.value+=x;has();emom.hidden=true};emom.append(b)});
-[['Private message','comment','Private message'],['Game','game','Game'],['Music','music','Music'],['Video aur YouTube','video','Video / YouTube'],['Room settings','settings','Settings']].forEach(([k,ic,t])=>{const b=el('button');b.type='button';b.innerHTML=HT_ICONS.svg(ic,16)+' '+t;b.onclick=()=>{morem.hidden=true;old(k).click()};morem.append(b)});
+[['Private message','comment','Messages','t-blue'],['Game','game','Games','t-amber'],['Music','music','Music','t-pink'],['Video aur YouTube','video','YouTube','t-rose'],['Room settings','settings','Settings','t-violet']].forEach(([k,ic,t,tone])=>window.htRoomMenuAdd(ic,t,()=>old(k).click(),tone));
 let quiet=false;const media=new Set(),play0=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){media.add(this);this.muted=quiet;return play0.call(this)};
 const sv='<path d="M11 5L6 9H2v6h4l5 4z"/>';
@@ -1711,7 +1738,7 @@ const spk=btnx('spk','Awaaz band karein',L(sv+'<path d="M15.5 8.5a5 5 0 010 7M19
 spk.onclick=()=>{quiet=!quiet;media.forEach(a=>a.muted=quiet);document.querySelectorAll('audio,video').forEach(a=>a.muted=quiet);spk.innerHTML=L(sv+(quiet?'<path d="M22 9l-6 6M16 9l6 6"/>':'<path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/>'));spk.setAttribute('aria-label',quiet?'Awaaz chalu karein':'Awaaz band karein')};
 const gf=btnx('gf','Gift bhejein',L('<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C8 9 6 3 9 3s3 6 3 6 0-6 3-6 1 6-3 6"/>'),'rc');
 gf.onclick=()=>old('Gift').click();
-const more=btnx('more','Aur options','<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="3.2"/><circle cx="18" cy="6" r="3.2"/><circle cx="6" cy="18" r="3.2"/><circle cx="18" cy="18" r="3.2"/></svg>','rc');
+const more=btnx('more','Aur options',HT_ICONS.svg('gridMenu',20),'rc');
 mic.classList.add('rc');say.after(mic,spk,gf,more);
 const paint=()=>{const off=mic.getAttribute('aria-label')=='Mic band',k=off?'off':'on';if(mic.querySelector('[data-k="'+k+'"]'))return;
 mic.innerHTML=L('<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>'+(off?'<path d="M3 3l18 18"/>':''),k)};
@@ -1719,7 +1746,7 @@ new MutationObserver(paint).observe(mic,{attributes:true,childList:true,subtree:
 const has=()=>f.classList.toggle('has',!!m.value.trim());
 m.addEventListener('input',has);f.addEventListener('submit',()=>setTimeout(has));
 emo.onclick=e=>{e.stopPropagation();morem.hidden=true;emom.hidden=!emom.hidden};
-more.onclick=e=>{e.stopPropagation();emom.hidden=true;morem.hidden=!morem.hidden};
+more.onclick=e=>{e.stopPropagation();emom.hidden=true;if($('pwm'))$('pwm').hidden=true;const lb=morem.querySelector('.rmm-lock-btn,[data-rmm-lock]');if(lb&&typeof cur!='undefined'&&cur){const lk=!!cur.pin,ic=lb.querySelector('.rmm-ic'),lbl=lb.querySelector('.rmm-lbl');if(ic)ic.innerHTML=HT_ICONS.svg(lk?'unlock':'lock',20);if(lbl)lbl.textContent=lk?'Unlock':'Room Lock'}morem.hidden=!morem.hidden};
 document.addEventListener('click',e=>{if(!emom.contains(e.target))emom.hidden=true;if(!morem.contains(e.target))morem.hidden=true});})();
 
 ;
@@ -1762,7 +1789,11 @@ const end=()=>{d=null;if(moved)try{localStorage.setItem('htMiniPos',JSON.stringi
 mini.addEventListener('pointerup',end);mini.addEventListener('pointercancel',end);
 mini.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
 const menu=$('morem');
-[['image','Room photo',()=>document.querySelector('#room header>label.pill input').click()],['lock','Room lock',()=>$('lock').click()]].forEach(([ic,t,fn])=>{const b=el('button');b.type='button';b.innerHTML=HT_ICONS.svg(ic,16)+' '+t;b.onclick=()=>{menu.hidden=true;fn()};menu.append(b)})})();
+[['image','Room Photo',()=>document.querySelector('#room header>label.pill input').click(),'t-teal'],['lock','Room Lock',()=>$('lock').click(),'t-indigo',1],['minimize','Minimize',()=>$('rmin').click(),'t-sky']].forEach(([ic,t,fn,tone,isLk])=>{
+  const b=window.htRoomMenuAdd?window.htRoomMenuAdd(ic,t,fn,tone):null;
+  if(b){if(isLk){b.classList.add('rmm-lock-btn');b.setAttribute('data-rmm-lock','1')}return}
+  const fb=el('button');fb.type='button';fb.innerHTML=HT_ICONS.svg(ic,16)+' '+t;fb.onclick=()=>{menu.hidden=true;fn()};menu.append(fb);
+})})();
 
 ;
 /* === js/15.js === */
@@ -1979,7 +2010,7 @@ function seats(){list('Room seats',['8 Seats','12 Seats'],x=>{const k=parseInt(x
 function entry_(){if(cur.pin){cur.pin='';done()}else prompt_('4 ank ka PIN rakhein',4,p=>{if(/^\d{4}$/.test(p))cur.pin=p;else say('System','PIN 4 ank ka hona chahiye');done()})}
 function copy(){const id=String(rid(cur)),ok=()=>say('System','UID copy ho gaya: '+id),no=()=>say('System','UID: '+id);navigator.clipboard?navigator.clipboard.writeText(id).then(ok,no):no()}
 const P={cover:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 18l6-6 4 4 2-2 4 4"/>',uid:'<path d="M5 11a7 7 0 0114 0v3M8 19v-8a4 4 0 018 0v6M12 11v10"/>',name:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',topic:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',seat:'<path d="M7 12V5h10v7M4 11v7h16v-7M6 18v3M18 18v3"/>',level:'<path d="M3 8l5 4 4-7 4 7 5-4-2 11H5z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-7 6-7 12 0 18 7-6 7-12 0-18"/>',theme:'<path d="M12 3a9 9 0 100 18c3 0 0-4 3-5s6 1 6-4-4-9-9-9zM7 11h.01M10 7h.01M15 7h.01"/>',people:'<circle cx="9" cy="8" r="4"/><path d="M2 21c1-8 13-8 14 0M17 5a3 3 0 010 7M19 15q3 2 3 5"/>'};
-const row=(ic,label,val,f,cls)=>{const b=btn('',f),t=el('span','',label);if(ic){const i=el('i');i.innerHTML='<svg viewBox="0 0 24 24">'+P[ic]+'</svg>';b.append(i)}b.append(t,el('em',cls||'',val));return b};
+const row=(ic,label,val,f,cls)=>{const b=btn('',f),t=el('span','',label);if(ic){const i=el('i');i.innerHTML='<svg viewBox="0 0 24 24">'+P[ic]+'</svg>';b.append(i)}const em=el('em',cls||'');if(val==='›')em.innerHTML=HT_ICONS.svg('chevron',16);else em.textContent=val;b.append(t,em);return b};
 const sub=(b,x)=>{b.querySelector('span').append(el('small','',x));return b};
 const group=(...r)=>{const d=el('div','rg');d.append(...r);return d};
 function info(){const pic=covers[cur.n],cover=row('cover','Room cover',pic?'':cur.n[0],guard(()=>{$('sheet').hidden=true;document.querySelector('label[aria-label="Room photo badlein"] input').click()}),'cv1');
@@ -1987,13 +2018,13 @@ if(pic)cover.lastChild.style.backgroundImage=`url("${pic}")`;
 const an=el('div','an');
 an.append(sub(row('', 'Room announcement','',guard(()=>prompt_('Announcement likhein',40,v=>{cur.ann=v;done()}))),cur.ann||'No announcement yet'));
 const pr=sub(row('','Private room','',guard(()=>{cur.hidden=false;entry_()}),'sw'+(cur.pin?' on':'')),cur.pin?'PIN se locked':'PIN se lock karein');pr.setAttribute('aria-pressed',!!cur.pin);
-sheet('Room Information',[group(cover,row('uid','UID',rid(cur)+' ⧉',copy),row('name','Room name',cur.n,guard(rename)),
-row('topic','Room topic','🎵 '+(cur.cat||'Dosti'),guard(()=>list('Room topic',['Music','Comedy','Poetry','Gaming','Dosti'],x=>cur.cat=x))),
+sheet('Room Information',[group(cover,row('uid','UID',rid(cur),copy),row('name','Room name',cur.n,guard(rename)),
+row('topic','Room topic',(cur.cat||'Dosti'),guard(()=>list('Room topic',['Music','Comedy','Poetry','Gaming','Dosti'],x=>cur.cat=x))),
 row('seat','Room seats',(cur.seats.length-1)+' Seats',guard(seats)),
 row('level','Room level','Lv.'+(1+Math.floor(cur.chat.length/10)),()=>say('System','Har 10 chat message par room ka level badhta hai'),'lv1'),
 row('globe','Room country / language',cur.lang||'Hindi',guard(()=>list('Language',['Hindi','English','Urdu','Arabic','Russian'],x=>cur.lang=x)))),
 group(an,pr,row('theme','Themes','›',guard(themeSheet))),
-group(row('people','Member List',memCount()+' people ›',()=>$('mem').click()))]);
+group(row('people','Member List',memCount()+' people',()=>$('mem').click()))]);
 $('sheet').classList.add('ri')}
 $('title').onclick=info;
 const h=home;home=function(){h();$('grid').querySelectorAll('.c').forEach(c=>{if(rooms.some(r=>r.hidden&&!r.mine&&c.textContent.includes('Room ID: '+r.id)))c.remove()})};$('q').oninput=()=>home();
@@ -2024,9 +2055,9 @@ window.memCount=()=>all().length;
 const j=el('button','','+ Join');j.type='button';j.id='join';$('title').after(j);
 j.onclick=e=>{e.stopPropagation();if(joined().includes('@me'))return;cur.members.push('@me');M[rid(cur)]=1;try{localStorage.setItem('htMembers',JSON.stringify(M))}catch(e){}
 try{const jr=JSON.parse(localStorage.getItem('htJoinedRooms')||'[]');const id=rid(cur);if(!jr.some(x=>x.id==id)){jr.unshift({id,n:cur.n,host:owner(),cover:covers[cur.n]||''});localStorage.setItem('htJoinedRooms',JSON.stringify(jr))}}catch(e){}say('System','🤝 '+me+' room ke member ban gaye')};
-const list=()=>sheet('👥 Members ('+all().length+')',all().map(n=>btn((n==owner()?'👑 ':(cur.admins||[]).includes(n)?'👮 ':'👤 ')+n+(n==me?' (Aap)':''),()=>{userMenu(n)},'rb')));
+const list=()=>sheet('Members ('+all().length+')',all().map(n=>{const ic=n==owner()?'crown':(cur.admins||[]).includes(n)?'shield':'user';const b=btn('',()=>{userMenu(n)},'rb mem-row');const spIc=el('span','mem-ic');spIc.innerHTML=HT_ICONS.svg(ic,16);const spNm=el('span','mem-nm',n+(n==me?' (Aap)':''));const spRl=el('span','mem-role',n==owner()?'Host':(cur.admins||[]).includes(n)?'Admin':'Member');b.append(spIc,spNm,spRl);return b}));
 $('mem').onclick=list;
-const d=draw;draw=function(){d();if(!cur)return;const in_=joined().includes('@me');j.textContent=in_?'Joined ✓':'Join';$('title').querySelector('small')?.append(j);$('mem').innerHTML=HT_ICONS.svg('users',14)+' '+all().length};
+const d=draw;draw=function(){d();if(!cur)return;const in_=joined().includes('@me');j.innerHTML=HT_ICONS.svg(in_?'check':'plus',12)+' '+(in_?'Joined':'Join');j.classList.toggle('joined',in_);$('title').querySelector('small')?.append(j);$('mem').innerHTML=HT_ICONS.svg('users',15)+'<span>'+all().length+'</span>'};
 const s=sheet;sheet=function(t,x){s(t,x);const p=$('sc').querySelector('.pname');if(!p)return;let g;if(p.textContent==me){try{g=JSON.parse(localStorage.getItem('htMe')||'{}').gender}catch(e){}}else g={Priya:'f',Neha:'f',Simran:'f',Ravi:'m',Aman:'m'}[p.textContent];if(g)p.dataset.g=g}})();
 
 ;

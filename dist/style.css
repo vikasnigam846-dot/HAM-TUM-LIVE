@@ -315,7 +315,7 @@ header img{width:56px}#splash h1{font:italic 900 46px 'Brush Script MT','Segoe S
 #room #send{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 4px!important;height:auto!important;border-radius:24px!important;padding:8px!important;flex-shrink:0}
 #send #msg{order:-2;flex:1 1 calc(100% - 64px)!important;width:auto!important;min-width:0!important;height:48px!important;padding:0 16px!important;font-size:16px!important;border-radius:24px!important;background:#fff!important;color:#111!important;border:2px solid #14b8a6!important}
 #send .go{order:-1;flex:0 0 52px!important;width:52px!important;height:48px!important;margin:0!important;padding:8px!important;border-radius:24px!important}
-#room header .pill{background:linear-gradient(90deg,#0d9488,#14b8a6,#f59e0b)!important;border:1px solid #2dd4bf!important;color:#fff!important;box-shadow:none!important}
+#room header .pill{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important}
 
 
 /* === css/14.css === */
@@ -3512,3 +3512,181 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 #sheet.pf .bt button{border:1px solid #303044!important;border-radius:18px!important;background:#20202d!important;color:#fff!important;min-height:56px}
 #sheet.pf .dm3{background:#20202d;border:1px solid #353547;border-radius:16px;box-shadow:0 8px 20px #0007}
 #sheet.pf .dm3 button{color:#fff;background:transparent;border:0;padding:12px}
+
+/* Room Topbar Pills (#mem, #pw, #join) — remove green gradient, crisp frosted glass UI */
+#room header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px!important}
+#room header #title{
+  display:flex!important;align-items:center;gap:8px;
+  min-height:40px;padding:4px 10px 4px 4px!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.1)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  backdrop-filter:blur(12px);
+}
+#room header #title #join{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-left:8px;padding:3px 10px!important;min-height:22px;
+  border-radius:999px!important;font-size:11px!important;font-weight:800!important;
+  background:var(--ht-grad,linear-gradient(135deg,#8b5cf6,#ec4899))!important;
+  color:#fff!important;border:0!important;
+  box-shadow:0 2px 10px rgba(139,92,246,.38)!important;
+}
+#room header #title #join.joined{
+  background:rgba(139,92,246,.28)!important;
+  border:1px solid rgba(196,181,253,.45)!important;
+  box-shadow:none!important;
+}
+#room header .pill,
+#room header #mem,
+#room header #pw,
+#room header #dots{
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  color:#fff!important;
+  backdrop-filter:blur(12px);
+  box-shadow:0 4px 14px rgba(0,0,0,.28)!important;
+}
+#room header #mem{
+  height:38px!important;min-width:54px;padding:0 12px!important;
+  border-radius:999px!important;font-size:13px!important;font-weight:800!important;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:5px;
+}
+#room header #pw{
+  width:38px!important;height:38px!important;padding:0!important;
+  border-radius:50%!important;display:grid!important;place-items:center;
+}
+#room header #pw svg{width:18px;height:18px;stroke-width:2.2}
+
+/* Room Power Menu (#pwm) & Bottom Room Menu (#morem) — SVG Icon Grid UI */
+#room #pwm{
+  right:12px!important;top:58px!important;min-width:228px!important;
+  padding:10px!important;border-radius:22px!important;
+  background:rgba(20,21,34,.96)!important;
+  border:1px solid rgba(167,139,250,.24)!important;
+  backdrop-filter:blur(18px);
+  box-shadow:0 16px 40px rgba(0,0,0,.58)!important;
+  display:grid!important;gap:6px!important;
+}
+#room #pwm[hidden]{display:none!important}
+#room #pwm .pwm-hd{
+  display:flex;align-items:center;gap:6px;
+  padding:2px 6px 8px;margin-bottom:2px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:11.5px;font-weight:800;color:#c4b5fd;letter-spacing:.3px;
+}
+#room #pwm .pwm-btn{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  width:100%;padding:9px 10px!important;border-radius:14px!important;
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  color:#f5f3ff!important;text-align:left!important;cursor:pointer;
+}
+#room #pwm .pwm-ic{
+  width:34px;height:34px;border-radius:11px;flex:none;
+  display:grid;place-items:center;color:#fff;
+}
+#room #pwm .pwm-ic.t-min{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+#room #pwm .pwm-ic.t-exit{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+#room #pwm .pwm-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+#room #pwm .pwm-tx b{font-size:13px;font-weight:800;color:#fff;line-height:1.2}
+#room #pwm .pwm-tx small{font-size:10.5px;font-weight:600;color:#a5a1bd;line-height:1.2}
+
+#room #morem{
+  left:10px!important;right:10px!important;bottom:74px!important;
+  width:auto!important;min-width:0!important;max-width:420px;margin-left:auto;
+  padding:12px!important;border-radius:24px!important;
+  background:rgba(20,21,34,.96)!important;
+  border:1px solid rgba(167,139,250,.24)!important;
+  backdrop-filter:blur(20px);
+  box-shadow:0 18px 44px rgba(0,0,0,.64)!important;
+  display:block!important;
+}
+#room #morem[hidden]{display:none!important}
+#room #morem .rmm-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4px 10px;margin-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+#room #morem .rmm-ttl{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:900;color:#f5f3ff;
+}
+#room #morem .rmm-ttl svg{color:#c4b5fd}
+#room #morem .rmm-x{
+  width:28px!important;height:28px!important;padding:0!important;
+  border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  color:#e2ddf5!important;cursor:pointer;
+}
+#room #morem .rmm-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+}
+#room #morem .rmm-btn{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;padding:10px 4px!important;border-radius:16px!important;
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  color:#f3f1f8!important;text-align:center!important;cursor:pointer;
+}
+#room #morem .rmm-btn:active{transform:scale(.96)}
+#room #morem .rmm-ic{
+  width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+#room #morem .rmm-ic.t-blue{background:linear-gradient(135deg,#3b82f6,#6366f1)}
+#room #morem .rmm-ic.t-amber{background:linear-gradient(135deg,#f59e0b,#f97316)}
+#room #morem .rmm-ic.t-pink{background:linear-gradient(135deg,#ec4899,#a855f7)}
+#room #morem .rmm-ic.t-rose{background:linear-gradient(135deg,#f43f5e,#fb7185)}
+#room #morem .rmm-ic.t-violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+#room #morem .rmm-ic.t-teal{background:linear-gradient(135deg,#06b6d4,#6366f1)}
+#room #morem .rmm-ic.t-indigo{background:linear-gradient(135deg,#6366f1,#a855f7)}
+#room #morem .rmm-ic.t-sky{background:linear-gradient(135deg,#0ea5e9,#8b5cf6)}
+#room #morem .rmm-lbl{
+  font-size:11px;font-weight:750;line-height:1.15;color:#ede9fe;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* Member List rows SVG badge alignment */
+#sheet .rb.mem-row{display:flex;align-items:center;gap:10px}
+#sheet .mem-ic{
+  width:32px;height:32px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:var(--ht-pill,#f3ecff);color:var(--ht-accent,#6d28d9);
+}
+#sheet .mem-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+#sheet .mem-role{
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;
+  background:var(--ht-pill,#f3ecff);color:var(--ht-accent,#6d28d9);
+}
+
+/* Room Settings Grid Menu (SVG Icon Badges) */
+#sheet .rm-set-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  padding:4px 0 8px;
+}
+#sheet .rm-set-btn{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:12px 6px;border-radius:18px;
+  background:var(--ht-card-2,#faf9fd);border:1px solid var(--ht-bd,#ece8f4);
+  color:var(--ht-ink,#1b1526);cursor:pointer;text-align:center;
+}
+#sheet .rm-set-btn.locked{opacity:.68}
+#sheet .rm-set-ic{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;box-shadow:0 4px 12px rgba(84,48,140,.18);
+}
+#sheet .rm-set-ic.t-amber{background:linear-gradient(135deg,#f59e0b,#f97316)}
+#sheet .rm-set-ic.t-pink{background:linear-gradient(135deg,#ec4899,#a855f7)}
+#sheet .rm-set-ic.t-rose{background:linear-gradient(135deg,#f43f5e,#fb7185)}
+#sheet .rm-set-ic.t-indigo{background:linear-gradient(135deg,#6366f1,#a855f7)}
+#sheet .rm-set-ic.t-blue{background:linear-gradient(135deg,#3b82f6,#6366f1)}
+#sheet .rm-set-ic.t-violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+#sheet .rm-set-ic.t-teal{background:linear-gradient(135deg,#06b6d4,#6366f1)}
+#sheet .rm-set-lbl{font-size:11.5px;font-weight:800;line-height:1.2}
+#sheet .rm-set-lk{
+  position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;
+  background:var(--ht-pill,#f3ecff);color:var(--ht-accent,#6d28d9);
+  display:grid;place-items:center;
+}
+#sheet .rm-set-note{display:block;text-align:center;margin-top:6px;opacity:.72;font-size:12px}
