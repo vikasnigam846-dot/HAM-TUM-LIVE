@@ -692,17 +692,21 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 }
 #msgs #mq::placeholder{color:var(--ht-muted)!important}
 #msgs .pick{gap:8px;margin-top:10px}
-#msgs .pick button{
+#app #msgs .pick button,
+#app #msgs .pick button:not(.sel){
   background:var(--ht-card)!important;
   color:var(--ht-muted)!important;
   border:1px solid var(--ht-bd)!important;
   border-radius:999px!important;
   padding:8px 14px!important;
 }
-#mbody{padding:12px 14px 92px!important}
+#app #mbody{padding:12px 14px 92px!important;background:var(--ht-bg)!important}
 #msgs:has(#dm:not([hidden])) #mbody{padding-bottom:16px!important}
-#msgs .users{display:flex!important;flex-direction:column!important;gap:10px!important}
-#msgs .users button.msg-user-card{
+#app #mbody>*{background:transparent!important;border:0!important;box-shadow:none!important}
+#app #mbody b{color:var(--ht-ink)!important}
+#app #mbody small,#app #mbody span:not([style*=background]){color:var(--ht-muted)!important}
+#app #msgs .users{display:flex!important;flex-direction:column!important;gap:10px!important}
+#app #msgs .users button.msg-user-card{
   display:flex!important;
   align-items:center!important;
   gap:12px!important;
@@ -715,38 +719,40 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
   padding:12px 14px!important;
   text-align:left!important;
 }
-#msgs .users button.msg-user-card i{
+#app #msgs .users button.msg-user-card i{
   width:46px!important;height:46px!important;border-radius:50%!important;flex-shrink:0!important;
-  display:grid!important;place-items:center!important;font-size:18px!important;
+  display:grid!important;place-items:center!important;font-size:18px!important;color:#fff!important;
 }
 .msg-u-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .msg-u-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.msg-u-top b{color:var(--ht-ink)!important;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg-u-top small{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ht-muted)!important;flex-shrink:0}
+#app #mbody .msg-u-top b{color:var(--ht-ink)!important;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #mbody .msg-u-top small{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ht-muted)!important;flex-shrink:0}
+#app #mbody .msg-u-top .ht-dot.on{background:#22c55e!important}
+#app #mbody .msg-u-top .ht-dot.off{background:#94a3b8!important}
 .msg-u-prev{font-size:12.5px;color:var(--ht-muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg-u-arr{color:var(--ht-muted);opacity:.65;display:inline-grid;place-items:center;flex-shrink:0}
-.msg-empty{text-align:center;color:var(--ht-muted);padding:24px 0;font-weight:700}
+.msg-u-arr{color:var(--ht-muted)!important;opacity:.65;display:inline-grid;place-items:center;flex-shrink:0}
+.msg-empty{text-align:center;color:var(--ht-muted)!important;padding:24px 0;font-weight:700}
 
 /* DM Chat Thread & Bubbles */
-.msg-thread{display:flex;flex-direction:column;gap:10px}
+#app #mbody .msg-thread{display:flex!important;flex-direction:column!important;gap:10px!important;background:transparent!important}
 .msg-row{display:flex;align-items:flex-end;gap:8px;width:100%}
 .msg-row.me{justify-content:flex-end}
 .msg-row.them{justify-content:flex-start}
 .msg-av-sm{
   width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-  color:#fff;font-size:12px;font-weight:800;font-style:normal;flex-shrink:0;
+  color:#fff!important;font-size:12px;font-weight:800;font-style:normal;flex-shrink:0;
 }
 .msg-bbl{
   max-width:78%;padding:10px 14px;font-size:14px;line-height:1.4;
   overflow-wrap:anywhere;box-shadow:var(--ht-sh);
 }
-.msg-bbl.them{
-  background:var(--ht-card);color:var(--ht-ink);
-  border:1px solid var(--ht-bd);border-radius:18px 18px 18px 6px;
+#app #mbody .msg-bbl.them{
+  background:var(--ht-card)!important;color:var(--ht-ink)!important;
+  border:1px solid var(--ht-bd)!important;border-radius:18px 18px 18px 6px!important;
 }
-.msg-bbl.me{
-  background:var(--ht-grad);color:#fff;border:0;
-  border-radius:18px 18px 6px 18px;
+#app #mbody .msg-bbl.me{
+  background:var(--ht-grad)!important;color:#fff!important;border:0!important;
+  border-radius:18px 18px 6px 18px!important;
 }
 #dm{
   background:var(--ht-card)!important;
