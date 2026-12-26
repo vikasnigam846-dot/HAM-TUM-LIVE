@@ -40,6 +40,7 @@ const root=el('div');root.id='npRoot';
 body.prepend(root);
 const applyTheme=dark=>{
   const isD=!!dark;
+  document.documentElement?.classList?.toggle('ht-dark-root',isD);
   $('app')?.classList.toggle('ht-dark',isD);
   $('profile')?.classList.toggle('np-dark',isD);
   $('profSubPage')?.classList.toggle('ps-dark',isD);

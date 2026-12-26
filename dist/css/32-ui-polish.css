@@ -540,10 +540,13 @@
   --ht-grad:linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%);
   --ht-cover:linear-gradient(135deg,#2c1048 0%,#7a1f5c 50%,#1b264f 100%);
   --ht-sh:0 6px 20px rgba(84,48,140,.06);
-  background:var(--ht-bg);
+  background:var(--ht-bg)!important;
   color:var(--ht-ink);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
+#app:has(#nav:not([hidden])){background:var(--ht-bg)!important}
+html,body{background:#f5f4f8!important;color:#1b1526!important}
+html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f1f8!important}
 #app.ht-dark{
   --ht-bg:#101018;
   --ht-card:#171824;
@@ -598,6 +601,7 @@
   box-shadow:0 2px 10px rgba(84,48,140,.05);
 }
 .top3 .top-ic{color:var(--ht-accent)!important}
+#app #home #q,
 #home #q{
   background:var(--ht-card)!important;
   color:var(--ht-ink)!important;
@@ -659,6 +663,7 @@
 }
 #msgs #mh{font-size:20px;font-weight:900;color:var(--ht-ink)!important}
 #msgs .find{padding:10px 14px 4px!important}
+#app #msgs #mq,
 #msgs #mq{
   display:block!important;
   background:var(--ht-card)!important;
@@ -719,11 +724,14 @@
 #nav{
   background:var(--ht-card)!important;
   color:var(--ht-muted)!important;
-  border:1px solid var(--ht-bd)!important;
-  border-radius:26px!important;
-  margin:6px 10px 10px!important;
-  padding:6px!important;
-  box-shadow:0 8px 24px rgba(27,21,38,.1)!important;
+  border-top:1px solid var(--ht-bd)!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-radius:22px 22px 0 0!important;
+  margin:0!important;
+  padding:8px 10px 10px!important;
+  box-shadow:0 -4px 18px rgba(27,21,38,.06)!important;
 }
 #nav button{
   color:var(--ht-muted)!important;
