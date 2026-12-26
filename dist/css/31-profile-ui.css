@@ -931,3 +931,149 @@ textarea.pe-inp{resize:none;min-height:76px}
 #profile.np-dark .vp-identity .np-stats span{color:#aaa!important}
 #profile.np-dark .np-rel,#profile.np-dark .np-grp{background:#191923!important;border-color:#333!important;color:#fff!important}
 #profile.np-dark .np-rel-hd b,#profile.np-dark .np-rel-hd span,#profile.np-dark .np-mrow{color:#fff!important}
+/* Edge-to-edge cover, SVG cover controls (Dark/Light left of Pencil, no Edit Cover), proper frame overlay & theme polish */
+.vp-profile{
+  max-width:none!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0 16px 28px!important;
+  box-sizing:border-box!important;
+}
+.vp-cover{
+  margin:0 -16px!important;
+  width:calc(100% + 32px)!important;
+  height:240px!important;
+  min-height:240px!important;
+  border-radius:0!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  position:relative!important;
+  overflow:hidden!important;
+}
+.vp-cover-tools{
+  position:absolute!important;
+  top:14px!important;
+  left:14px!important;
+  right:14px!important;
+  bottom:auto!important;
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  z-index:6!important;
+}
+.vp-cover-right{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.vp-cover-btn,.vp-edit{
+  position:static!important;
+  width:40px!important;
+  height:40px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:50%!important;
+  border:1.5px solid rgba(255,255,255,.55)!important;
+  background:rgba(0,0,0,.38)!important;
+  color:#fff!important;
+  display:grid!important;
+  place-items:center!important;
+  backdrop-filter:blur(8px)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.28)!important;
+  cursor:pointer!important;
+  flex-shrink:0!important;
+}
+.vp-cover-btn:active,.vp-edit:active{transform:scale(.92)}
+.vp-cover-btn svg,.vp-edit svg{display:block;pointer-events:none}
+/* Profile avatar & Shop frame overlay: frame sits cleanly over/around avatar while photo stays visible */
+.vp-top{
+  margin-top:-42px!important;
+  position:relative!important;
+  z-index:3!important;
+}
+.vp-avatar-wrap{
+  position:relative!important;
+  width:84px!important;
+  height:84px!important;
+  margin:0 auto 10px!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.vp-avatar-wrap:has(.sv,.sv-anim){
+  margin-top:8px!important;
+  margin-bottom:20px!important;
+}
+.vp-avatar.np-av{
+  position:relative!important;
+  width:100%!important;
+  height:100%!important;
+  border-radius:50%!important;
+  border:3px solid #fff!important;
+  background-color:#34314c!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  overflow:visible!important;
+  clip-path:none!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.22)!important;
+}
+#profile.np-dark .vp-avatar.np-av{border-color:#1b1c2a!important}
+.vp-avatar.np-av:has(.sv,.sv-anim){
+  border:0!important;
+  box-shadow:none!important;
+}
+.vp-avatar .sv,.vp-avatar .sv-anim{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:172%!important;
+  height:172%!important;
+  max-width:none!important;
+  max-height:none!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+  clip-path:none!important;
+  border-radius:0!important;
+  pointer-events:none!important;
+  z-index:3!important;
+}
+/* Restore full frame preview in Shop SFGA cards too */
+#shop .sf-card .pv{
+  overflow:visible!important;
+  border-radius:50%!important;
+  background-size:cover!important;
+  background-position:center!important;
+}
+#shop .sf-card .pv canvas.sv,#shop .sf-card .pv .sv-anim{
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:205%!important;
+  height:205%!important;
+  max-width:none!important;
+  max-height:none!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+  border-radius:0!important;
+}
+/* Light vs Dark mode consistency for Room/Community cards */
+#profile:not(.np-dark) .vp-extras .np-scard{
+  background:#faf9fd!important;
+  border-color:#edeaf4!important;
+  color:#1b1526!important;
+}
+#profile:not(.np-dark) .vp-extras .np-scard b{color:#1b1526!important}
+#profile:not(.np-dark) .vp-extras .np-scard span{color:#6e6680!important}
+#profile.np-dark .vp-extras .np-scard{
+  background:#151622!important;
+  border-color:#292a3b!important;
+  color:#fff!important;
+}
+#profile.np-dark .vp-extras .np-scard b{color:#fff!important}
+#profile.np-dark .vp-extras .np-scard span{color:#a1a1aa!important}
