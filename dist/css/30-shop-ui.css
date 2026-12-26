@@ -105,8 +105,8 @@
 #shop .item{
   background:#fff;
   border:1px solid #eee6fa;
-  border-radius:26px;
-  padding:18px 14px 14px;
+  border-radius:24px;
+  padding:12px 12px 12px;
   text-align:left;
   position:relative;
   display:flex;
@@ -115,25 +115,32 @@
   overflow:hidden;
 }
 #shop .item .pv{
-  width:64px;
-  height:64px;
-  margin:10px 0 10px 8px;
+  width:44px;
+  height:44px;
+  margin:22px auto 34px;
   border-radius:50%;
   position:relative;
   background:#e8336d center/cover;
   color:#fff;
   display:grid;
   place-items:center;
-  font:800 24px system-ui;
+  font:800 17px system-ui;
   flex-shrink:0;
-  overflow:hidden;
+  overflow:visible;
 }
 #shop .item .pv .sv,
 #shop .item .pv .sv-anim{
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  border-radius:50%;
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:205%!important;
+  height:205%!important;
+  max-width:none!important;
+  transform:translate(-50%,-50%);
+  object-fit:contain!important;
+  border-radius:0!important;
+  z-index:2;
+  pointer-events:none;
 }
 #shop .item .epv{
   width:100%;
@@ -154,20 +161,22 @@
 }
 #shop .vtag{
   position:absolute;
-  right:12px;
-  top:12px;
-  font-size:11.5px;
+  right:10px;
+  top:10px;
+  font-size:10.5px;
   font-weight:800;
-  color:#d6246e;
-  background:#fdeef6;
-  border:1px solid #f5c2dd;
+  color:#8b3dff;
+  background:#f4ecff;
+  border:1.5px solid #c9a5ff;
   border-radius:999px;
-  padding:4px 11px;
-  z-index:2;
+  padding:3px 9px;
+  z-index:3;
+  line-height:1.3;
 }
 #shop .item>b{
   display:block;
-  font-size:16.5px;
+  font-size:16px;
+  line-height:1.25;
   font-weight:800;
   color:#1b1526;
   white-space:nowrap;
@@ -177,13 +186,14 @@
 }
 #shop .item>small{
   display:block;
-  font-size:13px;
-  font-weight:600;
-  color:#7a7288;
+  font-size:12.5px;
+  font-weight:700;
+  color:#6f6a7a;
   margin:0 0 12px;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
+  line-height:1.3;
 }
 #shop .exp-tag{
   display:inline-flex;
@@ -203,12 +213,13 @@
   width:100%;
   border:0;
   border-radius:999px;
-  padding:13px 10px;
-  font-size:15px;
+  padding:9px 10px;
+  min-height:36px;
+  font-size:14.5px;
   font-weight:800;
   color:#fff;
-  background:linear-gradient(90deg,#9b4dff 0%,#e83e8c 55%,#ff7a18 100%);
-  box-shadow:0 5px 12px rgba(232,62,140,.24);
+  background:linear-gradient(90deg,#a855f7 0%,#e8458b 58%,#ff7a18 100%);
+  box-shadow:0 5px 12px rgba(232,62,140,.26);
   cursor:pointer;
   transition:transform .12s ease,opacity .12s ease;
 }

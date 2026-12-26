@@ -172,7 +172,7 @@ function mountVAP(spec){
     const act=S.own
       ?btn(S.on?'Active':'Lagayein',()=>{S.on=!S.on;if(S.on)spec.offOthers?.();redo()},'buy'+(S.on?' on':''))
       :btn('Buy',()=>window.shopPick({name:spec.name,basePrice:spec.price,preview:pvThumb,onBuy:onPick(false)}),'buy');
-    c.append(pv,el('b','',spec.name),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+spec.price+' coins'));
+    c.append(pv,el('b','',spec.name),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'💎 '+spec.price+' Diamonds'));
     if(S.own&&S.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(S.exp):'')));
     c.append(btn('▶ Dekhein',play,'buy prev'),act);
     if(S.own)c.append(btn('+ Days',()=>window.shopPick({name:spec.name,basePrice:spec.price,extend:true,preview:pvThumb,onBuy:onPick(true)}),'buy ext'));

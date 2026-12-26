@@ -34,7 +34,7 @@ const onPick=(extend)=>(days,cost)=>{if(coins<cost)return;coins-=cost;S.own=true
 const act=S.own
   ?btn(S.on?'Active':'Lagayein',()=>{S.on=!S.on;if(S.on)otherOff();redo()},'buy'+(S.on?' on':''))
   :btn('Buy',()=>window.shopPick({name:NAME,basePrice:PRICE,preview:pvThumb,onBuy:onPick(false)}),'buy');
-c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+PRICE+' coins'));
+c.append(pv,el('b','',NAME),el('small','',S.own?(S.on?'Lagi hui hai ✓':'Owned ✓'):'💎 '+PRICE+' Diamonds'));
 if(S.own&&S.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(S.exp):'')));
 c.append(btn('▶ Dekhein',play,'buy prev'),act);
 if(S.own)c.append(btn('+ Days',()=>window.shopPick({name:NAME,basePrice:PRICE,extend:true,preview:pvThumb,onBuy:onPick(true)}),'buy ext'));

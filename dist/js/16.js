@@ -2,8 +2,8 @@
 (()=>{const F=[['Default','']];
 let bg={};try{bg=JSON.parse(localStorage.getItem('htBg')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('htBg',JSON.stringify(bg))}catch(e){say('System','Photo badi hai, app band karne par save nahi rahegi')}};
-const DEF_MY_BG='linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.48)),url("assets/my-room-bg.jpg") center/cover no-repeat';
-const room=$('room'),apply=()=>{if(!cur)return;const v=bg[cur.n]||(cur.mine?DEF_MY_BG:'');if(v)room.style.background=v};
+const room=$('room'),apply=()=>{if(!cur)return;const v=bg[cur.n]||'';if(v)room.style.background=v};
+window.htRoomBgClear=()=>{if(cur&&bg[cur.n]){delete bg[cur.n];save()}};
 const d0=draw;draw=function(){d0();apply()};const e16=enter;enter=function(r){e16(r);apply()};
 const menu=el('div','pop');menu.id='bgm';menu.hidden=true;room.append(menu);
 const set=v=>{if(v)bg[cur.n]=v;else delete bg[cur.n];save();draw();build()};

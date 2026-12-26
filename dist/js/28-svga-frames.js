@@ -1,7 +1,7 @@
 (()=>{
 const FRAMES=[
-  {id:'fr1',name:'Sapphire Crescent',price:120,vip:'VIP 1',url:'assets/svga/1.svga'},
-  {id:'fr2',name:'Golden Lightning',price:180,vip:'VIP 2',url:'assets/svga/2.svga'}
+  {id:'fr1',name:'VIP 1 · Sapphire Wings',price:80,vip:'VIP 1',url:'assets/svga/1.svga',order:2},
+  {id:'fr2',name:'VIP 2 · Emerald Feathers',price:140,vip:'VIP 2',url:'assets/svga/2.svga',order:3}
 ];
 let S={own:{},active:''};
 try{const raw=JSON.parse(localStorage.getItem('htSvgaFr')||'{}');if(raw&&typeof raw=='object'){S.own=raw.own||{};S.active=raw.active||''}}catch(e){}
@@ -83,7 +83,7 @@ function buildCards(){
     const own=S.own[item.id];
     if(view=='bag'&&!own)return;
     const on=S.active==item.id;
-    const c=el('div','item sf-card');c.dataset.cat='frame';
+    const c=el('div','item sf-card');c.dataset.cat='frame';c.style.order=item.order||9;
     if(item.vip)c.append(el('span','vtag',item.vip));
     const pv=el('div','pv',photo?'':me[0]);
     if(photo)pv.style.backgroundImage=`url("${photo}")`;
@@ -100,7 +100,7 @@ function buildCards(){
     const act=own
       ?btn(on?'Active':'Lagayein',()=>{if(on)S.active='';else{S.active=item.id;window.htFrameOff?.()}refresh()},'buy'+(on?' on':''))
       :btn('Buy',()=>window.shopPick({name:item.name,basePrice:item.price,preview:pvThumb(item),onBuy:onPick(false)}),'buy');
-    c.append(pv,el('b','',item.name),el('small','',own?(on?'Lagi hui hai ✓':'Owned ✓'):'🪙 '+item.price+' coins'));
+    c.append(pv,el('b','',item.name),el('small','',own?(on?'Lagi hui hai ✓':'Owned ✓'):'💎 '+item.price+' Diamonds'));
     if(own&&own.exp)c.append(el('span','exp-tag','⏳ '+(window.shopExp?window.shopExp(own.exp):'')));
     c.append(act);
     if(own)c.append(btn('+ Days',()=>window.shopPick({name:item.name,basePrice:item.price,extend:true,preview:pvThumb(item),onBuy:onPick(true)}),'buy ext'));
