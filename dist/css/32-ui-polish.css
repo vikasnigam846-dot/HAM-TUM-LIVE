@@ -878,15 +878,111 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 #app.ht-dark #shop .item small{color:#a5a0b8!important}
 #app.ht-dark #shop .sbody .note-pill{background:#231b3d!important;color:#d8b4fe!important}
 
-/* Room (#room) & Floating Mini Room (#mini) aligned with Profile Cover palette */
-#room{background:linear-gradient(180deg,#1f0d36 0%,#2c1048 45%,#120c1f 100%)!important;color:#fff!important}
-#room #say{background:rgba(20,16,32,.86)!important;border:1px solid rgba(255,255,255,.16)!important}
-#room #send #say .go{background:#2d2042!important;color:#c4b5fd!important}
-#room #send.has #say .go{background:var(--ht-grad)!important;color:#fff!important}
-#room #send>#gf{background:var(--ht-grad)!important}
-#room #send>#more{background:rgba(24,18,38,.9)!important;border-color:rgba(255,255,255,.18)!important}
-#pwm,#morem,#emom{background:#181628!important;border-color:#342e52!important}
+/* Room (#room) — Default black background (NO !important so Room Themes & custom backgrounds work!), Profile UI glass/violet-pink controls */
+#room{background:#0a0a0f;color:#fff!important}
+#room header{background:transparent!important;padding:12px 12px 6px!important}
+#room header #title{
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 4px 16px rgba(0,0,0,.4)!important;
+  color:#fff!important;
+  backdrop-filter:blur(8px);
+}
+#room header #title b,#room header #title small{color:#fff!important}
+#room header #title small{opacity:.78!important}
+#join{
+  background:var(--ht-grad,linear-gradient(135deg,#8b5cf6,#ec4899))!important;
+  color:#fff!important;border:0!important;
+  box-shadow:0 2px 10px rgba(139,92,246,.4)!important;
+}
+#mem,#pw,#dots{
+  background:rgba(255,255,255,.1)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+#seats .seat b{
+  background:rgba(255,255,255,.08)!important;
+  border:1.5px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+#seats .seat.full b{
+  background:var(--ht-grad,linear-gradient(135deg,#8b5cf6,#ec4899))!important;
+  border-color:#d8b4fe!important;
+}
+#seats .seat>span{
+  background:rgba(0,0,0,.48)!important;
+  color:#f3f1f8!important;
+  border:1px solid rgba(255,255,255,.1);
+}
+#chat p{
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#f3f1f8!important;
+  border-radius:16px!important;
+  padding:7px 12px!important;
+  backdrop-filter:blur(6px);
+}
+#chat p span{color:#d8b4fe!important}
+#room #say{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(8px)}
+#room #send #say .go{background:rgba(255,255,255,.14)!important;color:#d8b4fe!important}
+#send.has #say .go,#room #send.has #say .go{background:var(--ht-grad)!important;color:#fff!important}
+#room #send>.rc,#room #send.typing>.rc{
+  background:rgba(255,255,255,.09)!important;
+  border:1.5px solid rgba(255,255,255,.22)!important;
+  color:#f3f1f8!important;
+}
+#room #send>#gf{background:var(--ht-grad)!important;border:0!important;color:#fff!important;box-shadow:0 4px 12px rgba(139,92,246,.35)!important}
+#room #send>#more{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important}
+#pwm,#morem,#emom,#bgm{
+  background:#171824!important;
+  border:1px solid #2e3148!important;
+  color:#f3f1f8!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.5)!important;
+}
+#pwm button,#morem button{color:#f3f1f8!important}
+#bgm .on{border-color:#a78bfa!important}
 #mini{background:var(--ht-grad) center/cover!important;border-color:#f472b6!important}
+
+/* Room Information Sheet (#sheet.ri), Profile Popup (#sheet.pf) & Theme Picker (.tht) matching Profile UI */
+#sheet.ri>.box{
+  background:var(--ht-card,#fff)!important;
+  color:var(--ht-ink,#1b1526)!important;
+  border-top:1px solid var(--ht-bd,#ece8f4)!important;
+}
+#sheet.ri>.box::before{background:var(--ht-bd-strong,#dcd5ec)!important}
+#sheet.ri #sh{color:var(--ht-ink,#1b1526)!important;font-size:20px!important;font-weight:900!important}
+#sheet.ri .rg{
+  background:var(--ht-card-2,#faf9fd)!important;
+  border:1px solid var(--ht-bd,#ece8f4)!important;
+}
+#sheet.ri .rg>*{border-bottom-color:var(--ht-bd,#ece8f4)!important}
+#sheet.ri .rg button,#sheet.ri .rg span,#sheet.ri .rg em{color:var(--ht-ink,#1b1526)!important}
+#sheet.ri .rg small{color:var(--ht-muted,#6b647d)!important;opacity:1!important}
+#sheet.ri .rg i{background:var(--ht-grad,linear-gradient(135deg,#8b5cf6,#ec4899))!important;color:#fff!important}
+#sheet.ri .rg .cv1{border-color:#8b5cf6!important;background:var(--ht-grad) center/cover!important;color:#fff!important}
+#sheet.ri .rg .lv1{background:var(--ht-grad)!important;color:#fff!important;font-weight:800}
+#sheet.ri .rg .an>.oe{border-color:#8b5cf6!important;color:var(--ht-accent,#6d28d9)!important}
+#sheet.ri .rg .sw{background:var(--ht-bd-strong,#d4d0e2)!important}
+#sheet.ri .rg .sw::after{background:#fff!important}
+#sheet.ri .rg .sw.on{background:var(--ht-grad)!important}
+
+#sheet.pf>.box{
+  background:var(--ht-card,#fff)!important;
+  color:var(--ht-ink,#1b1526)!important;
+  border-top:1px solid var(--ht-bd,#ece8f4)!important;
+}
+#sheet.pf .pc h3,#sheet.pf .pid,#sheet.pf .pname{color:var(--ht-ink,#1b1526)!important}
+#sheet.pf .idb,#sheet.pf .tl button,#sheet.pf .c3,#sheet.pf .dm3{
+  background:var(--ht-card-2,#faf9fd)!important;
+  border-color:var(--ht-bd,#ece8f4)!important;
+  color:var(--ht-ink,#1b1526)!important;
+}
+#sheet.pf .bt button{border-color:var(--ht-bd-strong,#e2daf2)!important;color:var(--ht-ink,#1b1526)!important}
+#sheet.pf .bt button+button{background:var(--ht-grad)!important;color:#fff!important;border:0!important}
+#sheet.pf .tl button.on{border-color:#8b5cf6!important;background:var(--ht-pill,#f3ecff)!important}
+.tht i{border-color:var(--ht-bd-strong,#e2daf2)!important}
+.tht.on i{border-color:#8b5cf6!important;box-shadow:0 0 0 3px rgba(139,92,246,.3)}
 
 /* Splash & Auth aligned with Profile Hero palette */
 #splash,#auth{
