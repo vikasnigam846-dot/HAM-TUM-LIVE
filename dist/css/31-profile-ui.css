@@ -903,3 +903,19 @@ textarea.pe-inp{resize:none;min-height:76px}
 .vp-identity .np-name{font-size:24px!important;letter-spacing:3px!important;margin:0 0 6px!important}
 /* VIP card: narrower and taller */
 .vp-diamond{width:56%!important;max-width:270px!important;height:142px!important;min-height:142px!important}
+/* Tighten cover and center the avatar over its lower edge */
+.vp-cover{height:230px!important;margin-left:22px!important;margin-right:22px!important;border-radius:0 0 22px 22px!important}
+.vp-cover-tools{left:12px!important;right:12px!important}
+.vp-top{margin-top:-39px!important}
+.vp-avatar-wrap{width:78px!important;height:78px!important;margin-bottom:4px!important}
+/* Bring the profile details and cards a little closer together */
+.vp-identity{padding-bottom:13px!important}
+.vp-identity .np-name{font-size:22px!important;margin-bottom:4px!important}
+.vp-identity .np-idrow{margin-bottom:9px!important}
+.vp-identity .np-chips{margin-bottom:12px!important}
+.vp-identity .np-stats{margin-bottom:12px!important}
+.vp-diamond{width:53%!important;height:126px!important;min-height:126px!important}
+.np-rel{padding:12px 10px!important;margin-bottom:10px!important}
+.np-rcir{width:43px!important;height:43px!important}
+.np-couple-pair .np-rcir{width:35px!important;height:35px!important}
+.np-mrow{padding:11px 12px!important;font-size:13px!important}
