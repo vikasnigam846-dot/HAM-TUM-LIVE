@@ -3073,34 +3073,66 @@ function openFeedbackPage(){
 
 function openVIPPage(){
   openSub('VIP Center',(bd,refresh)=>{
-    const list=[
-      ['Ankur',140],['Sitara',45],['Heera',195],['Shola',12],['Titli',285],
-      ['Sher',30],['Dragon',165],['Samrat',260],['Rocket King',335]
+    const tiers=[
+      ['Emerald Crown','#0b5b43','#26c89a','♞'],['Sapphire Wing','#124b98','#65c8ff','✦'],
+      ['Ruby Flame','#8b2147','#ff83a7','🔥'],['Solar Knight','#9b5b12','#ffd36a','☀'],
+      ['Amethyst Heart','#642b91','#e28cff','♥'],['Aurora King','#165b83','#7ce8ee','✧'],
+      ['Celestial Dragon','#4e267f','#d1a1ff','🐉']
     ];
-    const hero=el('div','ps-hero-card');
-    hero.innerHTML=`<div class="ps-hero-ic">${HT_ICONS.svg('crown',28)}</div><div><b>${vipOn?('VIP Level '+vip+' Active'):'VIP Normal'}</b><small>${vipOn?'Entry & profile VIP badge active hai':'Neeche se VIP level select karke try karein'}</small></div>`;
-    if(vipOn){
-      const off=el('button','ps-pill-btn danger','Turn Off');off.type='button';
-      off.onclick=()=>{if(typeof htRemoveVip=='function')htRemoveVip();else{vipOn=false;profile()}refresh()};
-      hero.append(off);
-    }
-    const grid=el('div','ps-vip-grid');
-    list.forEach(([nm,hue],i)=>{
-      const lv=i+1,on=vipOn&&vip==lv;
-      const b=el('button','ps-vip-card'+(on?' on':''));b.type='button';
-      b.style.setProperty('--vh',hue);
-      b.innerHTML=`<span class="ps-vip-ic">${HT_ICONS.svg('crown',20)}</span><b>VIP ${lv}</b><small>${nm}</small><span class="ps-vip-tag">${on?'Active ✓':'Apply'}</span>`;
-      const vipFrameId=({1:'vip1',2:'vip2',5:'vip5'})[lv];
-      if(vipFrameId)window.svgaFr?.preview(vipFrameId,b.querySelector('.ps-vip-ic'));
-      b.onclick=()=>{
-        if(typeof htApplyVip=='function')htApplyVip(lv);
-        else{vip=lv;vipOn=true;frame=0;profile()}
+    const costs=[50,100,150,200,250,300,350];
+    let selected=Math.max(1,Math.min(7,vipOn?Number(vip)||1:1));
+    const page=el('div','vip-center-page');
+    const tabs=el('div','vip-level-tabs');
+    const hero=el('section','vip-showcase');
+    const heading=el('div','vip-showcase-head');
+    const art=el('div','vip-showcase-art');
+    const title=el('b','vip-showcase-title');
+    const subtitle=el('span','vip-showcase-sub');
+    const benefitsTitle=el('h3','vip-benefits-title');
+    const benefits=el('div','vip-benefit-grid');
+    const buyBar=el('div','vip-buybar');
+    const draw=()=>{
+      tabs.replaceChildren();
+      tiers.forEach(([name,bg,accent,mark],i)=>{
+        const lv=i+1,b=el('button','vip-level-tab'+(selected==lv?' on':''),'VIP '+lv);b.type='button';
+        b.style.setProperty('--vip-bg',bg);b.style.setProperty('--vip-accent',accent);
+        b.onclick=()=>{selected=lv;draw()};tabs.append(b);
+      });
+      const [name,bg,accent,mark]=tiers[selected-1],isActive=vipOn&&Number(vip)==selected;
+      hero.style.setProperty('--vip-bg',bg);hero.style.setProperty('--vip-accent',accent);
+      benefitsTitle.textContent='VIP '+selected+' PRIVILEGES';
+      heading.replaceChildren(el('span','vip-crown',mark),el('div','vip-hero-copy',null));
+      heading.lastChild.append(el('small','','HAM TUM LIVE'),el('b','','VIP '+selected+' · '+name));
+      art.replaceChildren(el('span','vip-stage-mark',mark));
+      const vipFrameId=({1:'vip1',2:'vip2',5:'vip5'})[selected];
+      if(vipFrameId)window.svgaFr?.preview(vipFrameId,art);
+      title.textContent=isActive?'ACTIVE VIP '+selected:'VIP '+selected+' DECORATION';
+      subtitle.textContent='Level '+selected+' · '+name;
+      const items=[['medal','Special Medal'],['frame','Special Frame'],['vehicle','Special Vehicle'],['card','Name Card'],['entry','VIP Entrance'],['bubble','Special Bubble']];
+      benefits.replaceChildren(...items.map(([ic,label],idx)=>{
+        const c=el('div','vip-benefit-card t'+idx);const markEl=el('span','vip-benefit-art');
+        const icons={medal:'✹',frame:'◉',vehicle:'✦',card:'▣',entry:'➤',bubble:'▱'};
+        markEl.textContent=icons[ic];c.append(markEl,el('b','',label),el('small','',`VIP ${selected} style`));return c;
+      }));
+      const price=costs[selected-1];
+      const balance=el('div','vip-buy-balance');balance.append(el('small','','Demo coin balance'),el('b','','🪙 '+(typeof coins=='number'?coins:0)));
+      const purchase=el('button','vip-buy-btn',isActive?'✓ VIP '+selected+' Active':'Purchase VIP '+selected+' · 🪙 '+price);purchase.type='button';purchase.disabled=isActive;
+      purchase.onclick=()=>{
+        if(isActive)return;
+        if(coins<price){sheet('Coins kam hain',[el('p','','Is VIP level ke liye '+price+' demo coins chahiye. Aapke paas '+coins+' hain.'),btn('Wallet kholein',()=>feature('Wallet'),'rb')]);return}
+        coins-=price;
+        try{const state=readLS('htShop',{});state.coins=coins;saveLS('htShop',state)}catch(e){}
+        if(typeof htApplyVip=='function')htApplyVip(selected);else{vip=selected;vipOn=true;profile()}
         if(vipFrameId)window.svgaFr?.apply(vipFrameId);
-        refresh();
+        window.shopSyncBal?.();profile();refresh();
       };
-      grid.append(b);
-    });
-    bd.append(hero,grid);
+      buyBar.replaceChildren(balance,purchase);
+    };
+    hero.replaceChildren(heading,art,title,subtitle);
+    benefitsTitle.textContent='VIP '+selected+' PRIVILEGES';
+    page.append(tabs,hero,benefitsTitle,benefits,buyBar);
+    bd.append(page);
+    draw();
   });
 }
 
