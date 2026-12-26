@@ -525,14 +525,11 @@ function render(){
   const diamondCard=el('button','vp-diamond');diamondCard.type='button';diamondCard.onclick=()=>feature('Wallet');
   diamondCard.append(el('b','','💎 Diamond'),el('span','','0'),el('i','','›'));
   const balances=el('div','vp-balances');balances.append(walletCard,diamondCard);
-  const familyBand=el('button','vp-family');familyBand.type='button';familyBand.onclick=openFamily;
-  familyBand.append(el('span','vp-family-icon','👑'),el('span','vp-family-copy',fam.name||'Family · Sweet Home'),el('span','vp-family-view','View ›'));
-
   const community=el('div','vp-community');
   community.append(el('h3','','Room and Community'));
   const extras=el('div','vp-extras');extras.append(myRoomCard,two,famCard);
   community.append(extras);
-  vipProfile.append(coverHero,vpTop,balances,familyBand,relBox,groups,community);
+  vipProfile.append(coverHero,vpTop,balances,relBox,groups);
   root.replaceChildren(vipProfile);
   if(window.svgaFr?.sync)window.svgaFr.sync();
   const pbg=readLS('htPBG',{});
