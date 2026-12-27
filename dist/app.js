@@ -2865,7 +2865,7 @@ function openRelPage(focusSlot){
     const currentCp=cp['@me']||rel.couple||'';
     let cpHero=null;
     if(currentCp){
-      cpHero=el('div','ps-cp-hero');
+      cpHero=el('div','ps-cp-hero');const cpVideo=el('video','cp-profile-video');cpVideo.src='assets/cp-profile-video.mp4';cpVideo.muted=true;cpVideo.loop=true;cpVideo.autoplay=true;cpVideo.playsInline=true;cpHero.append(cpVideo);cpVideo.play().catch(()=>{});
       const pair=el('div','ps-cp-pair');
       const myPhoto=readLS('htMe',{}).photo||'';
       const meAv=el('span','ps-cp-avatar',myPhoto?'':(me||'A')[0]);
@@ -3198,7 +3198,7 @@ function render(){
 
   /* Double Couple Slot */
   const cpName=cp['@me']||rel.couple||'';
-  const cpBtn=el('button','np-rslot');cpBtn.type='button';
+  const cpBtn=el('button','np-rslot'+(cpName?' cp-video-active':''));cpBtn.type='button';if(cpName){const cpVideo=el('video','cp-profile-video');cpVideo.src='assets/cp-profile-video.mp4';cpVideo.muted=true;cpVideo.loop=true;cpVideo.autoplay=true;cpVideo.playsInline=true;cpBtn.append(cpVideo);cpVideo.play().catch(()=>{})}
   const pair=el('div','np-couple-pair');
   const meCir=el('div','np-rcir',photo?'':(me||'A')[0]);
   if(photo)meCir.style.backgroundImage=`url("${photo}")`;
