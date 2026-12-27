@@ -74,7 +74,7 @@ const flag={Trend:'🔥',India:'🇮🇳',Egypt:'🇪🇬',Russia:'🇷🇺'};
 function tags(r){const d=el('div','tags');d.append(el('span','tag '+r.l,flag[r.l]+' '+r.l),el('span','tag',r.t),el('span','tag','👥 '+r.v));return d}
 function home(){navDraw();chips('tabs',['Live','Voice','PK','Call','Follow'],tab,x=>{tab=x;home()});chips('lands',['Trend','India','Egypt','Russia'],land,x=>{land=x;home()});
 const q=$('q').value.toLowerCase(),list=rooms.filter(r=>(tab=='Follow'?r.f:r.t==tab)&&(land=='Trend'||r.l==land)&&r.n.toLowerCase().includes(q));
-$('grid').replaceChildren(...list.map((r,i)=>{const c=el('button','c');c.style.background=`linear-gradient(160deg,hsl(${(rooms.indexOf(r)*67+280)%360} 65% 52%),#24103a)`;c.append(el('i','',r.n[0]),el('b','',(r.pin?'🔒 ':'')+r.n),tags(r));c.onclick=()=>r.pin&&!r.mine?ask('Room locked hai. PIN daalein',p=>p==r.pin?enter(r):ask('Galat PIN. Dobara daalein',p=>p==r.pin&&enter(r))):enter(r);return c}));
+$('grid').replaceChildren(...list.map((r,i)=>{const c=el('button','c');c.style.background=`linear-gradient(160deg,hsl(${(rooms.indexOf(r)*67+280)%360} 65% 52%),#24103a)`;const onlineCount=new Set([...(r.members||[]),...(r.seats||[]).filter(Boolean)]).size||1;c.append(el('i','',r.n[0]),el('b','',(r.pin?'🔒 ':'')+r.n),el('small','room-online-count','🟢 '+onlineCount+' online'),tags(r));c.onclick=()=>r.pin&&!r.mine?ask('Room locked hai. PIN daalein',p=>p==r.pin?enter(r):ask('Galat PIN. Dobara daalein',p=>p==r.pin&&enter(r))):enter(r);return c}));
 if(!list.length)$('grid').append(el('p','','Yahan abhi koi room nahi. + Room se banayein.'))}
 function say(n,t){cur.chat.push([n,t]);draw()}
 function draw(){$('title').textContent=cur.n;$('lock').innerHTML=HT_ICONS.svg(cur.pin?'lock':'unlock',16);$('lock').setAttribute('aria-label',cur.pin?'Locked':'Lock room');
@@ -1692,7 +1692,7 @@ item('exit','Room se Bahar','Room chhod kar home jaayein','rexit','t-exit');
 $('rexit').after(pw);$('room').append(menu);
 pw.onclick=e=>{e.stopPropagation();if($('morem'))$('morem').hidden=true;if($('emom'))$('emom').hidden=true;menu.hidden=!menu.hidden};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.hidden=true});
-const mini=$('mini'),paint=()=>{if(mini.hidden)return;const t=mini.firstElementChild.textContent.replace('🎤 ','').split(' · ')[0],r=rooms.find(x=>x.n.slice(0,18)==t);if(!r)return;const c=covers[r.n];mini.style.backgroundImage=c?`url("${c}")`:'';mini.dataset.letter=c?'':r.n[0]};
+const mini=$('mini'),paint=()=>{if(mini.hidden)return;const t=mini.firstElementChild.textContent.replace('🎤 ','').split(' · ')[0],r=rooms.find(x=>x.n.slice(0,18)==t);if(!r)return;const c=covers[r.n];mini.style.backgroundImage=c?`url("${c}")`:'';mini.dataset.letter=c?'':r.n[0];let badge=mini.querySelector('.mini-music-badge');if(!badge){badge=el('span','mini-music-badge','♫');mini.append(badge)}badge.hidden=!(mediaRoom===r&&(mus.name||mpl?.name||vk))};
 new MutationObserver(paint).observe(mini,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
 mini.setAttribute('role','button');mini.setAttribute('aria-label','Room mein wapas');
 mini.addEventListener('click',e=>{if(e.target==mini)mini.querySelector('.go').click()});})();
