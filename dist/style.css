@@ -3831,3 +3831,5 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 #profile.np-dark .vp-diamond{background:linear-gradient(135deg,#162d49,#1c2843)!important;border-color:#345a85!important;color:#e5f5ff!important}
 #profile.np-dark .vp-diamond>span{color:#a8d8ff!important}
 @media(max-width:380px){.vip-showcase{grid-template-columns:minmax(0,1fr) 88px;min-height:145px;padding:16px 13px}.vip-new-hero-copy b{font-size:20px}.vip-new-hero-copy strong{font-size:17px}.vip-new-hero-art{width:82px;height:82px}.vip-feature-frame{gap:10px;padding:12px}.vip-feature-art{flex-basis:72px;width:72px;height:72px}.vip-benefit-row{font-size:14px}}
+.tht-add{cursor:pointer}.tht-add .tht-plus{font-size:42px!important;font-weight:300!important;color:#8b5cf6;background:linear-gradient(145deg,#f4eaff,#e7f7ff);border-style:dashed!important}
+.vip-level-tab{display:flex;align-items:center;gap:5px}.vip-level-tab small{font-size:10px;opacity:.82}.vip-level-tab i{font-style:normal;font-size:13px}
