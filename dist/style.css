@@ -3848,3 +3848,4 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 .room-online-count{color:#ff505b!important;font-weight:900!important;letter-spacing:.5px}
 #sheet .pdp{width:104px!important;height:104px!important;border-radius:50%!important;background-clip:padding-box!important;background-size:cover!important;background-position:center!important}
 #sheet .pdp canvas.sv-anim,#sheet .pdp .sv-anim{width:140%!important;height:140%!important}
+.pbg-video-host{position:relative!important;isolation:isolate;overflow:hidden!important}.pbg-motion{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important;pointer-events:none!important;border-radius:inherit!important}.pbg-video-host>*:not(.pbg-motion){position:relative;z-index:1}
