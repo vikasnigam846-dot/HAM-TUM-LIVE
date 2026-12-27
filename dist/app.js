@@ -1687,7 +1687,7 @@ const ic=el('span','pwm-ic');ic.innerHTML=HT_ICONS.svg(icon,17);
 const tx=el('span','pwm-tx');tx.append(el('b','',label),el('small','',sub));
 b.append(ic,tx);b.onclick=()=>{menu.hidden=true;$(id).click()};menu.append(b)};
 
-item('exit','Room se Bahar','Room chhod kar home jaayein','rexit','t-exit');
+item('minimize','Minimize Room','Mini player mein chalayein','rmin','t-min');item('exit','Room se Bahar','Room chhod kar home jaayein','rexit','t-exit');
 $('rexit').after(pw);$('room').append(menu);
 pw.onclick=e=>{e.stopPropagation();if($('morem'))$('morem').hidden=true;if($('emom'))$('emom').hidden=true;menu.hidden=!menu.hidden};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.hidden=true});
