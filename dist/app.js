@@ -2455,7 +2455,7 @@ const WM_SVG=`<svg class="pbg-wm" viewBox="0 0 180 200" xmlns="http://www.w3.org
 </svg>`;
 
 const ITEMS=[
-  {id:'silver_sword',name:'Silver Sword',price:400,vip:'VIP',cls:'pbg-silver'},{id:'aurora_video',name:'Aurora Motion Profile Background',price:500,cls:'pbg-video',video:'assets/profile-bg-video.mp4'}
+  {id:'silver_sword',name:'Silver Sword',price:400,vip:'VIP',cls:'pbg-silver'},{id:'ice_wolf_profile',name:'Ice Wolf VIP2 Profile Background',price:280,vip:'VIP 2',cls:'pbg-video',video:'assets/vap/ice-wolf-vip2.mp4'}
 ];
 
 let S={own:{},active:''};
@@ -3511,28 +3511,7 @@ mountVAP({
   offOthers:()=>{window.lv2?.off();window.vip9?.off();window.goddessEntry?.off();window.entryNew?.off?.();window.videoEntry?.off?.()}
 });
 
-/* 2. Ice Wolf VIP2 Join (Horizontal FloatingJoin tab — independent from Entry!) */
-mountVAP({
-  global:'vapWolf',
-  cls:'vap-wolf',
-  lsKey:'htFJWolf',
-  cat:'fjoin',
-  isFull:false,
-  name:'Ice Wolf VIP2 Join',
-  price:280,
-  vip:'VIP 2',
-  bg:'linear-gradient(135deg,#081529,#103358,#071222)',
-  fallbackEmoji:'🐺',
-  seekSec:1.2,
-  cfg:{url:'assets/vap/ice-wolf-vip2.mp4',videoW:752,videoH:320,w:750,h:210,rgb:[0,0,750,210],alpha:[0,214,375,105]},
-  overlay:()=>{
-    const p=el('div','',((typeof me=='string'&&me)||'Aap')+' room mein aaye ✨');
-    p.style.cssText='margin-top:-10px;padding:4px 14px;border-radius:999px;background:rgba(5,20,44,.78);border:1px solid rgba(130,220,255,.55);color:#fff;font:800 12.5px system-ui;box-shadow:0 4px 14px rgba(0,180,255,.35);backdrop-filter:blur(4px)';
-    return p;
-  },
-  stopOthers:()=>{window.htFJ?.stop()},
-  offOthers:()=>{window.htFJ?.off?.()}
-});
+
 })();
 
 ;
