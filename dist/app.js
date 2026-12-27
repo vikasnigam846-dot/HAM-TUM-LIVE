@@ -3070,10 +3070,10 @@ function openFeedbackPage(){
 function openVIPPage(){
   openSub('VIP Center',(bd,refresh)=>{
     const tiers=[
-      ['Emerald','#064b39','#20bd82','♞'],['Sapphire','#124b98','#65c8ff','✦'],
-      ['Gold','#70441c','#d59a38','✹'],['Ruby','#8b2147','#ff83a7','🔥'],
-      ['Amethyst','#642b91','#e28cff','♥'],['Aurora','#165b83','#7ce8ee','✧'],
-      ['Celestial','#4e267f','#d1a1ff','🐉']
+      ['Emerald','#064e3b','#10b981','💚'],['Sapphire','#123b85','#60a5fa','💙'],
+      ['Gold','#70441c','#f59e0b','💛'],['Ruby','#7f1d1d','#ef4444','❤️'],
+      ['Diamond','#4c1d95','#a855f7','💎'],['Platinum','#334155','#cbd5e1','⚪'],
+      ['SVIP Legend','#713f12','#facc15','👑']
     ];
     const costs=[100,300,700,1500,3000,5000,10000];
     let selected=Math.max(1,Math.min(7,vipOn?Number(vip)||1:1));
