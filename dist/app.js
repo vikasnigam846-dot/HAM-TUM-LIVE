@@ -3098,8 +3098,8 @@ function openVIPPage(){
       const vipFrameId=({1:'vip1',2:'vip2',5:'vip5'})[selected];if(vipFrameId)window.svgaFr?.preview(vipFrameId,heroArt);
       const frameTitle=el('b','','VIP '+selected+' Special Frame');
       const frameName=el('strong','','VIP '+selected+' · '+name+' Edition');
-      const frameHint=el('small','',isActive?'Unlocked and ready to use':'Get VIP '+selected+' to unlock this special frame');const sourcePreview=el('a','vip-source-preview','Uploaded VIP '+selected+' design ↗');sourcePreview.href='assets/vip-pages/VIP'+selected+'.html';sourcePreview.target='_blank';sourcePreview.rel='noopener';
-      featureCopy.replaceChildren(frameTitle,frameName,frameHint,sourcePreview);
+      const frameHint=el('small','',isActive?'Unlocked and ready to use':'Get VIP '+selected+' to unlock this special frame');
+      featureCopy.replaceChildren(frameTitle,frameName,frameHint);
       featureArt.replaceChildren(el('span','vip-stage-mark',mark));if(vipFrameId)window.svgaFr?.preview(vipFrameId,featureArt);
       frame.replaceChildren(featureArt,featureCopy);
       benefitsTitle.textContent='VIP '+selected+' Benefits';
