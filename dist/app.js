@@ -479,7 +479,7 @@ const fullBg=u=>`url("${u}") center/contain no-repeat,linear-gradient(#000a,#000
 const savedRoomWallpapers=(()=>{try{const a=JSON.parse(localStorage.getItem('htThemes')||'[]').filter(x=>typeof x==='string'&&x).slice(0,4);localStorage.setItem('htThemes',JSON.stringify(a));return a}catch(e){return []}})();
 const THEMES=savedRoomWallpapers.map((u,i)=>['Wallpaper '+(i+1),fullBg(u),u]);
 if(!THEMES.length){const u='/assets/my-room-bg.jpg';THEMES.push(['Wallpaper 1',fullBg(u),u])}
-const GIFTS=[['🌹','Gulab',10],['🍫','Chocolate',20],['💍','Ring',50],['🚗','Car',100],['👑','Crown',200],['🎬','Video Gift',300]];
+const GIFTS=[['🌹','Gulab',10],['🍫','Chocolate',20],['💍','Ring',50],['🚗','Car',100],['👑','Crown',200],['🎬','Video Gift',300],['svga:assets/svga/songli1.svga','Songli SVGA Gift',450]];
 const TR=[['🎵 Romantic',[0,4,7,12,11,7,9,4],220],['🎶 Party',[0,0,7,7,9,9,7,5],262],['🌙 Chill',[0,3,7,10,7,3,5,0],196]];
 const adm=()=>cur.mine||(cur.admins||[]).includes(me),only=()=>say('System','Yeh option sirf admin ke liye hai'),hide=()=>$('sheet').hidden=true,P=x=>el('p','',x);
 let mus={tm:null,au:null,name:''};
@@ -489,7 +489,7 @@ function kick(n){cur.seats=cur.seats.map(s=>s==n?null:s);cur.admins=cur.admins.f
 function toggleAdmin(n){if(cur.admins.includes(n))cur.admins=cur.admins.filter(x=>x!=n);else cur.admins.push(n);say('System',n+(cur.admins.includes(n)?' ab admin hai 👮':' ab admin nahi hai'))}
 function pm(n){hide();dms[n]=dms[n]||['Namaste 👋'];open=n;show('msgs');inbox()}
 function userMenu(n){const c=[btn('💬 Private message',()=>pm(n),'rb'),btn('🎁 Gift bhejein',()=>giftSheet(n),'rb')];if(adm())c.push(btn(cur.admins.includes(n)?'👮 Admin hatayein':'👮 Admin banayein',()=>{toggleAdmin(n);userMenu(n)},'rb'),btn('🚪 Seat se hatayein',()=>{hide();kick(n)},'rb'));sheet(n,c)}
-function gfx(i,text){const o=el('div','gfx');if(i==='🎬'){const v=el('video','gift-video');v.src='/assets/video-gift.mp4';v.autoplay=true;v.muted=true;v.playsInline=true;v.loop=false;o.append(v)}else for(let k=0;k<14;k++){const s=el('span','',i);s.style.left=(k*7%92)+'%';s.style.animationDelay=(k%6)*.15+'s';o.append(s)}o.append(el('b','',text));$('app').append(o);setTimeout(()=>o.remove(),i==='🎬'?9000:3200)}
+function gfx(i,text){const o=el('div','gfx');if(i==='🎬'){const v=el('video','gift-video');v.src='/assets/video-gift.mp4';v.autoplay=true;v.muted=true;v.playsInline=true;v.loop=false;o.append(v)}else if(String(i).startsWith('svga:')){const c=el('canvas','gift-svga');o.append(c);window.HT_SVGA?.load(String(i).slice(5)).then(m=>{c.width=m.w;c.height=m.h;let n=0;const tick=()=>{if(!c.isConnected)return;window.HT_SVGA.paint(c.getContext('2d'),m,n++%m.n);setTimeout(tick,1000/m.fps)};tick()}).catch(()=>{})}else for(let k=0;k<14;k++){const s=el('span','',i);s.style.left=(k*7%92)+'%';s.style.animationDelay=(k%6)*.15+'s';o.append(s)}o.append(el('b','',text));$('app').append(o);setTimeout(()=>o.remove(),i==='🎬'?9000:String(i).startsWith('svga:')?6000:3200)}
 function giftSheet(sel){const users=cur.seats.filter(s=>s&&s!=me);sel=sel||'Poora room';const who=el('div','pick'),g=el('div','pick');who.append(...['Poora room',...users].map(u=>btn(u,()=>giftSheet(u),u==sel?'sel':'')));g.append(...GIFTS.map(([i,n,p])=>btn(`${i} ${n} · ${p}`,()=>{if(coins<p)return sheet('Coins kam hain',[P('Aapke paas '+coins+' demo coins hain. Profile → Sign-in se 20 coins lein.')]);coins-=p;hide();gfx(i,`${me} ne ${sel} ko ${i} ${n} bheja`);say(me,`${i} ${n} bheja → ${sel}`)})));sheet('🎁 Gift · 🪙 '+coins,[P('Kisko bhejna hai:'),who,P('Gift chunein:'),g,el('small','','Demo coins hain, asli paise nahi.')])}
 function privSheet(){const l=[...new Set([...cur.seats.filter(s=>s&&s!=me),'Ham Tum Team'])];sheet('💬 Private message',[P('Kisko message karna hai?'),...l.map(n=>btn(n,()=>pm(n),'rb'))])}
 function gameSheet(){const play=t=>{hide();say(me,t)},seated=cur.seats.filter(Boolean),rnd=n=>1+Math.floor(Math.random()*n);sheet('🎮 Games',[btn('🎲 Dice',()=>play('🎲 Dice: '+rnd(6)),'rb'),btn('🪙 Sikka uchhalein',()=>play('🪙 '+(rnd(2)==1?'Heads':'Tails')),'rb'),btn('🎯 Lucky number (1-100)',()=>play('🎯 Lucky number: '+rnd(100)),'rb'),btn('🍀 Lucky draw (seat wale)',()=>play('🍀 Lucky winner: '+seated[rnd(seated.length)-1]),'rb'),btn('💘 Love meter',()=>play('💘 Love meter: '+rnd(100)+'%'),'rb')])}
@@ -1862,7 +1862,7 @@ const ph=el('div','ph',x.pic?'':x.from[0]);if(x.pic)ph.style.backgroundImage=`ur
 const t=el('div','tx');t.append(el('b','',x.from),el('span','',x.to+' ko '+x.name+' bheja · '+x.price+' coins'));
 b.append(ph,t,el('div','gi',x.icon));$('room').append(b);busy=b;
 const done=()=>{if(busy!==b)return;b.remove();busy=null;next()};b.addEventListener('animationend',e=>{if(e.target===b&&e.animationName=='gbrun')done()});setTimeout(done,5600)};
-const G=[['🌹','Gulab',10],['🍫','Chocolate',20],['💍','Ring',50],['🚗','Car',100],['👑','Crown',200],['🎬','Video Gift',300]];
+const G=[['🌹','Gulab',10],['🍫','Chocolate',20],['💍','Ring',50],['🚗','Car',100],['👑','Crown',200],['🎬','Video Gift',300],['svga:assets/svga/songli1.svga','Songli SVGA Gift',450]];
 const s0=say;say=function(n,t){s0(n,t);const m=String(t).match(/^(\S+) (.+?) bheja → (.+)$/u);if(!m)return;const g=G.find(g=>g[1]==m[2]);if(!g)return;
 q.push({from:n,to:m[3],icon:g[0],name:g[1],price:g[2],pic:n==me?photo:''});next()};
 ['back','rmin'].forEach(id=>$(id)?.addEventListener('click',()=>{q.length=0;busy?.remove();busy=null}))})();
@@ -3063,7 +3063,7 @@ function openFeedbackPage(){
 function openVIPPage(){
   openSub('VIP Center',(bd,refresh)=>{
     const tiers=[
-      ['Emerald','#064b39','#20bd82','♞'],['Sapphire','#124b98','#65c8ff','✦'],
+      ['Emerald','#064b39','#20bd82','♞'],['Sapphire','#124b98','#65c8ff','❄️'],
       ['Gold','#70441c','#d59a38','✹'],['Ruby','#8b2147','#ff83a7','🔥'],
       ['Amethyst','#642b91','#e28cff','♥'],['Aurora','#165b83','#7ce8ee','✧'],
       ['Celestial','#4e267f','#d1a1ff','🐉']
