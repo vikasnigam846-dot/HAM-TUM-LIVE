@@ -3852,3 +3852,28 @@ html.ht-dark-root,html.ht-dark-root body{background:#101018!important;color:#f3f
 #mini .grow{display:none!important}
 .gfx .gift-svga{position:absolute;left:50%;top:48%;width:min(76vw,320px);height:auto;max-height:60vh;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 0 18px #7deaffaa)}
 .ps-cp-hero,.np-rslot.cp-video-active{position:relative!important;overflow:hidden!important;isolation:isolate}.cp-profile-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:.25!important;z-index:0!important;pointer-events:none!important;border-radius:inherit!important}.ps-cp-hero>*:not(.cp-profile-video),.np-rslot.cp-video-active>*:not(.cp-profile-video){position:relative;z-index:1}.np-rslot.cp-video-active .np-rtag{background:#7d2862dd!important;color:#fff!important}
+
+/* My Seat controls: replaces the self-profile popup while seated in a room */
+#sheet.seat-self-ui{z-index:46!important}
+#sheet.seat-self-ui #sh{display:none}
+#sheet.seat-self-ui>.box{max-height:76%!important;padding:12px 16px max(22px,env(safe-area-inset-bottom))!important;border-radius:30px 30px 0 0!important;background:linear-gradient(160deg,var(--ht-card,#fff),var(--ht-card-2,#faf9fd))!important}
+#sheet.seat-self-ui .seat-self{position:relative;padding:8px 2px 2px;color:var(--ht-ink,#1b1526)}
+#sheet.seat-self-ui .ss-hero{display:flex;align-items:center;gap:16px;padding:18px;border-radius:24px;background:var(--ht-grad,linear-gradient(135deg,#8b5cf6,#ec4899));color:#fff;box-shadow:0 10px 24px rgba(139,92,246,.2)}
+#sheet.seat-self-ui .ss-avatar{position:relative;display:grid;place-items:center;flex:none;width:78px;height:78px;border-radius:50%;border:3px solid #fff;background-color:#6d28d9;background-position:center;background-size:cover;color:#fff;font-size:30px;font-weight:900;box-shadow:0 4px 16px #29104055}
+#sheet.seat-self-ui .ss-avatar .ss-frame{position:absolute!important;inset:-12px!important;width:calc(100% + 24px)!important;height:calc(100% + 24px)!important;object-fit:contain;pointer-events:none}
+#sheet.seat-self-ui .ss-head{min-width:0;text-align:left}
+#sheet.seat-self-ui .ss-kicker{display:block;color:#fff!important;opacity:.82!important;font-size:10px;font-weight:900;letter-spacing:1.5px}
+#sheet.seat-self-ui .ss-head h3{margin:4px 0;color:#fff!important;font-size:23px;font-weight:900}
+#sheet.seat-self-ui .ss-head p{margin:0;color:#fff!important;opacity:.9!important;font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet.seat-self-ui .ss-status{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px auto 16px;padding:9px 13px;width:max-content;max-width:100%;border-radius:99px;background:var(--ht-pill,#f3ecff);color:var(--ht-accent,#6d28d9);font-size:13px;font-weight:800}
+#sheet.seat-self-ui .ss-actions{display:grid;gap:9px}
+#sheet.seat-self-ui .ss-action{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 13px;border:1px solid var(--ht-bd,#ece8f4)!important;border-radius:18px!important;background:var(--ht-card,#fff)!important;text-align:left;color:var(--ht-ink,#1b1526)!important}
+#sheet.seat-self-ui .ss-action>i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:var(--ht-pill,#f3ecff);color:var(--ht-accent,#6d28d9);font-style:normal}
+#sheet.seat-self-ui .ss-copy{display:grid;gap:3px;flex:1;min-width:0}
+#sheet.seat-self-ui .ss-copy b{color:var(--ht-ink,#1b1526)!important;font-size:15px}
+#sheet.seat-self-ui .ss-copy small{color:var(--ht-muted,#6b647d)!important;opacity:1!important;font-size:11px}
+#sheet.seat-self-ui .ss-action em{color:var(--ht-muted,#6b647d);font-style:normal;font-size:24px}
+#sheet.seat-self-ui .ss-action.primary{background:var(--ht-grad,linear-gradient(135deg,#8b5cf6,#ec4899))!important;border:0!important}
+#sheet.seat-self-ui .ss-action.primary .ss-copy b,#sheet.seat-self-ui .ss-action.primary .ss-copy small,#sheet.seat-self-ui .ss-action.primary em{color:#fff!important}
+#sheet.seat-self-ui .ss-action.primary>i{background:#ffffff30;color:#fff}
+#sheet.seat-self-ui .ss-foot{display:block;margin-top:12px;text-align:center;color:var(--ht-muted,#6b647d)!important;font-size:10px;letter-spacing:.5px}
