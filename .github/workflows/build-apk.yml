@@ -94,7 +94,7 @@ jobs:
           chmod 600 "$HOME/.android/debug.keystore"
           cp "$HOME/.android/debug.keystore" android/app/debug.keystore
           cat >> android/app/build.gradle <<'GRADLE'
-
+        working-directory: 
           android {
               signingConfigs {
                   debug {
